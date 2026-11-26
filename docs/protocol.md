@@ -39,14 +39,22 @@ Some modified patient files from Al-Kareem Hospital, Rawalpindi, Pakistan are
 used in this study, and in no other study. They come from real patients, and
 the modification is not a proof of anonymity.
 
-- **Experiments that use them:** [RECORD: which of E1 to E7].
+- **Experiments that use them:** E1 to E7. Files were assigned to experiments
+  at random, and which source file was used in which experiment was not
+  recorded.
 - **Consent and its scope:** [RECORD].
-- **Ethics or institutional approval:** [RECORD: issuing body, reference and
-  date, or state plainly that none exists].
-- **How the files were modified before handover:** [RECORD: exactly what was
-  changed, and by what method].
-- **Counts:** [RECORD: number of files and of patients].
-- **Where the files are held and who has access:** [RECORD].
+- **Ethics or institutional approval:** issued by Al-Kareem Hospital,
+  Rawalpindi. Reference: [RECORD]. Date: [RECORD].
+- **How the files were modified before handover:** at Al-Kareem Hospital's
+  premises, before the joint teams collected them, partly by hand and partly
+  with Python tools that generate dummy IDs and dummy information for each
+  record. [RECORD: which fields were changed, and whether the tools are in this
+  repository].
+- **Counts:** fewer than 100 patients (approximate). [RECORD: exact number of
+  files and of patients].
+- **Where the files are held and who has access:** processed locally and in S3
+  buckets, and deleted after the experiments. [RECORD: S3 region, who has
+  access, and the date of deletion].
 - **Never in this repository.** The files are never committed to git or put in
   the repository, the database dumps, logs or result files.
 - **Results are aggregates only**, as in [results_schema.md](results_schema.md).
