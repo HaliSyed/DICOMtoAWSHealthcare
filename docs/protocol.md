@@ -48,10 +48,13 @@ the modification is not a proof of anonymity.
 - **How the files were modified before handover:** at Al-Kareem Hospital's
   premises, before the joint teams collected them, partly by hand and partly
   with Python tools that generate dummy IDs and dummy information for each
-  record. [RECORD: which fields were changed, and whether the tools are in this
-  repository].
-- **Counts:** fewer than 100 patients (approximate). [RECORD: exact number of
-  files and of patients].
+  record. All required fields were replaced with dummy data. The key to the
+  modification is held by the Al-Kareem team and is not given to us.
+  [RECORD: whether the tools are in this repository].
+- **Counts:** fewer than 100 patients (approximate). Files arrive in batches on
+  demand, so there is no single access date; each batch's date, counts and
+  deletion date are logged. [RECORD: exact number of files and of patients, as
+  of a stated date].
 - **Where the files are held and who has access:** processed locally and in S3
   buckets, and deleted after the experiments. [RECORD: S3 region, who has
   access, and the date of deletion].
