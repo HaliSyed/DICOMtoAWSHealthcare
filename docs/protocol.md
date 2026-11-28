@@ -48,7 +48,9 @@ the modification is not a proof of anonymity.
 - **How the files were modified before handover:** at Al-Kareem Hospital's
   premises, before the joint teams collected them, partly by hand and partly
   with Python tools that generate dummy IDs and dummy information for each
-  record. All required fields were replaced with dummy data. The key to the
+  record. All required fields were replaced with dummy data, following the doctors'
+  instructions and the 18 mandatory identifier fields of the global standard.
+  The key to the
   modification is held by the Al-Kareem team and is not given to us.
   [RECORD: whether the tools are in this repository].
 - **Counts:** fewer than 100 patients (approximate). Files arrive in batches on
