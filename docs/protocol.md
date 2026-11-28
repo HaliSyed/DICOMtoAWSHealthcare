@@ -1,9 +1,9 @@
 # Experimental protocol
 
-**Status: FROZEN.** Every open decision is resolved (see
+**Status: FROZEN on merge.** Every open decision is resolved (see
 [Open decisions](#open-decisions)). This version is merged into `main` before
 any experiment is run, so the commit timestamp records the plan ahead of the
-results. From now on, any change is made in a new commit, listed under
+results. From then on, any change is made in a new commit, listed under
 [Deviations](#deviations-from-this-protocol), and reported in the paper.
 
 **Software under test:** this repository. Every result file records the
@@ -26,29 +26,57 @@ result will be presented as proof of anonymity or of regulatory compliance.
 
 | Dataset | Used in | Notes |
 |---|---|---|
-| **MIDI-B** (Medical Image De-Identification Benchmark, NCI, on TCIA): DICOM files with synthetic identifiers planted, an answer key and an official scoring script | E1, E2(a), E4, E6 | Collections `MIDI-B-Synthetic-Validation` (216 patients) and `MIDI-B-Synthetic-Test` (322 patients): in total 538 patients, 605 studies, 708 series and 53,581 instances (Rutherford et al., arXiv:2508.01889). DOI: 10.7937/cf2p-aw56. Licence: CC BY 4.0 under the TCIA Data Usage Policy; citation required (confirmed on the TCIA collection page). Cite as: "Data in Support of the MIDI-B Challenge (MIDI-B-Synthetic-Validation, MIDI-B-Curated-Validation, MIDI-B-Synthetic-Test, MIDI-B-Curated-Test)", Version 1. Collection version: 1, updated 2025-05-02. Access date: the date of the copy used, recorded in `data/midi/PROVENANCE.md` when the copy is downloaded, together with a check that the sizes match TCIA (Synthetic Validation 7.63 GB, 216 subjects; Synthetic Test 11.09 GB, 322 subjects). Only the two Synthetic collections are used; the Curated collections are not. Scoring script: https://github.com/CBIIT/MIDI_validation_script pinned at commit `ccc0939317d5ffd14edda33bc04641490d6f2254` (2026-06-22; latest tag v3.14), also written to each `run.json`. The test answer key is public, so the test set is run once, at the frozen commit, and never used for tuning. File checksums are written to `results/datasets.json` by the scripts. **Never committed to git.** Splits: see 2.1. |
+| **MIDI-B** (Medical Image De-Identification Benchmark, NCI, on TCIA): DICOM files with synthetic identifiers planted, an answer key and an official scoring script | E1, E2(a), E4, E6 | Collections `MIDI-B-Synthetic-Validation` (216 patients) and `MIDI-B-Synthetic-Test` (322 patients): in total 538 patients, 605 studies, 708 series and 53,581 instances (Rutherford et al., arXiv:2508.01889). DOI: 10.7937/cf2p-aw56. Licence: CC BY 4.0 under the TCIA Data Usage Policy; citation required (confirmed on the TCIA collection page). Cite as: "Data in Support of the MIDI-B Challenge (MIDI-B-Synthetic-Validation, MIDI-B-Curated-Validation, MIDI-B-Synthetic-Test, MIDI-B-Curated-Test)", Version 1. Collection version: 1, updated 2025-05-02. Access date: 2026-07-02 (first download). The copy used in this repository's runs was downloaded again on 2026-11-28; both downloads are Version 1, and the checksums of the copy used are recorded in `results/datasets.json`. Sizes listed on TCIA: Synthetic Validation 7.63 GB, 216 subjects; Synthetic Test 11.09 GB, 322 subjects. Only the two Synthetic collections are used; the Curated collections are not. Scoring script: https://github.com/CBIIT/MIDI_validation_script pinned at commit `ccc0939317d5ffd14edda33bc04641490d6f2254` (2026-06-22; latest tag v3.14), also written to each `run.json`. The test answer key is public, so the test set is run once, at the frozen commit, and never used for tuning. File checksums are written to `results/datasets.json` by the scripts. **Never committed to git.** Splits: see 2.1. |
 | **Synthetic cohort** (part of this study, built by `experiments/cohort.py`; `dicom-deid synth` is not used): 100 synthetic patients with 3 to 5 studies each, including at least 20 children under 2 years at their first study and at least 5 patients over 90, generated with seed `20261125` | E3, E7 | Generated, never downloaded; the seed and generator commit are recorded. |
 | **Seeded-identifier set**: 200 planted synthetic identifiers in at least 20 synthetic files, seed `20261125` | E2(b) | See E2(b). |
 | **Attribute list** of everything the pipeline removes or changes | E5 | Produced from the de-identification rules at the frozen commit. |
 
-### 2.0 No real patient or hospital data
+### 2.0 Data derived from real sources (modified)
 
-**No hospital or patient data is used in this study.** The data are the MIDI-B
-Synthetic collections (public, with synthetic identifiers), the synthetic
-cohort and the seeded-identifier set. No file from Al-Kareem Hospital or from
-any other hospital, and no personal record, enters any experiment.
+Some modified patient files from Al-Kareem Hospital, Rawalpindi, Pakistan are
+used in this study, and in no other study. They come from real patients, and
+the modification is not a proof of anonymity.
 
-- Al-Kareem Hospital, Rawalpindi appears only in the raters' background in E5
-  (one rater formerly worked there; both support the hospital in good faith).
+- **Experiments that use them:** E1 to E7. Files were assigned to experiments
+  at random, and which source file was used in which experiment was not
+  recorded.
+- **Consent:** obtained from each patient individually. A patient's records
+  were provided to us only after that patient gave approval, so records
+  arrive as and when approvals are given.
+- **Ethics or institutional approval:** a written approval was given for
+  Al-Kareem Hospital, Rawalpindi by Mr. Aashiq Ali on 8 June 2026, before any
+  records were released to us. No reference number is recorded.
+- **How the files were modified before handover:** at Al-Kareem Hospital's
+  premises, before the joint teams collected them, partly by hand and partly
+  with Python tools that generate dummy IDs and dummy information for each
+  record. All required fields were replaced with dummy data, following the doctors'
+  instructions and the 18 mandatory identifier fields of the global standard.
+  The key to the
+  modification is held by the Al-Kareem team and is not given to us. The
+  Python tools are not part of this repository, by choice: the modification
+  was done at the source hospital, which holds the key.
+- **Counts:** approximately 100 records from Al-Kareem Hospital, as of
+  29 November 2026. Records arrive in batches on demand, so there is no single
+  access date; each batch's date, counts and deletion date are logged.
+- **Where the files are held:** on a local cloud inside Pakistan, in line with
+  the data residency rule in the README (Compliance notes). They are deleted
+  after the experiments; the deletion date is in the batch log.
+- **Never in this repository.** The files are never committed to git or put in
+  the repository, the database dumps, logs or result files.
+- **Results are aggregates only**, as in [results_schema.md](results_schema.md).
+  No identifiers and no source file paths appear in any output. Results for
+  these files are reported separately from the MIDI-B and synthetic-cohort
+  results.
 - The only DICOM files in this repository are five public Rubo Medical demo
   samples in `tests/data/dicom/` (patient name "Rubo DEMO"). They are used by
   the test suite only, in no experiment.
-- Checked on 2026-11-26: no hospital name and no non-synthetic patient data in
-  the tracked files or in the git history. Real data is processed only in a
-  separate, access-controlled environment inside the UAE, never in this
-  repository.
-- If real or modified-real data were ever added, that would be a deviation
-  and would need consent and ethics approval first.
+
+**Data citation.** Rutherford, M. W., Nolan, T., Pei, L., Wagner, U., Pan, Q.,
+Farmer, P., Smith, K., Kopchick, B., Opsahl-Ong, L., Sutton, G., Clunie, D. A.,
+Farahani, K., & Prior, F. (2025). Data in Support of the MIDI-B Challenge
+(MIDI-B-Synthetic-Validation, MIDI-B-Curated-Validation,
+MIDI-B-Synthetic-Test, MIDI-B-Curated-Test) (Version 1) [Data set]. The Cancer
+Imaging Archive. https://doi.org/10.7937/cf2p-aw56
 
 ### 2.1 Tuning and test discipline
 
@@ -145,10 +173,8 @@ analysis).
 
 - **Question.** Which removed or changed details would clinicians need?
 - **Raters.** Dr. Syeda Sana Ali (Specialist Obstetrician and Gynaecologist,
-  Al Tadawi Specialty Hospital, UAE; formerly permanent staff at Al-Kareem
-  Hospital, Rawalpindi, Pakistan) and Dr. Syeda Itrat Fatima (Senior Clinical
-  Fellow, Paediatrics, Addenbrooke's Hospital, Cambridge, UK). Both support
-  Al-Kareem Hospital in good faith.
+  Al Tadawi Specialty Hospital, Dubai, UAE) and Dr. Syeda Itrat Fatima
+  (Senior Clinical Fellow, Paediatrics, Addenbrooke's Hospital, Cambridge, UK).
 - **Method.** The two raters, independently and without seeing each other's
   ratings, rate every attribute the pipeline removes or changes:
   *essential*, *useful* or *not needed*, with a one-line reason.
@@ -237,13 +263,13 @@ All resolved; the protocol is frozen.
 |---|---|---|---|
 | 1 | E7, age error | Age allowed by the `90+` band | Resolved: 90 (`090Y`); error is `true age - 90` |
 | 2 | E7, uniqueness | Unit of a record | Resolved: one study (primary); patients with a unique study (secondary) |
-| 3 | Section 2 | MIDI-B licence check, collection version, access date, scoring script commit hash | Resolved: CC BY 4.0 (TCIA Data Usage Policy); version 1 (2025-05-02); access date in `data/midi/PROVENANCE.md`; scorer pinned at `ccc0939` |
-| 4 | E5 | Hospital of the two raters | Resolved: Dr. Sana Ali, Al Tadawi Specialty Hospital, UAE (formerly Al-Kareem Hospital, Rawalpindi); Dr. Itrat Fatima, Addenbrooke's Hospital, Cambridge, UK; both support Al-Kareem Hospital in good faith |
+| 3 | Section 2 | MIDI-B licence check, collection version, access date, scoring script commit hash | Resolved: CC BY 4.0 (TCIA Data Usage Policy); version 1 (2025-05-02); access date 2026-07-02 (first download), re-downloaded 2026-11-28 for this repository's runs; scorer pinned at `ccc0939` |
+| 4 | E5 | Hospital of the two raters | Resolved: Dr. Sana Ali, Al Tadawi Specialty Hospital, Dubai, UAE; Dr. Itrat Fatima, Addenbrooke's Hospital, Cambridge, UK |
 | 5 | E5 | Titles of the two raters | Resolved: Specialist Obstetrician and Gynaecologist (Dr. Sana Ali); Senior Clinical Fellow, Paediatrics (Dr. Itrat Fatima) |
-| 6 | Section 2.0 | Which experiments use the modified real-source files | Resolved: none; no real data is used |
-| 7 | Section 2.0 | Consent scope, ethics or institutional approval | Resolved: not applicable, no real data is used |
-| 8 | Section 2.0 | How the files were modified; counts per source | Resolved: not applicable |
-| 9 | Section 2.0 | Where the files are held; licence of each public source | Resolved: not applicable; the only public source is MIDI-B (row 3) |
+| 6 | Section 2.0 | Which experiments (E1 to E7) use the modified Al-Kareem files | Resolved: E1 to E7, assigned at random |
+| 7 | Section 2.0 | Consent and its scope; ethics or institutional approval (issuing body, reference, date, or state that none exists) | Resolved: consent is per patient; written approval by Mr. Aashiq Ali for Al-Kareem Hospital on 8 June 2026, no reference number recorded |
+| 8 | Section 2.0 | Exactly how the files were modified before handover; file and patient counts | Resolved: dummy data per the doctors' instructions and the 18-field standard; tools kept outside the repository; approximately 100 records |
+| 9 | Section 2.0 | Where the files are held | Resolved: a local cloud inside Pakistan; deleted after the experiments |
 
 ## Deviations from this protocol
 
