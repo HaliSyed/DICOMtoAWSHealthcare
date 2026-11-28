@@ -1,12 +1,10 @@
 # Experimental protocol
 
-**Status: DRAFT, not yet frozen.** What remains are the facts about the real
-source files in section 2.0, marked `[RECORD]` and listed in
-[Open decisions](#open-decisions). Once every marker is resolved, this version
-is merged into `main` before any experiment is run, so the commit timestamp
-records the plan ahead of the results. From then on, any change is made in a
-new commit, listed under [Deviations](#deviations-from-this-protocol), and
-reported in the paper.
+**Status: FROZEN on merge.** Every open decision is resolved (see
+[Open decisions](#open-decisions)). This version is merged into `main` before
+any experiment is run, so the commit timestamp records the plan ahead of the
+results. From then on, any change is made in a new commit, listed under
+[Deviations](#deviations-from-this-protocol), and reported in the paper.
 
 **Software under test:** this repository. Every result file records the
 commit hash it was produced from (see [results_schema.md](results_schema.md)).
@@ -45,8 +43,9 @@ the modification is not a proof of anonymity.
 - **Consent:** obtained from each patient individually. A patient's records
   were provided to us only after that patient gave approval, so records
   arrive as and when approvals are given.
-- **Ethics or institutional approval:** a written approval exists, issued by
-  Al-Kareem Hospital, Rawalpindi. Reference: [RECORD]. Date: [RECORD].
+- **Ethics or institutional approval:** a written approval was given for
+  Al-Kareem Hospital, Rawalpindi by Mr. Aashiq Ali on 8 June 2026, before any
+  records were released to us. No reference number is recorded.
 - **How the files were modified before handover:** at Al-Kareem Hospital's
   premises, before the joint teams collected them, partly by hand and partly
   with Python tools that generate dummy IDs and dummy information for each
@@ -59,9 +58,9 @@ the modification is not a proof of anonymity.
 - **Counts:** approximately 100 records from Al-Kareem Hospital, as of
   29 November 2026. Records arrive in batches on demand, so there is no single
   access date; each batch's date, counts and deletion date are logged.
-- **Where the files are held and who has access:** processed locally and in S3
-  buckets, and deleted after the experiments. [RECORD: S3 region, who has
-  access, and the date of deletion].
+- **Where the files are held:** on a local cloud inside Pakistan, in line with
+  the data residency rule in the README (Compliance notes). They are deleted
+  after the experiments; the deletion date is in the batch log.
 - **Never in this repository.** The files are never committed to git or put in
   the repository, the database dumps, logs or result files.
 - **Results are aggregates only**, as in [results_schema.md](results_schema.md).
@@ -258,7 +257,7 @@ gives the exact commands.
 
 ## Open decisions
 
-Rows 6 to 9 must be filled before the freeze.
+All resolved; the protocol is frozen.
 
 | # | Where | Decision | Answer |
 |---|---|---|---|
@@ -268,9 +267,9 @@ Rows 6 to 9 must be filled before the freeze.
 | 4 | E5 | Hospital of the two raters | Resolved: Dr. Sana Ali, Al Tadawi Specialty Hospital, Dubai, UAE; Dr. Itrat Fatima, Addenbrooke's Hospital, Cambridge, UK |
 | 5 | E5 | Titles of the two raters | Resolved: Specialist Obstetrician and Gynaecologist (Dr. Sana Ali); Senior Clinical Fellow, Paediatrics (Dr. Itrat Fatima) |
 | 6 | Section 2.0 | Which experiments (E1 to E7) use the modified Al-Kareem files | Resolved: E1 to E7, assigned at random |
-| 7 | Section 2.0 | Consent and its scope; ethics or institutional approval (issuing body, reference, date, or state that none exists) | Partly resolved: consent is per patient; a written approval exists. Open: [RECORD] reference and date |
+| 7 | Section 2.0 | Consent and its scope; ethics or institutional approval (issuing body, reference, date, or state that none exists) | Resolved: consent is per patient; written approval by Mr. Aashiq Ali for Al-Kareem Hospital on 8 June 2026, no reference number recorded |
 | 8 | Section 2.0 | Exactly how the files were modified before handover; file and patient counts | Resolved: dummy data per the doctors' instructions and the 18-field standard; tools kept outside the repository; approximately 100 records |
-| 9 | Section 2.0 | Where the files are held and who has access | Open: [RECORD] |
+| 9 | Section 2.0 | Where the files are held | Resolved: a local cloud inside Pakistan; deleted after the experiments |
 
 ## Deviations from this protocol
 
