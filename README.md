@@ -553,6 +553,26 @@ clearinghouse) or its business associate.
 - **Business Associate Agreements.** A BAA with every vendor that handles PHI, including AWS, and only HIPAA-eligible AWS services in Path B.
 - **Security Rule (45 CFR 164.308–164.316).** Risk analysis, access control, audit controls, integrity and transmission security map onto the controls listed for the UAE and GDPR above.
 
+### Data residency for study data
+
+The research study (see [docs/protocol.md](docs/protocol.md)) keeps each
+country's data in that country, so the storage choice follows the regime that
+applies to where the data comes from:
+
+| Data from | Where it is held | Regime it follows |
+|---|---|---|
+| United Kingdom | An AWS S3 bucket in a UK region | UK GDPR |
+| United Arab Emirates | An AWS S3 bucket in a UAE region | UAE PDPL and the health-sector rules above |
+| Pakistan | A local cloud inside Pakistan, not AWS | Local law and the source hospital's rules |
+
+No data from one country is moved to another country's storage for processing.
+HIPAA applies only where the data comes from a US covered entity or its
+business associate; the study holds no such data, and the controls above
+follow its principles. This is a statement of how data is stored and handled.
+It is not a certification, and the paper makes no compliance claim.
+
+None of the real study data is ever stored in this repository.
+
 ### How the regimes map onto the design
 
 | Control in this repo | UAE | GDPR | HIPAA |
