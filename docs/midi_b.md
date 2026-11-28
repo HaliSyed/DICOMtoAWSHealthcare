@@ -89,9 +89,10 @@ Keep your config files out of git if they contain absolute paths.
    both sets from the TCIA collection page (Data Access table), and save them
    under `data/MIDI-B-Test-MIDI-B-Validation/`.
 2. Extract the Validation answer key database.
-3. Write `data/midi/PROVENANCE.md` with: the download date, the size and file
-   count of each folder, the SHA-256 of each manifest, and the scorer commit.
-   Check the sizes against TCIA (7.63 GB and 216 subjects; 11.09 GB and
-   322 subjects).
+3. Keep `data/midi/PROVENANCE.md` current: the download date, the size and
+   file count of each folder, the SHA-256 of each manifest, and the scorer
+   commit. Written on 2026-11-29; both image sets match TCIA (7.63 GB and 216
+   subjects; 11.09 GB and 322 subjects). Update it when the Test answer key
+   and the mapping files are added.
 4. Run the pipeline on Validation, score it with the pinned scorer, and
    record the result with `experiments/midi_b.py`.

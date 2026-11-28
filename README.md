@@ -563,7 +563,7 @@ applies to where the data comes from:
 |---|---|---|
 | United Kingdom | An AWS S3 bucket in a UK region | UK GDPR |
 | United Arab Emirates | An AWS S3 bucket in a UAE region | UAE PDPL and the health-sector rules above |
-| Pakistan | A local cloud inside Pakistan, not AWS | Local law and the source hospital's rules |
+| Pakistan | The source hospital's dedicated colocation server inside Pakistan, not AWS | Local law and the source hospital's rules |
 
 No data from one country is moved to another country's storage for processing.
 HIPAA applies only where the data comes from a US covered entity or its
@@ -571,7 +571,14 @@ business associate; the study holds no such data, and the controls above
 follow its principles. This is a statement of how data is stored and handled.
 It is not a certification, and the paper makes no compliance claim.
 
-None of the real study data is ever stored in this repository.
+The modified Al-Kareem Hospital files are processed on site only and never
+leave Pakistan. Only aggregate results are exported (counts, rates with 95%
+intervals, timings and quarantine reasons; cells with fewer than 5 files are
+suppressed), and the hospital's compliance team reviews each export first. No
+dates, ages, names, IDs, UIDs, file names or attribute values leave the site.
+
+None of the real study data is ever stored in this repository or in this
+project's cloud accounts.
 
 ### How the regimes map onto the design
 
