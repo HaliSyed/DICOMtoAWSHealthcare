@@ -268,8 +268,8 @@ Rows 6 to 9 must be filled before the freeze.
 | 4 | E5 | Hospital of the two raters | Resolved: Dr. Sana Ali, Al Tadawi Specialty Hospital, Dubai, UAE; Dr. Itrat Fatima, Addenbrooke's Hospital, Cambridge, UK |
 | 5 | E5 | Titles of the two raters | Resolved: Specialist Obstetrician and Gynaecologist (Dr. Sana Ali); Senior Clinical Fellow, Paediatrics (Dr. Itrat Fatima) |
 | 6 | Section 2.0 | Which experiments (E1 to E7) use the modified Al-Kareem files | Resolved: E1 to E7, assigned at random |
-| 7 | Section 2.0 | Consent and its scope; ethics or institutional approval (issuing body, reference, date, or state that none exists) | Open: [RECORD] |
-| 8 | Section 2.0 | Exactly how the files were modified before handover; file and patient counts | Open: [RECORD] |
+| 7 | Section 2.0 | Consent and its scope; ethics or institutional approval (issuing body, reference, date, or state that none exists) | Partly resolved: consent is per patient; a written approval exists. Open: [RECORD] reference and date |
+| 8 | Section 2.0 | Exactly how the files were modified before handover; file and patient counts | Resolved: dummy data per the doctors' instructions and the 18-field standard; tools kept outside the repository; approximately 100 records |
 | 9 | Section 2.0 | Where the files are held and who has access | Open: [RECORD] |
 
 ## Deviations from this protocol
