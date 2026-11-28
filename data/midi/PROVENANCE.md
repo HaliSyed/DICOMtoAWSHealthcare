@@ -47,8 +47,8 @@ Curated images were downloaded.
 
 | Item | State |
 |---|---|
-| Validation answer key | Present: `MIDI-B-Answer-Key-Validation.zip`, 177,019,344 bytes, SHA-256 `29969c1eeab775aca65bbe5110dec578b9f4d2df0f9ce18b6c331dd4781748f3` (one database inside, not yet extracted) |
-| Test answer key | **Not yet downloaded** (3.38 GB Aspera package on the TCIA page; not on disk on 2026-11-29) |
+| Validation answer key | Present: `MIDI-B-Answer-Key-Validation.zip`, 177,019,344 bytes, SHA-256 `29969c1eeab775aca65bbe5110dec578b9f4d2df0f9ce18b6c331dd4781748f3` (one database inside, 2,800,508,928 bytes = 2.61 GiB, matching the 2.6 GB on the TCIA page; zip integrity checked; not yet extracted) |
+| Test answer key | Present: `MIDI-B-Answer-Key-Test.zip`, 231,489,035 bytes, SHA-256 `dfa352e47f99fb75407b6f09364370b87c9b63aeaaac7f8a428e83ed8f282deb` (one database inside, 3,633,639,424 bytes = 3.38 GiB, matching the 3.38 GB on the TCIA page; zip integrity checked; not yet extracted). Downloaded 2026-11-29 through Aspera. |
 | Validation patient-ID mapping | Present: `MIDI-B-Patient-Mapping-Validation.csv`, 5,385 bytes, 216 rows, SHA-256 `9477af61aad9ef65d467b6374896ab6950db68488314dadfbd0ed6e287036adb` |
 | Test patient-ID mapping | Present: `MIDI-B-Patient-Mapping-Test.csv`, 8,030 bytes, 322 rows, SHA-256 `1c492dd6d6880c35dd2d5d5728d26413ae2fd7f755409adbe78201456c68e313` |
 | Validation UID mapping | Present: `MIDI-B-UID-Mapping-Validation.csv`, 3,129,967 bytes, 27,946 rows, SHA-256 `b4e147916da7f23d9c25a81908732490516883b445f1945429f168b86d8ff438` |

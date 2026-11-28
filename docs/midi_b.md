@@ -41,7 +41,7 @@ Status of the downloads on 2026-11-29:
 | Validation images | Complete, 216 subject folders |
 | Test images | Complete, 322 subject folders |
 | Validation answer key | Present as `MIDI-B-Answer-Key-Validation.zip` (one 2.8 GB database inside, not yet extracted) |
-| Test answer key | **Missing** |
+| Test answer key | Present as `MIDI-B-Answer-Key-Test.zip` (one 3.38 GiB database inside, not extracted). The Test set must not be scored or used for tuning until the freeze. |
 | UID and patient-ID mapping CSVs (Validation and Test) | Complete, four files; patient-ID rows match the subject counts |
 | Synthetic Test manifest | Present in `data/` |
 | Scorer | Cloned and pinned |
@@ -86,15 +86,13 @@ Keep your config files out of git if they contain absolute paths.
 
 ## 5. Next steps
 
-1. Download the Test answer key (an Aspera package, 3.38 GB, from the Data
-   Access table on the TCIA collection page) and save it under
-   `data/MIDI-B-Test-MIDI-B-Validation/`. The mapping CSVs and manifests are
-   already in place.
-2. Extract the Validation answer key database.
-3. Keep `data/midi/PROVENANCE.md` current: the download date, the size and
-   file count of each folder, the SHA-256 of each manifest, and the scorer
-   commit. Written on 2026-11-29; both image sets match TCIA (7.63 GB and 216
-   subjects; 11.09 GB and 322 subjects). Update it when the Test answer key
-   and the mapping files are added.
+1. All downloads are in place (images, both answer keys, four mapping CSVs,
+   manifests, scorer). `data/midi/PROVENANCE.md` records them, with the sizes
+   checked against TCIA (7.63 GB and 216 subjects; 11.09 GB and 322 subjects).
+   Update it if anything is downloaded again.
+2. Extract the Validation answer key database (about 2.6 GiB). Leave the Test
+   key zipped until the freeze.
+3. Build the E1 adapter and test it on Validation only. The Test set is
+   scored once, after the protocol is merged and v0.2.0 exists.
 4. Run the pipeline on Validation, score it with the pinned scorer, and
    record the result with `experiments/midi_b.py`.
