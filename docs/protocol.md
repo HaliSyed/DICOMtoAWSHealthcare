@@ -42,7 +42,9 @@ the modification is not a proof of anonymity.
 - **Experiments that use them:** E1 to E7. Files were assigned to experiments
   at random, and which source file was used in which experiment was not
   recorded.
-- **Consent:** obtained from the patients.
+- **Consent:** obtained from each patient individually. A patient's records
+  were provided to us only after that patient gave approval, so records
+  arrive as and when approvals are given.
 - **Ethics or institutional approval:** issued by Al-Kareem Hospital,
   Rawalpindi. Reference: [RECORD]. Date: [RECORD].
 - **How the files were modified before handover:** at Al-Kareem Hospital's
