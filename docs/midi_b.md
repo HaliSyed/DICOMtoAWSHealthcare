@@ -34,7 +34,7 @@ Citation text: see "Data citation" in [protocol.md](protocol.md).
 | `data/midi/MIDI_validation_script/` | The scorer, checked out at the pinned commit |
 | `tools/` | The TCIA Data Retriever and Aspera installers (local only) |
 
-Status of the downloads on 2026-11-28:
+Status of the downloads on 2026-11-29:
 
 | Needed | State |
 |---|---|
@@ -42,7 +42,8 @@ Status of the downloads on 2026-11-28:
 | Test images | Complete, 322 subject folders |
 | Validation answer key | Present as `MIDI-B-Answer-Key-Validation.zip` (one 2.8 GB database inside, not yet extracted) |
 | Test answer key | **Missing** |
-| UID and patient-ID mapping CSVs (Validation and Test) | **Missing** |
+| UID and patient-ID mapping CSVs (Validation and Test) | Complete, four files; patient-ID rows match the subject counts |
+| Synthetic Test manifest | Present in `data/` |
 | Scorer | Cloned and pinned |
 
 ## 3. The scorer
@@ -85,9 +86,10 @@ Keep your config files out of git if they contain absolute paths.
 
 ## 5. Next steps
 
-1. Download the Test answer key and the UID and patient-ID mapping CSVs for
-   both sets from the TCIA collection page (Data Access table), and save them
-   under `data/MIDI-B-Test-MIDI-B-Validation/`.
+1. Download the Test answer key (an Aspera package, 3.38 GB, from the Data
+   Access table on the TCIA collection page) and save it under
+   `data/MIDI-B-Test-MIDI-B-Validation/`. The mapping CSVs and manifests are
+   already in place.
 2. Extract the Validation answer key database.
 3. Keep `data/midi/PROVENANCE.md` current: the download date, the size and
    file count of each folder, the SHA-256 of each manifest, and the scorer
