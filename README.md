@@ -572,7 +572,8 @@ follow its principles. This is a statement of how data is stored and handled.
 It is not a certification, and the paper makes no compliance claim.
 
 The modified Al-Kareem Hospital files are processed on site only and never
-leave Pakistan. Only aggregate results are exported (counts, rates with 95%
+leave Pakistan; temporary copies made for a run are deleted after it. Only
+aggregate results are exported (counts, rates with 95%
 intervals, timings and quarantine reasons; cells with fewer than 5 files are
 suppressed), and the hospital's compliance team reviews each export first. No
 dates, ages, names, IDs, UIDs, file names or attribute values leave the site.

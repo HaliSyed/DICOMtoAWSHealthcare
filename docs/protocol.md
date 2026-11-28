@@ -62,8 +62,9 @@ modification is not proof of anonymity.
   arrive in batches on demand, so there is no single access date; each
   batch's date and counts are logged.
 - **Storage.** The files stay on the hospital's dedicated colocation server in
-  Pakistan and never leave the country. Nothing from them enters the
-  repository, logs or this project's cloud accounts.
+  Pakistan and never leave the country. Temporary copies made for a run are
+  deleted after each run. Nothing from the files enters the repository, logs
+  or this project's cloud accounts.
 - **Input manifest.** Before each run, a manifest of SHA-256 hashes of the
   input files is written on site. The manifest stays on site; only its own
   SHA-256 and the file and patient counts are exported.
@@ -152,7 +153,13 @@ analysis).
   de-identification and verifier rules.
   Primary metric: verifier sensitivity per location and overall, with 95%
   CIs. Secondary: false-positive rate on files with no plant.
-  The Al-Kareem files are also run on site, after the freeze, and reported
+- **E2(b) on the Al-Kareem files.** Run on site, after the freeze. Take a
+  seeded random sample of files from the on-site manifest and make temporary
+  copies. In each copy, plant that file's own identifying values in the same
+  four locations (top-level attribute, nested sequence, private tag and free
+  text), with the same counts and seed rule as the synthetic E2(b): 50 per
+  location, 200 in total, spread over at least 20 files, seed `20261125`. The
+  copies are deleted on site when the run ends. Results are reported
   separately (see 2.0).
 - **No success threshold.**
 
@@ -178,8 +185,9 @@ analysis).
 - **Metrics.** Quarantine rate per modality and per reason, with 95% CIs.
   Ultrasound is reported separately because of its role in obstetrics.
 - **Al-Kareem files.** They have no E1 run, so the same counts come from a
-  separate ingest on site, after the freeze, reported separately (see 2.0).
-  Any modality or reason cell with fewer than 5 files is suppressed.
+  separate ingest on site, after the freeze. The on-site results are reported
+  separately, with the hospital server's hardware stated (see 2.0). Any
+  modality or reason cell with fewer than 5 files is suppressed.
 - **No success threshold.**
 
 ### E5: Clinical relevance of removed attributes
@@ -219,8 +227,8 @@ analysis).
   5 runs) and peak memory. Peak memory is the process's peak resident set size, read with `psutil` (an
   experiment-only dependency, version recorded).
 - **Al-Kareem files.** The same timing is run on the hospital's server, after
-  the freeze, with that machine's specification recorded, and reported
-  separately (see 2.0).
+  the freeze. The on-site results are reported separately, with the server's
+  hardware stated (CPU, RAM, disk, OS and Python version; see 2.0).
 - **No success threshold.**
 
 ### E7: Age accuracy versus re-identification risk
