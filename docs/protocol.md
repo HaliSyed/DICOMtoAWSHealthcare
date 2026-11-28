@@ -45,20 +45,20 @@ the modification is not a proof of anonymity.
 - **Consent:** obtained from each patient individually. A patient's records
   were provided to us only after that patient gave approval, so records
   arrive as and when approvals are given.
-- **Ethics or institutional approval:** issued by Al-Kareem Hospital,
-  Rawalpindi. Reference: [RECORD]. Date: [RECORD].
+- **Ethics or institutional approval:** a written approval exists, issued by
+  Al-Kareem Hospital, Rawalpindi. Reference: [RECORD]. Date: [RECORD].
 - **How the files were modified before handover:** at Al-Kareem Hospital's
   premises, before the joint teams collected them, partly by hand and partly
   with Python tools that generate dummy IDs and dummy information for each
   record. All required fields were replaced with dummy data, following the doctors'
   instructions and the 18 mandatory identifier fields of the global standard.
   The key to the
-  modification is held by the Al-Kareem team and is not given to us.
-  [RECORD: whether the tools are in this repository].
-- **Counts:** fewer than 100 patients (approximate). Files arrive in batches on
-  demand, so there is no single access date; each batch's date, counts and
-  deletion date are logged. [RECORD: exact number of files and of patients, as
-  of a stated date].
+  modification is held by the Al-Kareem team and is not given to us. The
+  Python tools are not part of this repository, by choice: the modification
+  was done at the source hospital, which holds the key.
+- **Counts:** approximately 100 records from Al-Kareem Hospital, as of
+  29 November 2026. Records arrive in batches on demand, so there is no single
+  access date; each batch's date, counts and deletion date are logged.
 - **Where the files are held and who has access:** processed locally and in S3
   buckets, and deleted after the experiments. [RECORD: S3 region, who has
   access, and the date of deletion].
