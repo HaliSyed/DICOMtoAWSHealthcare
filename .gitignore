@@ -41,6 +41,7 @@ data/experiments/
 # MIDI-B benchmark download from TCIA (tens of GB; never committed, see
 # docs/protocol.md section 2). Only a small provenance note may be tracked.
 data/tcia/
+data/MIDI-B-*/
 data/*.tcia
 data/dontupload/
 data/midi/*
