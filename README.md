@@ -155,6 +155,7 @@ pytest            # 75 tests, about 15 seconds, fully offline
 | `tests/test_pseudonym.py` | 4 | Keyed tokens, week-based date shifts, UID remapping, age bands |
 | `tests/test_dicom_deid.py` | 21 | Every de-identification rule, the independent verifier, burned-in risk, real vendor files from pydicom (one has 179 private tags), `PatientAge` in every DICOM unit |
 | `tests/test_cohort.py` | 4 | The experiment cohort generator meets the protocol spec, matches its ground truth and is reproducible from its seed |
+| `tests/test_midi_b_pin.py` | 3 | The MIDI-B scorer is pinned to a full commit hash that matches the protocol and results schema |
 | `tests/test_profiles.py` | 21 | `basic` vs `utility` profile: exact age in its finest unit (newborns, infants), ages 90 and over capped at `090Y`, size and weight kept, linkage identical, no leaks |
 | `tests/test_pipeline.py` | 5 | End-to-end ingest, **byte-level leak scan** of outputs and database, idempotent re-run, corrupt files, foreign keys |
 | `tests/test_scripts.py` | 5 | Workshop Demo 1 (CSV) and Demo 2 (letters), reproducibility |
@@ -396,6 +397,17 @@ Design choices worth pointing out live:
 
 ---
 
+## Study plan (protocol frozen)
+
+The experimental protocol for the evaluation of this pipeline (experiments E1
+to E7) is **frozen**: [docs/protocol.md](docs/protocol.md). It is merged
+before any experiment is run, so the merge timestamp shows the plan came before
+the results. Any later change is a new commit listed under "Deviations" in the
+protocol and reported in the paper. How results are recorded:
+[docs/results_schema.md](docs/results_schema.md). The MIDI-B dataset version
+and the scoring script commit are pinned in the protocol and in
+`experiments/midi_b.py`.
+
 ## Roadmap
 
 ### Phase 0: Local DICOM de-identification (✅ current)
@@ -540,6 +552,34 @@ clearinghouse) or its business associate.
 - **Images.** Full-face photographs and comparable images are a Safe Harbor identifier. Burned-in text is quarantined today; defacing of head CT/MR arrives in Phase 1.
 - **Business Associate Agreements.** A BAA with every vendor that handles PHI, including AWS, and only HIPAA-eligible AWS services in Path B.
 - **Security Rule (45 CFR 164.308–164.316).** Risk analysis, access control, audit controls, integrity and transmission security map onto the controls listed for the UAE and GDPR above.
+
+### Data residency for study data
+
+The research study (see [docs/protocol.md](docs/protocol.md)) keeps each
+country's data in that country, so the storage choice follows the regime that
+applies to where the data comes from:
+
+| Data from | Where it is held | Regime it follows |
+|---|---|---|
+| United Kingdom | An AWS S3 bucket in a UK region | UK GDPR |
+| United Arab Emirates | An AWS S3 bucket in a UAE region | UAE PDPL and the health-sector rules above |
+| Pakistan | The source hospital's dedicated colocation server inside Pakistan, not AWS | Local law and the source hospital's rules |
+
+No data from one country is moved to another country's storage for processing.
+HIPAA applies only where the data comes from a US covered entity or its
+business associate; the study holds no such data, and the controls above
+follow its principles. This is a statement of how data is stored and handled.
+It is not a certification, and the paper makes no compliance claim.
+
+The modified Al-Kareem Hospital files are processed on site only and never
+leave Pakistan; temporary copies made for a run are deleted after it. Only
+aggregate results are exported (counts, rates with 95%
+intervals, timings and quarantine reasons; cells with fewer than 5 files are
+suppressed), and the hospital's compliance team reviews each export first. No
+dates, ages, names, IDs, UIDs, file names or attribute values leave the site.
+
+None of the real study data is ever stored in this repository or in this
+project's cloud accounts.
 
 ### How the regimes map onto the design
 
