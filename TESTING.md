@@ -244,6 +244,23 @@ Run on 2026-11-26 against a throwaway local PostgreSQL 18.0 server (Windows, psy
 
 Also checked once with a one-off script: the PostgreSQL tables (all text values of all five tables) contain none of the 166 PHI values collected from the raw files, 0 leaks; 3 foreign keys exist; 0 `FAILED` audit events.
 
+### 3.11 E3 script: `tests/test_e3_linkage.py`
+
+Fixture only. The statistics function is tested on hand-made records, then the real pipeline on a 30-patient cohort. The script is **not** run for results.
+
+| # | Test | What it proves | Result |
+|---|---|---|---|
+| 90 | `test_perfect_linkage_gives_full_rates` | One token per patient, no collisions, no changed gaps on correct records | ✅ PASS |
+| 91 | `test_a_patient_split_across_two_tokens_is_detected` | A patient with two tokens is not counted as linked | ✅ PASS |
+| 92 | `test_a_shared_token_is_counted_as_a_collision` | One token for two patients is one collision | ✅ PASS |
+| 93 | `test_a_changed_gap_is_counted_with_its_size` | A gap that moved is counted and its size is reported | ✅ PASS |
+| 94 | `test_every_pair_of_studies_is_checked_not_only_neighbours` | 4 studies give 6 gaps | ✅ PASS |
+| 95 | `test_pipeline_meets_all_three_expectations_on_the_cohort` | On the fixture cohort both profiles keep every patient linked, with 0 collisions and 0 changed gaps | ✅ PASS |
+| 96 | `test_files_and_run_json` | `linkage.json` equals the returned result; `run.json` has the experiment, seed, commit and dataset hash | ✅ PASS |
+| 97 | `test_outputs_hold_no_tokens_ids_or_paths` | No tokens, IDs or paths in any output | ✅ PASS |
+| 98 | `test_same_seed_gives_identical_results` | A second run gives an identical file | ✅ PASS |
+| 99 | `test_nothing_is_written_to_the_repository_results_folder` | The tests leave the repository's `results/` unchanged | ✅ PASS |
+
 ## 4. Manual / end-to-end checks
 
 ### 4.1 README Quick Start, run exactly as written
