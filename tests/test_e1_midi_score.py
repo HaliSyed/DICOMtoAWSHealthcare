@@ -267,17 +267,19 @@ def test_a_missing_answer_key_stops_before_anything_is_run(midi_like, tmp_path):
 # --- the Test split is guarded -----------------------------------------------------------------
 
 class _Git:
-    def __init__(self, tag=True, ancestor=True):
-        self.tag, self.ancestor = tag, ancestor
+    """A stand-in for `git` that knows which release tags exist and whether HEAD is at or after them."""
+
+    def __init__(self, tags=("v0.3.0",), ancestor=True):
+        self.tags, self.ancestor = tuple(tags), ancestor
 
     def __call__(self, *args):
         class R:
             returncode = 0
         r = R()
-        if args[0] == "rev-parse":
-            r.returncode = 0 if self.tag else 1
-        if args[0] == "merge-base":
-            r.returncode = 0 if self.ancestor else 1
+        if args[0] == "rev-parse":  # git rev-parse -q --verify refs/tags/<tag>
+            r.returncode = 0 if args[-1].removeprefix("refs/tags/") in self.tags else 1
+        if args[0] == "merge-base":  # git merge-base --is-ancestor <tag> HEAD
+            r.returncode = 0 if (args[2] in self.tags and self.ancestor) else 1
         return r
 
 
@@ -287,8 +289,18 @@ def test_the_test_split_needs_confirmation(tmp_path):
 
 
 def test_the_test_split_waits_for_the_release_tag(monkeypatch, tmp_path):
-    monkeypatch.setattr(e1, "_git", _Git(tag=False))
+    monkeypatch.setattr(e1, "_git", _Git(tags=()))
     with pytest.raises(SystemExit, match="does not exist"):
+        e1.check_test_allowed(tmp_path, confirmed=True, deviation=None)
+
+
+def test_the_lock_requires_the_development_complete_tag_v0_3_0():
+    assert e1.FREEZE_TAG == "v0.3.0"
+
+
+def test_the_frozen_protocol_tag_alone_is_not_enough_for_the_test_split(monkeypatch, tmp_path):
+    monkeypatch.setattr(e1, "_git", _Git(tags=("v0.2.0",)))   # the protocol is frozen, development is not complete
+    with pytest.raises(SystemExit, match="v0.3.0"):
         e1.check_test_allowed(tmp_path, confirmed=True, deviation=None)
 
 
@@ -308,7 +320,7 @@ def test_the_test_split_is_allowed_once_and_a_repeat_needs_a_deviation(monkeypat
 
 
 def test_a_test_run_is_refused_before_any_work_without_the_tag(midi_like, answer_db, tmp_path, monkeypatch):
-    monkeypatch.setattr(e1, "_git", _Git(tag=False))
+    monkeypatch.setattr(e1, "_git", _Git(tags=()))
     with pytest.raises(SystemExit):
         e1.run("test", midi_like, answer_db, tmp_path, tmp_path / "o", tmp_path / "w", require_clean=False,
                confirm_test=True, scorer_runner=_stand_in_scorer)

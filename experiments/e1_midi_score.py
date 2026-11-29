@@ -27,9 +27,11 @@ What this adapter does, in order:
    the intervals are optimistic and the paper says so.
 
 Discipline (docs/protocol.md, 2.1). Develop on `--split validation` only. The
-Test split is refused unless `--confirm-test-run` is given, the release tag
-`v0.2.0` exists and HEAD is at or after it, and no earlier Test run is recorded
-in the output folder (a repeat needs `--deviation` naming the protocol entry).
+Test split is refused unless `--confirm-test-run` is given, the "development
+complete" tag `v0.3.0` exists and HEAD is at or after it, and no earlier Test run
+is recorded in the output folder (a repeat needs `--deviation` naming the
+protocol entry). The tag is created only after every script is merged and E1 has
+been developed on Validation; having `v0.2.0` (the frozen protocol) is not enough.
 
 Writes results/E1/<split>/{run.json, scores.csv, scoring_output/}.
 
@@ -60,7 +62,7 @@ from dicom_deid.verify import find_residual_phi  # noqa: E402
 E1_SECRET = b"e1-midi-b-20261125"
 TOOL = "dicom-deid"
 CONFIG_NAME = "basic"
-FREEZE_TAG = "v0.2.0"
+FREEZE_TAG = "v0.3.0"  # "development complete"; v0.2.0 is the frozen protocol and is not enough for the Test split
 SPLITS = ("validation", "test")
 SCORER_STAGES = (("validation", "run_validation.py"), ("reports", "run_reports.py"))
 
@@ -238,7 +240,7 @@ def check_test_allowed(out_dir: Path, confirmed: bool, deviation: str | None) ->
     if not confirmed:
         raise SystemExit("the Test split needs --confirm-test-run (it is scored once, at the frozen commit)")
     if _git("rev-parse", "-q", "--verify", f"refs/tags/{FREEZE_TAG}").returncode != 0:
-        raise SystemExit(f"the release tag {FREEZE_TAG} does not exist yet; the Test split waits for the freeze")
+        raise SystemExit(f"the release tag {FREEZE_TAG} does not exist yet; the Test split waits until development is complete")
     if _git("merge-base", "--is-ancestor", FREEZE_TAG, "HEAD").returncode != 0:
         raise SystemExit(f"HEAD is not at or after {FREEZE_TAG}")
     if (Path(out_dir) / "run.json").exists() and not deviation:

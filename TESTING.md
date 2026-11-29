@@ -265,7 +265,9 @@ Fixture only: the synthetic fixture files copied under `.dcm` names, and a stand
 | 123 | `test_a_validation_run_writes_provenance_scores_and_the_scorer_output` | `run.json` (scorer pin, dataset DOI and dates), `scores.csv` and the copied scorer output; no paths or file names; nothing written to `results/` | ✅ PASS |
 | 124 | `test_a_missing_answer_key_stops_before_anything_is_run` | Without the extracted key nothing is created | ✅ PASS |
 | 125 | `test_the_test_split_needs_confirmation` | The Test split needs `--confirm-test-run` | ✅ PASS |
-| 126 | `test_the_test_split_waits_for_the_release_tag` | The Test split is refused until `v0.2.0` exists | ✅ PASS |
+| 126 | `test_the_test_split_waits_for_the_release_tag` | The Test split is refused until the development-complete tag exists | ✅ PASS |
+| 175 | `test_the_lock_requires_the_development_complete_tag_v0_3_0` | The lock checks the tag `v0.3.0` | ✅ PASS |
+| 176 | `test_the_frozen_protocol_tag_alone_is_not_enough_for_the_test_split` | With only `v0.2.0` (the frozen protocol) the Test split is refused, and the message names `v0.3.0` | ✅ PASS |
 | 127 | `test_the_test_split_needs_head_at_or_after_the_tag` | HEAD must be at or after the tag | ✅ PASS |
 | 128 | `test_the_test_split_is_allowed_once_and_a_repeat_needs_a_deviation` | A second Test run is refused unless a deviation is named | ✅ PASS |
 | 129 | `test_a_test_run_is_refused_before_any_work_without_the_tag` | A refused Test run creates no folders | ✅ PASS |
