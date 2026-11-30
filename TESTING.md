@@ -224,27 +224,7 @@ The synthetic cohort for experiments E3 and E7 (see `docs/protocol.md`), built b
 | 67 | `test_same_seed_same_cohort_different_seed_different` | The same seed rebuilds a byte-identical cohort and manifest; a different seed gives a different cohort | ✅ PASS |
 | 68 | `test_manifest_written_and_folders_carry_no_names` | The manifest on disk equals the one returned; folder names are opaque (`p000/s0`), never patient names | ✅ PASS |
 
-### 3.9 MIDI-B scorer pin: `tests/test_midi_b_pin.py`
-
-| # | Test | What it proves | Result |
-|---|---|---|---|
-| 69 | `test_scorer_is_pinned_to_a_full_commit_hash` | The scoring-script reference is a 40-character commit hash, not a branch name | ✅ PASS |
-| 70 | `test_protocol_and_schema_state_the_same_pin` | The commit in `experiments/midi_b.py` is the one written in the protocol and the results schema; dataset DOI and access date are in the protocol | ✅ PASS |
-| 71 | `test_midi_b_row_has_no_record_markers_left` | No `[RECORD` placeholder remains in the protocol | ✅ PASS |
-
----
-
-### 3.9 PostgreSQL: `tests/test_postgres.py`
-
-Run on 2026-11-26 against a throwaway local PostgreSQL 18.0 server (Windows, psycopg 3.3.9, `DEID_TEST_POSTGRES_URL=postgresql+psycopg://…`). Without that variable the test is skipped. The test drops and recreates the `public` schema, so it needs a disposable database.
-
-| # | Test | What it proves | Result |
-|---|---|---|---|
-| 76 | `test_postgres_matches_sqlite_and_reingest_is_idempotent` | The same synthetic files ingested into SQLite and PostgreSQL (utility profile) give identical database reports (patients, studies, series, instances, status and modality counts, audit events); no failures. The audit `actions` column is `jsonb`. Ingesting again adds no rows (all files are duplicates). | ✅ PASS (with a server) |
-
-Also checked once with a one-off script: the PostgreSQL tables (all text values of all five tables) contain none of the 166 PHI values collected from the raw files, 0 leaks; 3 foreign keys exist; 0 `FAILED` audit events.
-
-### 3.13 E1 adapter: `tests/test_e1_midi_score.py`
+### E1 adapter: `tests/test_e1_midi_score.py`
 
 Fixture only: the synthetic fixture files copied under `.dcm` names, and a stand-in scorer. The real scorer is **not** run and no MIDI-B file is read.
 
@@ -271,6 +251,63 @@ Fixture only: the synthetic fixture files copied under `.dcm` names, and a stand
 | 127 | `test_the_test_split_needs_head_at_or_after_the_tag` | HEAD must be at or after the tag | ✅ PASS |
 | 128 | `test_the_test_split_is_allowed_once_and_a_repeat_needs_a_deviation` | A second Test run is refused unless a deviation is named | ✅ PASS |
 | 129 | `test_a_test_run_is_refused_before_any_work_without_the_tag` | A refused Test run creates no folders | ✅ PASS |
+
+### 3.9 MIDI-B scorer pin: `tests/test_midi_b_pin.py`
+
+| # | Test | What it proves | Result |
+|---|---|---|---|
+| 69 | `test_scorer_is_pinned_to_a_full_commit_hash` | The scoring-script reference is a 40-character commit hash, not a branch name | ✅ PASS |
+| 70 | `test_protocol_and_schema_state_the_same_pin` | The commit in `experiments/midi_b.py` is the one written in the protocol and the results schema; dataset DOI and access date are in the protocol | ✅ PASS |
+| 71 | `test_midi_b_row_has_no_record_markers_left` | No `[RECORD` placeholder remains in the protocol | ✅ PASS |
+
+---
+
+### 3.9 PostgreSQL: `tests/test_postgres.py`
+
+Run on 2026-11-26 against a throwaway local PostgreSQL 18.0 server (Windows, psycopg 3.3.9, `DEID_TEST_POSTGRES_URL=postgresql+psycopg://…`). Without that variable the test is skipped. The test drops and recreates the `public` schema, so it needs a disposable database.
+
+| # | Test | What it proves | Result |
+|---|---|---|---|
+| 76 | `test_postgres_matches_sqlite_and_reingest_is_idempotent` | The same synthetic files ingested into SQLite and PostgreSQL (utility profile) give identical database reports (patients, studies, series, instances, status and modality counts, audit events); no failures. The audit `actions` column is `jsonb`. Ingesting again adds no rows (all files are duplicates). | ✅ PASS (with a server) |
+
+Also checked once with a one-off script: the PostgreSQL tables (all text values of all five tables) contain none of the 166 PHI values collected from the raw files, 0 leaks; 3 foreign keys exist; 0 `FAILED` audit events.
+
+### 3.10 E7 script: `tests/test_e7_age_fidelity.py`
+
+Fixture only: a 30-patient cohort built in a temporary folder. The script is **not** run for results.
+
+| # | Test | What it proves | Result |
+|---|---|---|---|
+| 77 | `test_band_midpoints_follow_the_protocol` | `0-9` is 4.5, `10-19` is 14.5, `90+` is 90 | ✅ PASS |
+| 78 | `test_age_strings_convert_to_years` | Days, weeks, months and years convert to years; bad strings give none | ✅ PASS |
+| 79 | `test_true_age_is_continuous_and_groups_split_at_2_and_90` | True age is days / 365.25; groups split at 2 and 90 | ✅ PASS |
+| 80 | `test_outputs_exist_and_cover_both_profiles` | `run.json`, `age_error.csv`, `uniqueness.csv`; every profile and age group present | ✅ PASS |
+| 81 | `test_run_json_records_provenance` | Experiment, seed, 40-character commit, timestamps, dataset hash, environment | ✅ PASS |
+| 82 | `test_ninety_plus_is_capped_so_error_is_true_age_minus_90` | The over-90 group has a capped age, so its error is the true age minus 90 | ✅ PASS |
+| 83 | `test_utility_keeps_infant_age_within_one_unit_but_basic_does_not` | Utility infant error is at most one month; basic is at least 2.5 years | ✅ PASS |
+| 84 | `test_age_error_has_ordered_intervals` | Each estimate lies inside its bootstrap interval | ✅ PASS |
+| 85 | `test_uniqueness_counts_are_consistent_and_utility_is_not_less_unique` | k = 1 ≤ k < 5 ≤ records; exact age is not less unique than a 10-year band | ✅ PASS |
+| 86 | `test_outputs_hold_no_identifiers_or_paths` | No patient IDs, file names or paths in any output | ✅ PASS |
+| 87 | `test_same_seed_gives_identical_files` | A second run gives byte-identical CSVs | ✅ PASS |
+| 88 | `test_nothing_is_written_to_the_repository_results_folder` | The tests leave the repository's `results/` unchanged | ✅ PASS |
+| 89 | `test_clean_tree_is_required_by_default` | A dirty working tree stops a real run | ✅ PASS |
+
+### 3.11 E3 script: `tests/test_e3_linkage.py`
+
+Fixture only. The statistics function is tested on hand-made records, then the real pipeline on a 30-patient cohort. The script is **not** run for results.
+
+| # | Test | What it proves | Result |
+|---|---|---|---|
+| 90 | `test_perfect_linkage_gives_full_rates` | One token per patient, no collisions, no changed gaps on correct records | ✅ PASS |
+| 91 | `test_a_patient_split_across_two_tokens_is_detected` | A patient with two tokens is not counted as linked | ✅ PASS |
+| 92 | `test_a_shared_token_is_counted_as_a_collision` | One token for two patients is one collision | ✅ PASS |
+| 93 | `test_a_changed_gap_is_counted_with_its_size` | A gap that moved is counted and its size is reported | ✅ PASS |
+| 94 | `test_every_pair_of_studies_is_checked_not_only_neighbours` | 4 studies give 6 gaps | ✅ PASS |
+| 95 | `test_pipeline_meets_all_three_expectations_on_the_cohort` | On the fixture cohort both profiles keep every patient linked, with 0 collisions and 0 changed gaps | ✅ PASS |
+| 96 | `test_files_and_run_json` | `linkage.json` equals the returned result; `run.json` has the experiment, seed, commit and dataset hash | ✅ PASS |
+| 97 | `test_outputs_hold_no_tokens_ids_or_paths` | No tokens, IDs or paths in any output | ✅ PASS |
+| 98 | `test_same_seed_gives_identical_results` | A second run gives an identical file | ✅ PASS |
+| 99 | `test_nothing_is_written_to_the_repository_results_folder` | The tests leave the repository's `results/` unchanged | ✅ PASS |
 
 ## 4. Manual / end-to-end checks
 
