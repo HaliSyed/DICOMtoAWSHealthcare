@@ -224,6 +224,36 @@ The synthetic cohort for experiments E3 and E7 (see `docs/protocol.md`), built b
 | 67 | `test_same_seed_same_cohort_different_seed_different` | The same seed rebuilds a byte-identical cohort and manifest; a different seed gives a different cohort | ✅ PASS |
 | 68 | `test_manifest_written_and_folders_carry_no_names` | The manifest on disk equals the one returned; folder names are opaque (`p000/s0`), never patient names | ✅ PASS |
 
+### E1 adapter: `tests/test_e1_midi_score.py`
+
+Fixture only: the synthetic fixture files copied under `.dcm` names, and a stand-in scorer. The real scorer is **not** run and no MIDI-B file is read.
+
+| # | Test | What it proves | Result |
+|---|---|---|---|
+| 111 | `test_every_file_is_written_even_if_it_would_be_quarantined` | Every readable file is de-identified and written, so E1 scores all outputs and E2(a) can ask which leaking ones were held back | ✅ PASS |
+| 112 | `test_the_uid_mapping_holds_every_new_uid_the_scorer_will_look_up` | Study, series and SOP UIDs are all in our mapping, old and new | ✅ PASS |
+| 113 | `test_the_uid_mapping_agrees_with_what_is_in_each_file` | The new UID in the mapping is the one written in the output file | ✅ PASS |
+| 114 | `test_the_patient_mapping_sends_each_original_id_to_the_token_written_in_the_files` | The patient-ID mapping equals the tokens in the outputs | ✅ PASS |
+| 115 | `test_the_quarantine_decision_equals_the_pipelines_own` | The adapter's quarantine decision equals the pipeline's `ingest` decision on the same files (both outcomes occur) | ✅ PASS |
+| 116 | `test_a_file_that_is_not_dicom_is_skipped_and_counted` | A non-DICOM file is counted as skipped, not an error | ✅ PASS |
+| 117 | `test_only_dcm_files_are_picked_up_from_a_retriever_folder` | The retriever's per-series `.csv` and metadata files are ignored | ✅ PASS |
+| 118 | `test_the_config_has_every_key_the_scorer_checks` | The scorer's JSON config has every key it requires, with forward-slash paths | ✅ PASS |
+| 119 | `test_the_scorer_runs_only_at_the_pinned_commit` | A scorer checkout that is not the pin stops the run; the two scorer stages run in order from the scorer folder | ✅ PASS |
+| 120 | `test_a_failed_scorer_stage_is_an_error_without_quoting_its_output` | A failing stage raises an error with its exit code only | ✅ PASS |
+| 121 | `test_categories_follow_the_scorers_own_rule` (15 cases) | Category and subcategory match the scorer's own `check_category` for every action | ✅ PASS |
+| 122 | `test_scores_count_pass_fail_and_blank_per_category` | Pass, fail and blank are counted per category, with the scorer's total and Wilson intervals | ✅ PASS |
+| 123 | `test_a_validation_run_writes_provenance_scores_and_the_scorer_output` | `run.json` (scorer pin, dataset DOI and dates), `scores.csv` and the copied scorer output; no paths or file names; nothing written to `results/` | ✅ PASS |
+| 124 | `test_a_missing_answer_key_stops_before_anything_is_run` | Without the extracted key nothing is created | ✅ PASS |
+| 125 | `test_the_test_split_needs_confirmation` | The Test split needs `--confirm-test-run` | ✅ PASS |
+| 126 | `test_the_test_split_waits_for_the_release_tag` | The Test split is refused until the development-complete tag exists | ✅ PASS |
+| 175 | `test_the_lock_requires_the_development_complete_tag_v0_3_0` | The lock checks the tag `v0.3.0` | ✅ PASS |
+| 176 | `test_the_frozen_protocol_tag_alone_is_not_enough_for_the_test_split` | With only `v0.2.0` (the frozen protocol) the Test split is refused, and the message names `v0.3.0` | ✅ PASS |
+| 127 | `test_the_test_split_needs_head_at_or_after_the_tag` | HEAD must be at or after the tag | ✅ PASS |
+| 128 | `test_the_test_split_is_allowed_once_and_a_repeat_needs_a_deviation` | A second Test run is refused unless a deviation is named | ✅ PASS |
+| 129 | `test_a_test_run_is_refused_before_any_work_without_the_tag` | A refused Test run creates no folders | ✅ PASS |
+| 177 | `test_the_status_file_records_why_each_file_was_held_and_matches_the_pipeline` | The status file has one column per reason (burned-in text risk, residual identifier); a file is held exactly when one applies; both columns agree with the reasons `ingest` stores in the database | ✅ PASS |
+| 178 | `test_a_residual_identifier_is_recorded_as_its_own_reason` | A patient's name placed in a field the rules leave alone is recorded as a residual-identifier hold | ✅ PASS |
+
 ### 3.9 MIDI-B scorer pin: `tests/test_midi_b_pin.py`
 
 | # | Test | What it proves | Result |
@@ -234,6 +264,25 @@ The synthetic cohort for experiments E3 and E7 (see `docs/protocol.md`), built b
 
 ---
 
+### E2(b) script: `tests/test_e2b_planted_identifiers.py`
+
+Fixture only: a 30-patient cohort in a temporary folder, plus stand-in verifiers to check the accounting. The script is **not** run for results.
+
+| # | Test | What it proves | Result |
+|---|---|---|---|
+| 100 | `test_plant_writes_the_value_into_each_location` | A plant really lands in a top-level attribute, a nested sequence item, a private tag and a free-text comment | ✅ PASS |
+| 101 | `test_unknown_location_is_rejected` | An unknown location is an error, not a silent skip | ✅ PASS |
+| 102 | `test_two_hundred_plants_fifty_per_location_over_at_least_twenty_files` | 200 plants, 50 in each location, spread over 25 files | ✅ PASS |
+| 103 | `test_sensitivity_rows_are_consistent` | Location counts add up to the overall count; intervals contain the estimate; the false-positive row counts files tested | ✅ PASS |
+| 104 | `test_a_blind_verifier_gets_zero_sensitivity` | A verifier that finds nothing scores 0 detected | ✅ PASS |
+| 105 | `test_a_verifier_that_only_reads_comments_detects_only_free_text` | Detection is attributed per location | ✅ PASS |
+| 106 | `test_a_flag_that_was_already_there_is_not_counted_as_a_detection` | A file flagged before planting does not count as detecting a plant | ✅ PASS |
+| 107 | `test_run_json_records_provenance` | Experiment, seed, 40-character commit, dataset hash | ✅ PASS |
+| 108 | `test_outputs_hold_no_planted_values_ids_or_paths` | The planted value, IDs and paths are not stored | ✅ PASS |
+| 109 | `test_same_seed_gives_identical_files` | A second run gives byte-identical CSVs | ✅ PASS |
+| 110 | `test_nothing_is_written_to_the_repository_results_folder` | The tests leave the repository's `results/` unchanged | ✅ PASS |
+| 174 | `test_a_source_folder_with_stray_files_runs_and_counts_them` | On site, files that are not DICOM (a thumbnail, a log) are left out and counted in `run.json`, and the run still completes | ✅ PASS |
+
 ### 3.9 PostgreSQL: `tests/test_postgres.py`
 
 Run on 2026-11-26 against a throwaway local PostgreSQL 18.0 server (Windows, psycopg 3.3.9, `DEID_TEST_POSTGRES_URL=postgresql+psycopg://…`). Without that variable the test is skipped. The test drops and recreates the `public` schema, so it needs a disposable database.
@@ -243,6 +292,25 @@ Run on 2026-11-26 against a throwaway local PostgreSQL 18.0 server (Windows, psy
 | 76 | `test_postgres_matches_sqlite_and_reingest_is_idempotent` | The same synthetic files ingested into SQLite and PostgreSQL (utility profile) give identical database reports (patients, studies, series, instances, status and modality counts, audit events); no failures. The audit `actions` column is `jsonb`. Ingesting again adds no rows (all files are duplicates). | ✅ PASS (with a server) |
 
 Also checked once with a one-off script: the PostgreSQL tables (all text values of all five tables) contain none of the 166 PHI values collected from the raw files, 0 leaks; 3 foreign keys exist; 0 `FAILED` audit events.
+
+### E4 script: `tests/test_e4_quarantine.py`
+
+Fixture only: the synthetic fixture files copied under `.dcm` names. The script is **not** run for results.
+
+| # | Test | What it proves | Result |
+|---|---|---|---|
+| 145 | `test_the_decision_equals_the_pipelines_status_and_reasons` | The quarantined count, and the burned-in and residual-identifier counts, equal what `ingest` records in the database (both outcomes occur) | ✅ PASS |
+| 146 | `test_totals_add_up_by_modality_and_overall` | Modality totals sum to the overall row; the all-except-ultrasound row excludes ultrasound | ✅ PASS |
+| 147 | `test_any_is_at_least_each_reason_and_at_most_their_sum` | A file with both reasons is counted once under "any" | ✅ PASS |
+| 148 | `test_every_rate_has_its_count_denominator_and_an_ordered_interval` | Every rate is count over total, inside its Wilson interval | ✅ PASS |
+| 149 | `test_quarantine_csv_has_the_schema_columns` | The CSV has the columns in `docs/results_schema.md` | ✅ PASS |
+| 150 | `test_cells_under_five_files_are_suppressed_on_site` | On site, a row with fewer than 5 files or fewer than 5 quarantined shows "<5" with no rate or interval | ✅ PASS |
+| 151 | `test_nothing_is_suppressed_when_the_flag_is_off` | Public data is not suppressed | ✅ PASS |
+| 152 | `test_run_json_records_provenance_and_the_suppression_rule` | Experiment, seed, commit, dataset hash and the suppression threshold are recorded | ✅ PASS |
+| 153 | `test_a_file_that_is_not_dicom_is_counted_as_skipped` | An unreadable file is counted, not an error | ✅ PASS |
+| 154 | `test_outputs_hold_no_file_names_uids_or_paths` | No file names, UIDs or paths in any output | ✅ PASS |
+| 155 | `test_same_input_gives_an_identical_table` | A second run gives an identical table | ✅ PASS |
+| 156 | `test_nothing_is_written_to_the_repository_results_folder` | The tests leave `results/` unchanged | ✅ PASS |
 
 ### 3.10 E7 script: `tests/test_e7_age_fidelity.py`
 
@@ -264,6 +332,23 @@ Fixture only: a 30-patient cohort built in a temporary folder. The script is **n
 | 88 | `test_nothing_is_written_to_the_repository_results_folder` | The tests leave the repository's `results/` unchanged | ✅ PASS |
 | 89 | `test_clean_tree_is_required_by_default` | A dirty working tree stops a real run | ✅ PASS |
 
+### E6 script: `tests/test_e6_performance.py`
+
+Fixture only: the synthetic fixture files copied under `.dcm` names. Timing numbers from these tests mean nothing; they only check the mechanics. The script is **not** run for results.
+
+| # | Test | What it proves | Result |
+|---|---|---|---|
+| 157 | `test_one_measurement_reports_files_bytes_seconds_and_peak_memory` | One ingest reports files, bytes, seconds and peak memory; its temporary output is deleted and the input is untouched | ✅ PASS |
+| 158 | `test_peak_memory_is_a_positive_number_of_bytes` | The peak-memory reading works on this platform | ✅ PASS |
+| 159 | `test_a_fresh_process_reports_its_own_measurement` | A child process returns its own measurement line | ✅ PASS |
+| 160 | `test_a_failed_child_is_an_error_with_its_exit_code_only` | A failing run raises an error with its exit code, not its output | ✅ PASS |
+| 161 | `test_a_child_without_a_result_line_is_an_error` | A silent child is an error | ✅ PASS |
+| 162 | `test_rows_use_files_per_second_and_megabytes_of_a_million_bytes` | Files per second and MB per second (10^6 bytes) are computed as stated | ✅ PASS |
+| 163 | `test_the_summary_leaves_out_the_warm_up_and_gives_median_and_range` | Median, minimum and maximum come from the 5 measured runs only | ✅ PASS |
+| 164 | `test_a_run_makes_one_warm_up_then_five_measured_runs` | One warm-up plus five runs, the warm-up marked in `timing.csv` | ✅ PASS |
+| 165 | `test_the_machine_is_stated_in_run_json` | OS, CPU, RAM, Python, disk size, package versions and the operator's note are recorded | ✅ PASS |
+| 166 | `test_a_real_run_end_to_end_on_the_fixture` | Real child processes complete a warm-up and measured runs; outputs hold no paths or file names; `results/` is unchanged | ✅ PASS |
+
 ### 3.11 E3 script: `tests/test_e3_linkage.py`
 
 Fixture only. The statistics function is tested on hand-made records, then the real pipeline on a 30-patient cohort. The script is **not** run for results.
@@ -280,6 +365,29 @@ Fixture only. The statistics function is tested on hand-made records, then the r
 | 97 | `test_outputs_hold_no_tokens_ids_or_paths` | No tokens, IDs or paths in any output | ✅ PASS |
 | 98 | `test_same_seed_gives_identical_results` | A second run gives an identical file | ✅ PASS |
 | 99 | `test_nothing_is_written_to_the_repository_results_folder` | The tests leave the repository's `results/` unchanged | ✅ PASS |
+
+### 3.14 E5 script: `tests/test_e5_agreement.py`
+
+Fixture only: small stand-in `.xlsx` forms built in a temporary folder. The script is **not** run on the real forms for results.
+
+| # | Test | What it proves | Result |
+|---|---|---|---|
+| 130 | `test_kappa_matches_a_hand_calculation` | The classic 50-item example gives kappa 0.40 | ✅ PASS |
+| 131 | `test_perfect_agreement_is_one_and_chance_level_is_zero` | Kappa is 1 for identical ratings and 0 at chance level | ✅ PASS |
+| 132 | `test_kappa_is_undefined_when_both_raters_use_one_category` | A degenerate case gives no kappa, not a wrong number | ✅ PASS |
+| 133 | `test_weighted_kappa_equals_kappa_for_two_categories_and_penalises_near_misses_less` | Linear weights behave as defined | ✅ PASS |
+| 134 | `test_bootstrap_interval_contains_the_estimate_and_is_reproducible` | The 95% bootstrap interval holds the estimate and repeats with the same seed | ✅ PASS |
+| 135 | `test_a_form_is_read_after_the_filler_rows` | The form reader finds the header, attribute names, ratings and reasons | ✅ PASS |
+| 136 | `test_a_blank_or_unknown_rating_is_refused_without_quoting_it` | A bad rating stops the run and names the item, not the value | ✅ PASS |
+| 137 | `test_forms_must_list_the_same_attributes_in_the_same_order` | Mismatched forms are refused | ✅ PASS |
+| 138 | `test_the_primary_pairing_is_sana_against_the_paediatrics_form` | Primary is Dr. Sana vs the Paediatrics form; sensitivity is the Paediatrics and Oncology form | ✅ PASS |
+| 139 | `test_her_agreement_with_herself_is_reported_separately` | Dr. Itrat Fatima's two forms are compared separately and flagged as not inter-rater agreement | ✅ PASS |
+| 140 | `test_agreement_json_has_kappa_weighted_kappa_intervals_and_the_confusion_matrix` | Kappa and weighted kappa with intervals, and a confusion matrix that adds up | ✅ PASS |
+| 141 | `test_ratings_csv_keeps_both_independent_ratings_and_leaves_resolved_empty` | Both independent ratings and reasons are kept; `resolved` stays empty until the consensus round | ✅ PASS |
+| 142 | `test_run_json_hashes_the_three_forms` | `run.json` has the experiment, seed, commit and a hash of the three forms | ✅ PASS |
+| 143 | `test_outputs_contain_no_paths_and_the_run_is_reproducible` | No file paths in outputs; a second run is identical | ✅ PASS |
+| 144 | `test_nothing_is_written_to_the_repository_results_folder` | The tests leave `results/` unchanged | ✅ PASS |
+
 
 ## 4. Manual / end-to-end checks
 
