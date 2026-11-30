@@ -658,7 +658,15 @@ If you use this software, please cite it. GitHub's **"Cite this repository"** bu
 MIT, see [LICENSE](LICENSE). Fork it, use it in your own workshop, and adapt
 the generators for your own synthetic datasets.
 
-## Author
+## Authors and study team
 
-**Syed Haider Ali**, Aitropolis Technologies · AWS Community Builder
-Session: *From DICOM to Diagnosis: Building a Medical Imaging AI Pipeline on AWS*, AWS Community Day UAE 2026
+- **Syed Haider Ali**, Aitropolis Technologies · AWS Community Builder.
+  Session: *From DICOM to Diagnosis: Building a Medical Imaging AI Pipeline on AWS*, AWS Community Day UAE 2026.
+- **Raza Abbas** ([razaidee on GitHub](https://github.com/razaidee)), co-author. Reviews and approves the study protocol and every
+  change to it and to the code; the frozen protocol changes only with his agreement.
+- **Dr. Syeda Sana Ali**, Specialist Obstetrician and Gynaecologist, Al Tadawi Specialty Hospital, Dubai, UAE.
+  Clinical rater in experiment E5.
+- **Dr. Syeda Itrat Fatima**, Senior Clinical Fellow, Paediatrics, Addenbrooke's Hospital, Cambridge, UK.
+  Clinical rater in experiment E5 (Paediatrics form primary, Paediatrics and Oncology form as a sensitivity analysis).
+
+What the raters rate, and how agreement is measured, is described in [docs/protocol.md](docs/protocol.md).
