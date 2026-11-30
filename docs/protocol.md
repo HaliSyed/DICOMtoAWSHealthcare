@@ -337,3 +337,15 @@ results it affects.
 - *Results affected.* None. The protocol and the analysis plan are unchanged;
   only the tooling was added. This applies to every experiment, including the
   on-site runs.
+
+**4. 2026-11-30. E1: the tag `v0.3.0` ("development complete") is the gate for the Test run.**
+- *What changed.* Section 2.1 says the MIDI-B Test set is run once, at the
+  frozen commit, after all development has stopped. That rule is made
+  checkable. The E1 script refuses the Test split unless the tag `v0.3.0`
+  exists and HEAD is at or after it. `v0.3.0` is created only after every
+  experiment script is merged and E1 has been developed on the Validation set.
+  The tag `v0.2.0` (the frozen protocol) alone is not enough. The script also
+  refuses without `--confirm-test-run`, and refuses a second Test run unless a
+  deviation is named.
+- *Why.* To show that nothing was tuned on the Test set.
+- *Results affected.* None. No analysis choice changes; a lock is added.
