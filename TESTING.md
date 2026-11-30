@@ -263,6 +263,25 @@ Run on 2026-11-26 against a throwaway local PostgreSQL 18.0 server (Windows, psy
 
 Also checked once with a one-off script: the PostgreSQL tables (all text values of all five tables) contain none of the 166 PHI values collected from the raw files, 0 leaks; 3 foreign keys exist; 0 `FAILED` audit events.
 
+### E4 script: `tests/test_e4_quarantine.py`
+
+Fixture only: the synthetic fixture files copied under `.dcm` names. The script is **not** run for results.
+
+| # | Test | What it proves | Result |
+|---|---|---|---|
+| 145 | `test_the_decision_equals_the_pipelines_status_and_reasons` | The quarantined count, and the burned-in and residual-identifier counts, equal what `ingest` records in the database (both outcomes occur) | ✅ PASS |
+| 146 | `test_totals_add_up_by_modality_and_overall` | Modality totals sum to the overall row; the all-except-ultrasound row excludes ultrasound | ✅ PASS |
+| 147 | `test_any_is_at_least_each_reason_and_at_most_their_sum` | A file with both reasons is counted once under "any" | ✅ PASS |
+| 148 | `test_every_rate_has_its_count_denominator_and_an_ordered_interval` | Every rate is count over total, inside its Wilson interval | ✅ PASS |
+| 149 | `test_quarantine_csv_has_the_schema_columns` | The CSV has the columns in `docs/results_schema.md` | ✅ PASS |
+| 150 | `test_cells_under_five_files_are_suppressed_on_site` | On site, a row with fewer than 5 files or fewer than 5 quarantined shows "<5" with no rate or interval | ✅ PASS |
+| 151 | `test_nothing_is_suppressed_when_the_flag_is_off` | Public data is not suppressed | ✅ PASS |
+| 152 | `test_run_json_records_provenance_and_the_suppression_rule` | Experiment, seed, commit, dataset hash and the suppression threshold are recorded | ✅ PASS |
+| 153 | `test_a_file_that_is_not_dicom_is_counted_as_skipped` | An unreadable file is counted, not an error | ✅ PASS |
+| 154 | `test_outputs_hold_no_file_names_uids_or_paths` | No file names, UIDs or paths in any output | ✅ PASS |
+| 155 | `test_same_input_gives_an_identical_table` | A second run gives an identical table | ✅ PASS |
+| 156 | `test_nothing_is_written_to_the_repository_results_folder` | The tests leave `results/` unchanged | ✅ PASS |
+
 ### 3.10 E7 script: `tests/test_e7_age_fidelity.py`
 
 Fixture only: a 30-patient cohort built in a temporary folder. The script is **not** run for results.
