@@ -234,6 +234,25 @@ The synthetic cohort for experiments E3 and E7 (see `docs/protocol.md`), built b
 
 ---
 
+### E2(b) script: `tests/test_e2b_planted_identifiers.py`
+
+Fixture only: a 30-patient cohort in a temporary folder, plus stand-in verifiers to check the accounting. The script is **not** run for results.
+
+| # | Test | What it proves | Result |
+|---|---|---|---|
+| 100 | `test_plant_writes_the_value_into_each_location` | A plant really lands in a top-level attribute, a nested sequence item, a private tag and a free-text comment | ✅ PASS |
+| 101 | `test_unknown_location_is_rejected` | An unknown location is an error, not a silent skip | ✅ PASS |
+| 102 | `test_two_hundred_plants_fifty_per_location_over_at_least_twenty_files` | 200 plants, 50 in each location, spread over 25 files | ✅ PASS |
+| 103 | `test_sensitivity_rows_are_consistent` | Location counts add up to the overall count; intervals contain the estimate; the false-positive row counts files tested | ✅ PASS |
+| 104 | `test_a_blind_verifier_gets_zero_sensitivity` | A verifier that finds nothing scores 0 detected | ✅ PASS |
+| 105 | `test_a_verifier_that_only_reads_comments_detects_only_free_text` | Detection is attributed per location | ✅ PASS |
+| 106 | `test_a_flag_that_was_already_there_is_not_counted_as_a_detection` | A file flagged before planting does not count as detecting a plant | ✅ PASS |
+| 107 | `test_run_json_records_provenance` | Experiment, seed, 40-character commit, dataset hash | ✅ PASS |
+| 108 | `test_outputs_hold_no_planted_values_ids_or_paths` | The planted value, IDs and paths are not stored | ✅ PASS |
+| 109 | `test_same_seed_gives_identical_files` | A second run gives byte-identical CSVs | ✅ PASS |
+| 110 | `test_nothing_is_written_to_the_repository_results_folder` | The tests leave the repository's `results/` unchanged | ✅ PASS |
+| 174 | `test_a_source_folder_with_stray_files_runs_and_counts_them` | On site, files that are not DICOM (a thumbnail, a log) are left out and counted in `run.json`, and the run still completes | ✅ PASS |
+
 ### 3.9 PostgreSQL: `tests/test_postgres.py`
 
 Run on 2026-11-26 against a throwaway local PostgreSQL 18.0 server (Windows, psycopg 3.3.9, `DEID_TEST_POSTGRES_URL=postgresql+psycopg://…`). Without that variable the test is skipped. The test drops and recreates the `public` schema, so it needs a disposable database.
@@ -297,6 +316,29 @@ Fixture only. The statistics function is tested on hand-made records, then the r
 | 97 | `test_outputs_hold_no_tokens_ids_or_paths` | No tokens, IDs or paths in any output | ✅ PASS |
 | 98 | `test_same_seed_gives_identical_results` | A second run gives an identical file | ✅ PASS |
 | 99 | `test_nothing_is_written_to_the_repository_results_folder` | The tests leave the repository's `results/` unchanged | ✅ PASS |
+
+### 3.14 E5 script: `tests/test_e5_agreement.py`
+
+Fixture only: small stand-in `.xlsx` forms built in a temporary folder. The script is **not** run on the real forms for results.
+
+| # | Test | What it proves | Result |
+|---|---|---|---|
+| 130 | `test_kappa_matches_a_hand_calculation` | The classic 50-item example gives kappa 0.40 | ✅ PASS |
+| 131 | `test_perfect_agreement_is_one_and_chance_level_is_zero` | Kappa is 1 for identical ratings and 0 at chance level | ✅ PASS |
+| 132 | `test_kappa_is_undefined_when_both_raters_use_one_category` | A degenerate case gives no kappa, not a wrong number | ✅ PASS |
+| 133 | `test_weighted_kappa_equals_kappa_for_two_categories_and_penalises_near_misses_less` | Linear weights behave as defined | ✅ PASS |
+| 134 | `test_bootstrap_interval_contains_the_estimate_and_is_reproducible` | The 95% bootstrap interval holds the estimate and repeats with the same seed | ✅ PASS |
+| 135 | `test_a_form_is_read_after_the_filler_rows` | The form reader finds the header, attribute names, ratings and reasons | ✅ PASS |
+| 136 | `test_a_blank_or_unknown_rating_is_refused_without_quoting_it` | A bad rating stops the run and names the item, not the value | ✅ PASS |
+| 137 | `test_forms_must_list_the_same_attributes_in_the_same_order` | Mismatched forms are refused | ✅ PASS |
+| 138 | `test_the_primary_pairing_is_sana_against_the_paediatrics_form` | Primary is Dr. Sana vs the Paediatrics form; sensitivity is the Paediatrics and Oncology form | ✅ PASS |
+| 139 | `test_her_agreement_with_herself_is_reported_separately` | Dr. Itrat Fatima's two forms are compared separately and flagged as not inter-rater agreement | ✅ PASS |
+| 140 | `test_agreement_json_has_kappa_weighted_kappa_intervals_and_the_confusion_matrix` | Kappa and weighted kappa with intervals, and a confusion matrix that adds up | ✅ PASS |
+| 141 | `test_ratings_csv_keeps_both_independent_ratings_and_leaves_resolved_empty` | Both independent ratings and reasons are kept; `resolved` stays empty until the consensus round | ✅ PASS |
+| 142 | `test_run_json_hashes_the_three_forms` | `run.json` has the experiment, seed, commit and a hash of the three forms | ✅ PASS |
+| 143 | `test_outputs_contain_no_paths_and_the_run_is_reproducible` | No file paths in outputs; a second run is identical | ✅ PASS |
+| 144 | `test_nothing_is_written_to_the_repository_results_folder` | The tests leave `results/` unchanged | ✅ PASS |
+
 
 ## 4. Manual / end-to-end checks
 

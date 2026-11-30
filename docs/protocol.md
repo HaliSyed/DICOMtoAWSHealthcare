@@ -337,3 +337,15 @@ results it affects.
 - *Results affected.* None. The protocol and the analysis plan are unchanged;
   only the tooling was added. This applies to every experiment, including the
   on-site runs.
+
+**3. 2026-11-30. E5: the raters' consensus meeting took place before the official kappa run.**
+- *What changed.* E5 says disagreements are resolved by discussion after kappa
+  is computed. The two raters met on 2026-11-30 and resolved their 8
+  disagreements (of 63 attributes) before the official kappa run, because the
+  pull request holding the E5 script was still waiting to be merged.
+- *Why.* The script could only be run from a merged commit, and the meeting
+  could not wait for the merge.
+- *Results affected.* None expected. Kappa is computed only from the raters'
+  independent forms, which were not changed: the official run records their
+  SHA-256 in `run.json`. The resolved ratings are reported as resolved ratings
+  and kept apart from the independent ones.
