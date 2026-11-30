@@ -224,6 +224,36 @@ The synthetic cohort for experiments E3 and E7 (see `docs/protocol.md`), built b
 | 67 | `test_same_seed_same_cohort_different_seed_different` | The same seed rebuilds a byte-identical cohort and manifest; a different seed gives a different cohort | ✅ PASS |
 | 68 | `test_manifest_written_and_folders_carry_no_names` | The manifest on disk equals the one returned; folder names are opaque (`p000/s0`), never patient names | ✅ PASS |
 
+### E1 adapter: `tests/test_e1_midi_score.py`
+
+Fixture only: the synthetic fixture files copied under `.dcm` names, and a stand-in scorer. The real scorer is **not** run and no MIDI-B file is read.
+
+| # | Test | What it proves | Result |
+|---|---|---|---|
+| 111 | `test_every_file_is_written_even_if_it_would_be_quarantined` | Every readable file is de-identified and written, so E1 scores all outputs and E2(a) can ask which leaking ones were held back | ✅ PASS |
+| 112 | `test_the_uid_mapping_holds_every_new_uid_the_scorer_will_look_up` | Study, series and SOP UIDs are all in our mapping, old and new | ✅ PASS |
+| 113 | `test_the_uid_mapping_agrees_with_what_is_in_each_file` | The new UID in the mapping is the one written in the output file | ✅ PASS |
+| 114 | `test_the_patient_mapping_sends_each_original_id_to_the_token_written_in_the_files` | The patient-ID mapping equals the tokens in the outputs | ✅ PASS |
+| 115 | `test_the_quarantine_decision_equals_the_pipelines_own` | The adapter's quarantine decision equals the pipeline's `ingest` decision on the same files (both outcomes occur) | ✅ PASS |
+| 116 | `test_a_file_that_is_not_dicom_is_skipped_and_counted` | A non-DICOM file is counted as skipped, not an error | ✅ PASS |
+| 117 | `test_only_dcm_files_are_picked_up_from_a_retriever_folder` | The retriever's per-series `.csv` and metadata files are ignored | ✅ PASS |
+| 118 | `test_the_config_has_every_key_the_scorer_checks` | The scorer's JSON config has every key it requires, with forward-slash paths | ✅ PASS |
+| 119 | `test_the_scorer_runs_only_at_the_pinned_commit` | A scorer checkout that is not the pin stops the run; the two scorer stages run in order from the scorer folder | ✅ PASS |
+| 120 | `test_a_failed_scorer_stage_is_an_error_without_quoting_its_output` | A failing stage raises an error with its exit code only | ✅ PASS |
+| 121 | `test_categories_follow_the_scorers_own_rule` (15 cases) | Category and subcategory match the scorer's own `check_category` for every action | ✅ PASS |
+| 122 | `test_scores_count_pass_fail_and_blank_per_category` | Pass, fail and blank are counted per category, with the scorer's total and Wilson intervals | ✅ PASS |
+| 123 | `test_a_validation_run_writes_provenance_scores_and_the_scorer_output` | `run.json` (scorer pin, dataset DOI and dates), `scores.csv` and the copied scorer output; no paths or file names; nothing written to `results/` | ✅ PASS |
+| 124 | `test_a_missing_answer_key_stops_before_anything_is_run` | Without the extracted key nothing is created | ✅ PASS |
+| 125 | `test_the_test_split_needs_confirmation` | The Test split needs `--confirm-test-run` | ✅ PASS |
+| 126 | `test_the_test_split_waits_for_the_release_tag` | The Test split is refused until the development-complete tag exists | ✅ PASS |
+| 175 | `test_the_lock_requires_the_development_complete_tag_v0_3_0` | The lock checks the tag `v0.3.0` | ✅ PASS |
+| 176 | `test_the_frozen_protocol_tag_alone_is_not_enough_for_the_test_split` | With only `v0.2.0` (the frozen protocol) the Test split is refused, and the message names `v0.3.0` | ✅ PASS |
+| 127 | `test_the_test_split_needs_head_at_or_after_the_tag` | HEAD must be at or after the tag | ✅ PASS |
+| 128 | `test_the_test_split_is_allowed_once_and_a_repeat_needs_a_deviation` | A second Test run is refused unless a deviation is named | ✅ PASS |
+| 129 | `test_a_test_run_is_refused_before_any_work_without_the_tag` | A refused Test run creates no folders | ✅ PASS |
+| 177 | `test_the_status_file_records_why_each_file_was_held_and_matches_the_pipeline` | The status file has one column per reason (burned-in text risk, residual identifier); a file is held exactly when one applies; both columns agree with the reasons `ingest` stores in the database | ✅ PASS |
+| 178 | `test_a_residual_identifier_is_recorded_as_its_own_reason` | A patient's name placed in a field the rules leave alone is recorded as a residual-identifier hold | ✅ PASS |
+
 ### 3.9 MIDI-B scorer pin: `tests/test_midi_b_pin.py`
 
 | # | Test | What it proves | Result |

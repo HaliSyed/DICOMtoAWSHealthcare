@@ -349,3 +349,17 @@ results it affects.
   independent forms, which were not changed: the official run records their
   SHA-256 in `run.json`. The resolved ratings are reported as resolved ratings
   and kept apart from the independent ones.
+
+**4. 2026-11-30. E1: the tag `v0.3.0` ("development complete") is the gate for the Test run.**
+- *What changed.* Section 2.1 says the MIDI-B Test set is run once, at the
+  frozen commit, after all development has stopped. That rule is made
+  checkable. The E1 script refuses the Test split unless the tag `v0.3.0`
+  exists and HEAD is at or after it. `v0.3.0` is created only after every
+  experiment script is merged, the pipeline's rules have been checked against
+  the standard's de-identification table (PS3.15 Table E.1-1) with every gap
+  fixed, and E1 and E2(a) have been developed and rerun on the Validation set.
+  The tag `v0.2.0` (the frozen protocol) alone is not enough. The script also
+  refuses without `--confirm-test-run`, and refuses a second Test run unless a
+  deviation is named.
+- *Why.* To show that nothing was tuned on the Test set.
+- *Results affected.* None. No analysis choice changes; a lock is added.
