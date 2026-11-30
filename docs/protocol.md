@@ -363,3 +363,20 @@ results it affects.
   deviation is named.
 - *Why.* To show that nothing was tuned on the Test set.
 - *Results affected.* None. No analysis choice changes; a lock is added.
+
+**5. 2026-11-30. Clarification: what counts as a leaking file in E2(a), and E2(a) reports two rates.**
+- *What changed.* E2(a) says "every file that E1 scores as still leaking" without
+  defining it. A file is leaking if at least one HIPAA-category check of the
+  official MIDI-B scorer failed with the action `text_removed`, `date_shifted`,
+  `pixels_hidden` or `uid_changed`. A failed retention check (a check that
+  expects an attribute to be kept) is not a leak. E2(a) reports two rates, each
+  with a 95% CI: the share of leaking files that were quarantined (the primary
+  metric), and the share of files with no such failed check that were
+  quarantined anyway.
+- *Why.* The scorer also fails files for retention checks, which expose no
+  identifier. The capture rate alone cannot show what quarantine costs: a
+  pipeline that held every file would score 100%.
+- *Results affected.* E2(a) only. The development run on the Validation set,
+  which is not a result for reporting, gave 90.8% of leaking files and 43.2% of
+  the other files quarantined. The paper reports the Test values of both rates.
+  The definition was fixed on the Validation set, before any Test run.
