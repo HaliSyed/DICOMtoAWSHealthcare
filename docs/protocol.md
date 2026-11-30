@@ -355,7 +355,9 @@ results it affects.
   frozen commit, after all development has stopped. That rule is made
   checkable. The E1 script refuses the Test split unless the tag `v0.3.0`
   exists and HEAD is at or after it. `v0.3.0` is created only after every
-  experiment script is merged and E1 has been developed on the Validation set.
+  experiment script is merged, the pipeline's rules have been checked against
+  the standard's de-identification table (PS3.15 Table E.1-1) with every gap
+  fixed, and E1 and E2(a) have been developed and rerun on the Validation set.
   The tag `v0.2.0` (the frozen protocol) alone is not enough. The script also
   refuses without `--confirm-test-run`, and refuses a second Test run unless a
   deviation is named.
