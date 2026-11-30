@@ -662,7 +662,7 @@ the generators for your own synthetic datasets.
 
 - **Syed Haider Ali**, Aitropolis Technologies · AWS Community Builder.
   Session: *From DICOM to Diagnosis: Building a Medical Imaging AI Pipeline on AWS*, AWS Community Day UAE 2026.
-- **Raza Abbas** ([razaidee on GitHub](https://github.com/razaidee)), co-author. Reviews and approves the study protocol and every
+- **Syed Raza Abbas**, Aitropolis Technologies Ltd ([razaidee on GitHub](https://github.com/razaidee)), co-author. Reviews and approves the study protocol and every
   change to it and to the code; the frozen protocol changes only with his agreement.
 - **Dr. Syeda Sana Ali**, Specialist Obstetrician and Gynaecologist, Al Tadawi Specialty Hospital, Dubai, UAE.
   Clinical rater in experiment E5.

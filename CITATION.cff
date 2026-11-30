@@ -9,7 +9,8 @@ authors:
     affiliation: Aitropolis Technologies Ltd
     email: syedhaider79@gmail.com
   - family-names: Abbas
-    given-names: Raza
+    given-names: Syed Raza
+    affiliation: Aitropolis Technologies Ltd
     website: "https://github.com/razaidee"
 repository-code: "https://github.com/HaliSyed/DICOMtoAWSHealthcare"
 license: MIT
