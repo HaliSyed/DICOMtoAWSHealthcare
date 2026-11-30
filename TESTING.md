@@ -244,6 +244,43 @@ Run on 2026-11-26 against a throwaway local PostgreSQL 18.0 server (Windows, psy
 
 Also checked once with a one-off script: the PostgreSQL tables (all text values of all five tables) contain none of the 166 PHI values collected from the raw files, 0 leaks; 3 foreign keys exist; 0 `FAILED` audit events.
 
+### 3.10 E7 script: `tests/test_e7_age_fidelity.py`
+
+Fixture only: a 30-patient cohort built in a temporary folder. The script is **not** run for results.
+
+| # | Test | What it proves | Result |
+|---|---|---|---|
+| 77 | `test_band_midpoints_follow_the_protocol` | `0-9` is 4.5, `10-19` is 14.5, `90+` is 90 | ✅ PASS |
+| 78 | `test_age_strings_convert_to_years` | Days, weeks, months and years convert to years; bad strings give none | ✅ PASS |
+| 79 | `test_true_age_is_continuous_and_groups_split_at_2_and_90` | True age is days / 365.25; groups split at 2 and 90 | ✅ PASS |
+| 80 | `test_outputs_exist_and_cover_both_profiles` | `run.json`, `age_error.csv`, `uniqueness.csv`; every profile and age group present | ✅ PASS |
+| 81 | `test_run_json_records_provenance` | Experiment, seed, 40-character commit, timestamps, dataset hash, environment | ✅ PASS |
+| 82 | `test_ninety_plus_is_capped_so_error_is_true_age_minus_90` | The over-90 group has a capped age, so its error is the true age minus 90 | ✅ PASS |
+| 83 | `test_utility_keeps_infant_age_within_one_unit_but_basic_does_not` | Utility infant error is at most one month; basic is at least 2.5 years | ✅ PASS |
+| 84 | `test_age_error_has_ordered_intervals` | Each estimate lies inside its bootstrap interval | ✅ PASS |
+| 85 | `test_uniqueness_counts_are_consistent_and_utility_is_not_less_unique` | k = 1 ≤ k < 5 ≤ records; exact age is not less unique than a 10-year band | ✅ PASS |
+| 86 | `test_outputs_hold_no_identifiers_or_paths` | No patient IDs, file names or paths in any output | ✅ PASS |
+| 87 | `test_same_seed_gives_identical_files` | A second run gives byte-identical CSVs | ✅ PASS |
+| 88 | `test_nothing_is_written_to_the_repository_results_folder` | The tests leave the repository's `results/` unchanged | ✅ PASS |
+| 89 | `test_clean_tree_is_required_by_default` | A dirty working tree stops a real run | ✅ PASS |
+
+### 3.11 E3 script: `tests/test_e3_linkage.py`
+
+Fixture only. The statistics function is tested on hand-made records, then the real pipeline on a 30-patient cohort. The script is **not** run for results.
+
+| # | Test | What it proves | Result |
+|---|---|---|---|
+| 90 | `test_perfect_linkage_gives_full_rates` | One token per patient, no collisions, no changed gaps on correct records | ✅ PASS |
+| 91 | `test_a_patient_split_across_two_tokens_is_detected` | A patient with two tokens is not counted as linked | ✅ PASS |
+| 92 | `test_a_shared_token_is_counted_as_a_collision` | One token for two patients is one collision | ✅ PASS |
+| 93 | `test_a_changed_gap_is_counted_with_its_size` | A gap that moved is counted and its size is reported | ✅ PASS |
+| 94 | `test_every_pair_of_studies_is_checked_not_only_neighbours` | 4 studies give 6 gaps | ✅ PASS |
+| 95 | `test_pipeline_meets_all_three_expectations_on_the_cohort` | On the fixture cohort both profiles keep every patient linked, with 0 collisions and 0 changed gaps | ✅ PASS |
+| 96 | `test_files_and_run_json` | `linkage.json` equals the returned result; `run.json` has the experiment, seed, commit and dataset hash | ✅ PASS |
+| 97 | `test_outputs_hold_no_tokens_ids_or_paths` | No tokens, IDs or paths in any output | ✅ PASS |
+| 98 | `test_same_seed_gives_identical_results` | A second run gives an identical file | ✅ PASS |
+| 99 | `test_nothing_is_written_to_the_repository_results_folder` | The tests leave the repository's `results/` unchanged | ✅ PASS |
+
 ### 3.14 E5 script: `tests/test_e5_agreement.py`
 
 Fixture only: small stand-in `.xlsx` forms built in a temporary folder. The script is **not** run on the real forms for results.
@@ -265,6 +302,7 @@ Fixture only: small stand-in `.xlsx` forms built in a temporary folder. The scri
 | 142 | `test_run_json_hashes_the_three_forms` | `run.json` has the experiment, seed, commit and a hash of the three forms | ✅ PASS |
 | 143 | `test_outputs_contain_no_paths_and_the_run_is_reproducible` | No file paths in outputs; a second run is identical | ✅ PASS |
 | 144 | `test_nothing_is_written_to_the_repository_results_folder` | The tests leave `results/` unchanged | ✅ PASS |
+
 
 ## 4. Manual / end-to-end checks
 
