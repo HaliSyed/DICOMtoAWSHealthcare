@@ -302,6 +302,23 @@ Fixture only: a 30-patient cohort built in a temporary folder. The script is **n
 | 88 | `test_nothing_is_written_to_the_repository_results_folder` | The tests leave the repository's `results/` unchanged | ✅ PASS |
 | 89 | `test_clean_tree_is_required_by_default` | A dirty working tree stops a real run | ✅ PASS |
 
+### E6 script: `tests/test_e6_performance.py`
+
+Fixture only: the synthetic fixture files copied under `.dcm` names. Timing numbers from these tests mean nothing; they only check the mechanics. The script is **not** run for results.
+
+| # | Test | What it proves | Result |
+|---|---|---|---|
+| 157 | `test_one_measurement_reports_files_bytes_seconds_and_peak_memory` | One ingest reports files, bytes, seconds and peak memory; its temporary output is deleted and the input is untouched | ✅ PASS |
+| 158 | `test_peak_memory_is_a_positive_number_of_bytes` | The peak-memory reading works on this platform | ✅ PASS |
+| 159 | `test_a_fresh_process_reports_its_own_measurement` | A child process returns its own measurement line | ✅ PASS |
+| 160 | `test_a_failed_child_is_an_error_with_its_exit_code_only` | A failing run raises an error with its exit code, not its output | ✅ PASS |
+| 161 | `test_a_child_without_a_result_line_is_an_error` | A silent child is an error | ✅ PASS |
+| 162 | `test_rows_use_files_per_second_and_megabytes_of_a_million_bytes` | Files per second and MB per second (10^6 bytes) are computed as stated | ✅ PASS |
+| 163 | `test_the_summary_leaves_out_the_warm_up_and_gives_median_and_range` | Median, minimum and maximum come from the 5 measured runs only | ✅ PASS |
+| 164 | `test_a_run_makes_one_warm_up_then_five_measured_runs` | One warm-up plus five runs, the warm-up marked in `timing.csv` | ✅ PASS |
+| 165 | `test_the_machine_is_stated_in_run_json` | OS, CPU, RAM, Python, disk size, package versions and the operator's note are recorded | ✅ PASS |
+| 166 | `test_a_real_run_end_to_end_on_the_fixture` | Real child processes complete a warm-up and measured runs; outputs hold no paths or file names; `results/` is unchanged | ✅ PASS |
+
 ### 3.11 E3 script: `tests/test_e3_linkage.py`
 
 Fixture only. The statistics function is tested on hand-made records, then the real pipeline on a 30-patient cohort. The script is **not** run for results.
