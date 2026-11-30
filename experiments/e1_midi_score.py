@@ -104,7 +104,7 @@ def prepare(files: list[Path], out_dir: Path, work_dir: Path, secret: bytes = E1
     work_dir.mkdir(parents=True, exist_ok=True)
     uid_map: dict[str, str] = {}
     patid_map: dict[str, str] = {}
-    status: list[tuple[str, bool]] = []
+    status: list[tuple[str, bool, bool, bool]] = []   # (new SOP UID, quarantined, burned-in risk, residual identifier)
     read = skipped = quarantined = 0
 
     for path in files:
@@ -120,14 +120,15 @@ def prepare(files: list[Path], out_dir: Path, work_dir: Path, secret: bytes = E1
         if not all(k in deid for k in ("SOPInstanceUID", "StudyInstanceUID", "SeriesInstanceUID")):
             skipped += 1
             continue
-        reasons = bool(result.burned_in_risk) or bool(
-            find_residual_phi(deid, result.original_identifiers, result.patient_token))
+        burned_in = bool(result.burned_in_risk)
+        residual = bool(find_residual_phi(deid, result.original_identifiers, result.patient_token))
+        reasons = burned_in or residual
         if old_patient_id:
             patid_map[old_patient_id] = result.patient_token
         target = out_dir / str(deid.StudyInstanceUID) / str(deid.SeriesInstanceUID) / f"{deid.SOPInstanceUID}.dcm"
         target.parent.mkdir(parents=True, exist_ok=True)
         deid.save_as(target, enforce_file_format=True)
-        status.append((str(deid.SOPInstanceUID), reasons))
+        status.append((str(deid.SOPInstanceUID), reasons, burned_in, residual))
         quarantined += reasons
         read += 1
 
@@ -135,7 +136,8 @@ def prepare(files: list[Path], out_dir: Path, work_dir: Path, secret: bytes = E1
     _write_mapping(work_dir / "patid_mapping.csv", patid_map)
     with open(work_dir / "quarantine_status.csv", "w", newline="", encoding="utf-8") as f:
         writer = csv.writer(f)
-        writer.writerow(["sop_instance_uid", "quarantined"])
+        # the two reasons are the pipeline's own: burned-in-text risk, and the residual-identifier check
+        writer.writerow(["sop_instance_uid", "quarantined", "burned_in_text_risk", "residual_identifier_check_failed"])
         writer.writerows(sorted(status))
     return {"files_seen": len(files), "files_written": read, "files_skipped": skipped,
             "quarantined": quarantined, "uid_mappings": len(uid_map), "patient_mappings": len(patid_map)}

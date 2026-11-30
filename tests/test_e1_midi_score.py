@@ -106,6 +106,36 @@ def test_the_quarantine_decision_equals_the_pipelines_own(prepared, midi_like, t
     assert ours == pipeline and True in pipeline.values() and False in pipeline.values()
 
 
+def test_the_status_file_records_why_each_file_was_held_and_matches_the_pipeline(prepared, midi_like, tmp_path):
+    base, _, _ = prepared
+    rows = _rows(base / "work" / "quarantine_status.csv")
+    assert list(rows[0]) == ["sop_instance_uid", "quarantined", "burned_in_text_risk", "residual_identifier_check_failed"]
+    for r in rows:   # a file is held exactly when at least one of the two reasons applies
+        assert (r["quarantined"] == "True") == (r["burned_in_text_risk"] == "True" or r["residual_identifier_check_failed"] == "True")
+    engine = create_engine(f"sqlite:///{(tmp_path / 'p.sqlite').as_posix()}")
+    ingest(midi_like, tmp_path / "rel", tmp_path / "q", engine, secret=e1.E1_SECRET)
+    with Session(engine) as session:
+        theirs = {sop: (reason or "") for sop, reason in session.execute(select(Instance.sop_instance_uid, Instance.status_reason))}
+    for r in rows:
+        reason = theirs[r["sop_instance_uid"]]
+        assert (r["burned_in_text_risk"] == "True") == ("BurnedInAnnotation" in reason)
+        assert (r["residual_identifier_check_failed"] == "True") == ("residual PHI check failed" in reason)
+    assert any(r["burned_in_text_risk"] == "True" for r in rows)
+
+
+def test_a_residual_identifier_is_recorded_as_its_own_reason(midi_like, tmp_path):
+    """Put the patient's own name into a field the rules leave alone: the verifier must hold the file for that reason."""
+    source = e1.dicom_files(midi_like)[0]
+    ds = pydicom.dcmread(source)
+    name = str(ds.PatientName).split("^")[0] or "Smithfield"
+    ds.DerivationDescription = f"derived for {name} and {ds.PatientID}"
+    planted = tmp_path / "planted.dcm"
+    ds.save_as(planted)
+    e1.prepare([planted], tmp_path / "out", tmp_path / "work")
+    row = _rows(tmp_path / "work" / "quarantine_status.csv")[0]
+    assert row["residual_identifier_check_failed"] == "True" and row["quarantined"] == "True"
+
+
 def test_a_file_that_is_not_dicom_is_skipped_and_counted(midi_like, tmp_path):
     junk = tmp_path / "not_an_image.dcm"
     junk.write_text("this is not a DICOM file", encoding="utf-8")

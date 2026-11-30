@@ -251,6 +251,8 @@ Fixture only: the synthetic fixture files copied under `.dcm` names, and a stand
 | 127 | `test_the_test_split_needs_head_at_or_after_the_tag` | HEAD must be at or after the tag | ✅ PASS |
 | 128 | `test_the_test_split_is_allowed_once_and_a_repeat_needs_a_deviation` | A second Test run is refused unless a deviation is named | ✅ PASS |
 | 129 | `test_a_test_run_is_refused_before_any_work_without_the_tag` | A refused Test run creates no folders | ✅ PASS |
+| 177 | `test_the_status_file_records_why_each_file_was_held_and_matches_the_pipeline` | The status file has one column per reason (burned-in text risk, residual identifier); a file is held exactly when one applies; both columns agree with the reasons `ingest` stores in the database | ✅ PASS |
+| 178 | `test_a_residual_identifier_is_recorded_as_its_own_reason` | A patient's name placed in a field the rules leave alone is recorded as a residual-identifier hold | ✅ PASS |
 
 ### 3.9 MIDI-B scorer pin: `tests/test_midi_b_pin.py`
 
