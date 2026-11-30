@@ -306,5 +306,34 @@ All resolved; the protocol is frozen.
 
 ## Deviations from this protocol
 
-None so far. Each deviation is listed here with its date, what changed, why,
-and which results it affects.
+Each deviation is listed here with its date, what changed, why, and which
+results it affects.
+
+**1. 2026-11-29. E7: the age error of the utility profile below 90 is not 0.**
+- *What changed.* The sentence in E7, "For *utility* below 90 the age is kept
+  exactly, so the error is 0", is wrong. A DICOM Age String holds whole units
+  (days, weeks, months or years), so the age written under the utility profile
+  is rounded down to its unit. Its error below 90 is up to one unit: under one
+  month for infants, under one year for adults. E7 measures against the
+  continuous true age (days between birth and study date, divided by 365.25),
+  as the protocol's own rule requires ("Error is always measured against the
+  true age"). The measurement is unchanged; only the expected value is
+  corrected.
+- *Why.* The sentence assumed an exact age could be stored, and DICOM cannot
+  store one.
+- *Results affected.* E7 age error for the utility profile below 90, which is
+  reported as measured and not as 0. The basic profile, patients aged 90 and
+  over, and the uniqueness results are not affected.
+- *Timing.* Decided before any E7 result was produced for reporting. On the
+  same day a dry run of the E7 script on the synthetic cohort was made to check
+  that it ran at full size; its output was deleted and is not used in any result.
+
+**2. 2026-11-29. Clarification: "from the v0.2.0 release" means at or after v0.2.0.**
+- *What changed.* Section 2.0 says the on-site runs happen "from the v0.2.0
+  release". The experiment scripts were added to the repository after v0.2.0,
+  so no run can come from v0.2.0 itself. The sentence is read as "at or after
+  v0.2.0", and the exact commit of every run is recorded in its `run.json`.
+- *Why.* The scripts could only be added after the protocol was frozen.
+- *Results affected.* None. The protocol and the analysis plan are unchanged;
+  only the tooling was added. This applies to every experiment, including the
+  on-site runs.
