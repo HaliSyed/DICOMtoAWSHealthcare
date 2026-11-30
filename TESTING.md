@@ -370,6 +370,30 @@ Fixture only: a hand-made scorer table and status file with seven files whose ou
 | 187 | `test_a_pipeline_that_held_everything_would_show_it_in_the_cost` | A pipeline that quarantined everything scores 100% capture and 0% specificity, so the cost line cannot be missed | ✅ PASS |
 | 188 | `test_nothing_is_written_to_the_repository_results_folder` | The tests leave `results/` unchanged | ✅ PASS |
 
+### PS3.15 Table E.1-1: `tests/test_ps315_table_e11.py`
+
+Fixture only: datasets built in memory from the standard's table (`src/dicom_deid/ps315_e11.py`, edition 2026e). The check runs the pipeline on a dataset that carries every attribute and compares each outcome with the row's code. Before the change it found **352 gaps** in 654 rows (355 inside sequences); after it, none. These tests need the pipeline code of the checkout: run them with `PYTHONPATH=src` when the package is installed from another folder.
+
+| # | Test | What it proves | Result |
+|---|---|---|---|
+| 230 | `test_the_module_holds_every_row_of_table_e11` | 653 fixed rows and 3 repeating-group rows (656 in all); no tag twice; edition 2026e | ✅ PASS |
+| 231 | `test_the_action_codes_are_those_of_the_standard_and_each_has_an_action` | Counts per code (X 416, D 93, U 55, Z 42, X/D 23, X/Z 11, X/Z/D 8, Z/D 6, X/Z/U* 2); each code has an action | ✅ PASS |
+| 232 | `test_the_builder_reads_the_layout_of_the_standards_table` | The table builder finds the right table in a page and writes the rows as data | ✅ PASS |
+| 233–236 | `test_no_row_of_table_e11_is_a_gap[…]` (4 cases) | No gap in the basic and the utility profile, at the top level and inside a sequence; every row except two is built | ✅ PASS |
+| 237 | `test_the_rows_the_check_cannot_build_are_only_file_meta_and_directory_entries` | Only (0002,0003) and (0004,1511) are not built | ✅ PASS |
+| 238 | `test_the_check_can_fail` | A pipeline that does nothing shows over 300 gaps, including Clinical Trial Time Point ID | ✅ PASS |
+| 239 | `test_each_outcome_is_judged_by_its_code` | X allows only removal; Z, D and U allow removal, emptying or replacement; none allows a kept value | ✅ PASS |
+| 240 | `test_only_the_three_options_the_pipeline_uses_allow_a_value_to_stay` | Exactly three options are used: modified dates, clean descriptors (study, series, protocol), patient characteristics (sex; plus age, size, weight in the utility profile) | ✅ PASS |
+| 241 | `test_clinical_trial_time_point_id_is_emptied_and_its_description_removed` | (0012,0050) is emptied (Z) and (0012,0051) removed (X); other clinical-trial identifiers are gone | ✅ PASS |
+| 242 | `test_an_attribute_the_table_removes_is_removed_inside_nested_sequences` | An X attribute two sequence levels deep is removed | ✅ PASS |
+| 243 | `test_dates_are_shifted_and_a_time_of_day_is_kept` | Dates and the date part of a date-time move; a time of day stays | ✅ PASS |
+| 244 | `test_sop_class_uids_stay_and_other_class_uids_are_remapped` | SOP class UIDs stay; a device class UID is remapped | ✅ PASS |
+| 245 | `test_the_media_storage_uid_in_the_file_meta_follows_the_remapped_sop_instance_uid` | (0002,0003) follows the new SOP Instance UID | ✅ PASS |
+| 246 | `test_a_dummy_value_has_the_vr_of_the_attribute` | A D attribute gets a non-empty dummy of its VR | ✅ PASS |
+| 247 | `test_the_utility_profile_still_keeps_age_size_and_weight_and_both_profiles_keep_sex` | Sex is kept in both profiles; age, size and weight only in the utility profile | ✅ PASS |
+
+Two existing tests changed because they pinned behaviour the table forbids: `tests/test_dicom_deid.py::test_person_name_inside_sequence_is_emptied` now uses a sequence and a name the table does not list, and `test_a_sequence_the_table_removes_is_removed_with_its_content` was added; `tests/test_e1_midi_score.py::test_a_residual_identifier_is_recorded_as_its_own_reason` now plants its identifier in Detector Description, which the table does not list.
+
 ## 4. Manual / end-to-end checks
 
 ### 4.1 README Quick Start, run exactly as written

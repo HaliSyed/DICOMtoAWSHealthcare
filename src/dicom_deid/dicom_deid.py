@@ -11,6 +11,9 @@ order they are applied:
      including inside sequences.
   3. Attributes in EMPTY_KEYWORDS are kept but emptied (they are Type 2 in
      most IODs, so deleting them would make the file non-conformant).
+  3b. Every attribute of PS3.15 Table E.1-1 is treated by its Basic Profile
+     code, at every level (see ps315.py): X removed, Z emptied, D replaced
+     by a dummy. The few attributes kept on purpose are listed there.
   4. Generic, recursive rules by VR -- these catch attributes nobody thought
      to list:
        PN  -> emptied (every person name, anywhere)
@@ -44,6 +47,7 @@ from .pseudonym import (
     remap_uid,
     shift_date,
 )
+from .ps315 import apply_table
 from .text_deid import redact_free_text
 
 PROFILE_VERSION = "dicom-deid 0.1: PS3.15 E.1 subset + date shift"  # LO VR: max 64 chars
@@ -287,7 +291,7 @@ def _apply_generic(ds: Dataset, days: int, secret: bytes | None, actions: Counte
             actions["datetime_shifted"] += 1
         elif vr == "UI":
             keyword = elem.keyword or ""
-            if keyword.endswith("ClassUID"):
+            if "SOPClassUID" in keyword:  # SOP class UIDs name a standard class; other class UIDs (a device's) are remapped
                 continue
             new = [str(v) if str(v).startswith(STANDARD_UID_ROOT) else remap_uid(str(v), secret) for v in vals]
             if new != [str(v) for v in vals]:
@@ -329,6 +333,9 @@ def deidentify(ds: Dataset, secret: bytes | None = None, profile: str = "basic")
         if kw in ds:
             ds[kw].value = ""
             actions["emptied"] += 1
+
+    # 2b. every attribute of PS3.15 Table E.1-1, by its Basic Profile code
+    apply_table(ds, actions)
 
     # utility profile: put back the values it keeps (top level only)
     for kw, value in keep.items():

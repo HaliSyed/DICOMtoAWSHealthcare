@@ -42,12 +42,22 @@ def test_direct_identifiers_removed(synthetic_dir):
 
 
 def test_person_name_inside_sequence_is_emptied(synthetic_dir):
+    # EvaluatorName is not a row of PS3.15 Table E.1-1, so only the generic person-name rule can empty it, and
+    # ViewCodeSequence is not a row either, so the sequence itself stays.
+    ds = _first_ct(synthetic_dir)
+    item = Dataset()
+    item.EvaluatorName = "Secret^Name"
+    ds.ViewCodeSequence = Sequence([item])
+    out = deidentify(ds, TEST_SECRET).dataset
+    assert out.ViewCodeSequence[0].EvaluatorName == ""
+
+
+def test_a_sequence_the_table_removes_is_removed_with_its_content(synthetic_dir):
+    # Table E.1-1 gives Request Attributes Sequence the code X: it is removed, not kept with its names emptied.
     ds = _first_ct(synthetic_dir)
     assert ds.RequestAttributesSequence[0].ScheduledPerformingPhysicianName
     out = deidentify(ds, TEST_SECRET).dataset
-    item = out.RequestAttributesSequence[0]
-    assert item.ScheduledPerformingPhysicianName == ""
-    assert "RequestedProcedureID" not in item
+    assert "RequestAttributesSequence" not in out
 
 
 def test_dates_shifted_consistently_and_uids_remapped(synthetic_dir):

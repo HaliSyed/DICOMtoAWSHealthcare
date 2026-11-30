@@ -124,11 +124,13 @@ def test_the_status_file_records_why_each_file_was_held_and_matches_the_pipeline
 
 
 def test_a_residual_identifier_is_recorded_as_its_own_reason(midi_like, tmp_path):
-    """Put the patient's own name into a field the rules leave alone: the verifier must hold the file for that reason."""
+    """Put the patient's own name into a field the rules leave alone: the verifier must hold the file for that reason.
+
+    DetectorDescription is in neither PS3.15 Table E.1-1 nor the pipeline's own lists, so nothing removes it."""
     source = e1.dicom_files(midi_like)[0]
     ds = pydicom.dcmread(source)
     name = str(ds.PatientName).split("^")[0] or "Smithfield"
-    ds.DerivationDescription = f"derived for {name} and {ds.PatientID}"
+    ds.DetectorDescription = f"detector for {name} and {ds.PatientID}"
     planted = tmp_path / "planted.dcm"
     ds.save_as(planted)
     e1.prepare([planted], tmp_path / "out", tmp_path / "work")

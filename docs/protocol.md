@@ -380,3 +380,40 @@ results it affects.
   which is not a result for reporting, gave 90.8% of leaking files and 43.2% of
   the other files quarantined. The paper reports the Test values of both rates.
   The definition was fixed on the Validation set, before any Test run.
+
+**6. 2026-11-30. The pipeline's rules were checked against every row of PS3.15 Table E.1-1, and every gap was fixed.**
+- *What changed.* The pipeline removed attributes by a list of about 45 names
+  plus generic rules by VR, and had not been checked against the standard's
+  table. Table E.1-1 (edition 2026e, 656 attributes) is now checked row by row:
+  the pipeline is run on a dataset that carries every attribute, and each
+  outcome is compared with the row's Basic Profile code (X removed; Z emptied or
+  a dummy; D a dummy; U a remapped UID). Of the 654 rows the check can build,
+  the earlier rules left 352 as gaps (355 when the attributes sit inside a
+  sequence), among them Clinical Trial Time Point ID (code Z) and Description
+  (code X). After the change there are none, for the basic and the utility
+  profile, at the top level and inside sequences. The rules now follow the table
+  (`src/dicom_deid/ps315.py` and the data in `ps315_e11.py`, built from the
+  standard's page by `tools/build_ps315_table.py`). `python -m
+  dicom_deid.ps315_check` repeats the check.
+- *What the pipeline keeps on purpose.* Four things, each allowed by an option of
+  the standard and listed in the code and the tests: dates and date-times are
+  shifted and a time of day is kept (Retain Longitudinal Temporal Information
+  Modified Dates Option); the study, series and protocol descriptions are kept
+  with names and dates redacted (Clean Descriptors Option); the patient's sex is
+  kept, and in the utility profile also age, size and weight (Retain Patient
+  Characteristics Option). The output does not yet declare these options in
+  DeidentificationMethodCodeSequence; that is left to the reviewer.
+- *Two smaller corrections.* A UID whose keyword ends in "ClassUID" was left
+  unchanged; only SOP class UIDs stay now, and a device's class UID is
+  remapped. Two existing tests pinned behaviour the table forbids (a Request
+  Attributes Sequence kept with its names emptied; a planted identifier in
+  Derivation Description, which the table removes) and were changed.
+- *Why.* The reviewer agreed on 2026-11-30 that the missing rule for the
+  clinical-trial attributes is a defect against the standard, not a score
+  chase, and asked for every row to be checked and every gap fixed in one pull
+  request, before `v0.3.0`.
+- *Results affected.* E1 and E2(a) on the Validation set, which are rerun with
+  the new rules and reported in both versions. Nothing here touches the Test
+  set. The official E3, E7, E2(b) and E5 results were produced with the earlier
+  rules and are not rerun by this entry; whether to rerun E3, E7 and E2(b) on
+  the pipeline of `v0.3.0` is left to the reviewer.
