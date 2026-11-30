@@ -293,6 +293,25 @@ Run on 2026-11-26 against a throwaway local PostgreSQL 18.0 server (Windows, psy
 
 Also checked once with a one-off script: the PostgreSQL tables (all text values of all five tables) contain none of the 166 PHI values collected from the raw files, 0 leaks; 3 foreign keys exist; 0 `FAILED` audit events.
 
+### E4 script: `tests/test_e4_quarantine.py`
+
+Fixture only: the synthetic fixture files copied under `.dcm` names. The script is **not** run for results.
+
+| # | Test | What it proves | Result |
+|---|---|---|---|
+| 145 | `test_the_decision_equals_the_pipelines_status_and_reasons` | The quarantined count, and the burned-in and residual-identifier counts, equal what `ingest` records in the database (both outcomes occur) | ✅ PASS |
+| 146 | `test_totals_add_up_by_modality_and_overall` | Modality totals sum to the overall row; the all-except-ultrasound row excludes ultrasound | ✅ PASS |
+| 147 | `test_any_is_at_least_each_reason_and_at_most_their_sum` | A file with both reasons is counted once under "any" | ✅ PASS |
+| 148 | `test_every_rate_has_its_count_denominator_and_an_ordered_interval` | Every rate is count over total, inside its Wilson interval | ✅ PASS |
+| 149 | `test_quarantine_csv_has_the_schema_columns` | The CSV has the columns in `docs/results_schema.md` | ✅ PASS |
+| 150 | `test_cells_under_five_files_are_suppressed_on_site` | On site, a row with fewer than 5 files or fewer than 5 quarantined shows "<5" with no rate or interval | ✅ PASS |
+| 151 | `test_nothing_is_suppressed_when_the_flag_is_off` | Public data is not suppressed | ✅ PASS |
+| 152 | `test_run_json_records_provenance_and_the_suppression_rule` | Experiment, seed, commit, dataset hash and the suppression threshold are recorded | ✅ PASS |
+| 153 | `test_a_file_that_is_not_dicom_is_counted_as_skipped` | An unreadable file is counted, not an error | ✅ PASS |
+| 154 | `test_outputs_hold_no_file_names_uids_or_paths` | No file names, UIDs or paths in any output | ✅ PASS |
+| 155 | `test_same_input_gives_an_identical_table` | A second run gives an identical table | ✅ PASS |
+| 156 | `test_nothing_is_written_to_the_repository_results_folder` | The tests leave `results/` unchanged | ✅ PASS |
+
 ### 3.10 E7 script: `tests/test_e7_age_fidelity.py`
 
 Fixture only: a 30-patient cohort built in a temporary folder. The script is **not** run for results.
@@ -312,6 +331,23 @@ Fixture only: a 30-patient cohort built in a temporary folder. The script is **n
 | 87 | `test_same_seed_gives_identical_files` | A second run gives byte-identical CSVs | ✅ PASS |
 | 88 | `test_nothing_is_written_to_the_repository_results_folder` | The tests leave the repository's `results/` unchanged | ✅ PASS |
 | 89 | `test_clean_tree_is_required_by_default` | A dirty working tree stops a real run | ✅ PASS |
+
+### E6 script: `tests/test_e6_performance.py`
+
+Fixture only: the synthetic fixture files copied under `.dcm` names. Timing numbers from these tests mean nothing; they only check the mechanics. The script is **not** run for results.
+
+| # | Test | What it proves | Result |
+|---|---|---|---|
+| 157 | `test_one_measurement_reports_files_bytes_seconds_and_peak_memory` | One ingest reports files, bytes, seconds and peak memory; its temporary output is deleted and the input is untouched | ✅ PASS |
+| 158 | `test_peak_memory_is_a_positive_number_of_bytes` | The peak-memory reading works on this platform | ✅ PASS |
+| 159 | `test_a_fresh_process_reports_its_own_measurement` | A child process returns its own measurement line | ✅ PASS |
+| 160 | `test_a_failed_child_is_an_error_with_its_exit_code_only` | A failing run raises an error with its exit code, not its output | ✅ PASS |
+| 161 | `test_a_child_without_a_result_line_is_an_error` | A silent child is an error | ✅ PASS |
+| 162 | `test_rows_use_files_per_second_and_megabytes_of_a_million_bytes` | Files per second and MB per second (10^6 bytes) are computed as stated | ✅ PASS |
+| 163 | `test_the_summary_leaves_out_the_warm_up_and_gives_median_and_range` | Median, minimum and maximum come from the 5 measured runs only | ✅ PASS |
+| 164 | `test_a_run_makes_one_warm_up_then_five_measured_runs` | One warm-up plus five runs, the warm-up marked in `timing.csv` | ✅ PASS |
+| 165 | `test_the_machine_is_stated_in_run_json` | OS, CPU, RAM, Python, disk size, package versions and the operator's note are recorded | ✅ PASS |
+| 166 | `test_a_real_run_end_to_end_on_the_fixture` | Real child processes complete a warm-up and measured runs; outputs hold no paths or file names; `results/` is unchanged | ✅ PASS |
 
 ### 3.11 E3 script: `tests/test_e3_linkage.py`
 
