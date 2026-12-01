@@ -427,6 +427,9 @@ Fixture only: datasets built in memory from the standard's table (`src/dicom_dei
 | 245 | `test_the_media_storage_uid_in_the_file_meta_follows_the_remapped_sop_instance_uid` | (0002,0003) follows the new SOP Instance UID | ✅ PASS |
 | 246 | `test_a_dummy_value_has_the_vr_of_the_attribute` | A D attribute gets a non-empty dummy of its VR | ✅ PASS |
 | 247 | `test_the_utility_profile_still_keeps_age_size_and_weight_and_both_profiles_keep_sex` | Sex is kept in both profiles; age, size and weight only in the utility profile | ✅ PASS |
+| 248–249 | `test_the_output_declares_the_profile_and_every_option_used[…]` (2 cases) | Both profiles write Patient Identity Removed = YES and De-identification Method Code Sequence with the four codes of CID 7050 (113100, 113105, 113107, 113108), scheme DCM, with their meanings | ✅ PASS |
+| 250 | `test_an_earlier_declaration_in_the_input_is_replaced_not_added_to` | An old declaration in the input is replaced by exactly these four items | ✅ PASS |
+| 251 | `test_the_declared_options_are_exactly_the_options_the_table_check_allows` | The options declared are the three the table check lets keep a value: modified dates, clean descriptors, patient characteristics | ✅ PASS |
 
 Two existing tests changed because they pinned behaviour the table forbids: `tests/test_dicom_deid.py::test_person_name_inside_sequence_is_emptied` now uses a sequence and a name the table does not list, and `test_a_sequence_the_table_removes_is_removed_with_its_content` was added; `tests/test_e1_midi_score.py::test_a_residual_identifier_is_recorded_as_its_own_reason` now plants its identifier in Detector Description, which the table does not list.
 

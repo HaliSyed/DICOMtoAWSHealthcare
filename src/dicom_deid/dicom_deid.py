@@ -47,7 +47,7 @@ from .pseudonym import (
     remap_uid,
     shift_date,
 )
-from .ps315 import apply_table
+from .ps315 import apply_table, method_code_sequence
 from .text_deid import redact_free_text
 
 PROFILE_VERSION = "dicom-deid 0.1: PS3.15 E.1 subset + date shift"  # LO VR: max 64 chars
@@ -360,6 +360,7 @@ def deidentify(ds: Dataset, secret: bytes | None = None, profile: str = "basic")
     # 6. markers
     ds.PatientIdentityRemoved = "YES"
     ds.DeidentificationMethod = profile_version(profile)
+    ds.DeidentificationMethodCodeSequence = method_code_sequence()  # the profile and every option used (PS3.15 E.1.1)
     ds.LongitudinalTemporalInformationModified = "MODIFIED"
 
     meta = getattr(ds, "file_meta", None)

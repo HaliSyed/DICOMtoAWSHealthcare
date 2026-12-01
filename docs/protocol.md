@@ -395,14 +395,20 @@ results it affects.
   (`src/dicom_deid/ps315.py` and the data in `ps315_e11.py`, built from the
   standard's page by `tools/build_ps315_table.py`). `python -m
   dicom_deid.ps315_check` repeats the check.
-- *What the pipeline keeps on purpose.* Four things, each allowed by an option of
-  the standard and listed in the code and the tests: dates and date-times are
-  shifted and a time of day is kept (Retain Longitudinal Temporal Information
-  Modified Dates Option); the study, series and protocol descriptions are kept
-  with names and dates redacted (Clean Descriptors Option); the patient's sex is
-  kept, and in the utility profile also age, size and weight (Retain Patient
-  Characteristics Option). The output does not yet declare these options in
-  DeidentificationMethodCodeSequence; that is left to the reviewer.
+- *What the pipeline keeps on purpose.* Three options of the standard are used,
+  and the attributes they cover are listed in the code and the tests: dates and
+  date-times are shifted and a time of day is kept (Retain Longitudinal
+  Temporal Information Modified Dates Option); the study, series and protocol
+  descriptions are kept with names and dates redacted (Clean Descriptors
+  Option); the patient's sex is kept, and in the utility profile also age,
+  size and weight (Retain Patient Characteristics Option). As PS3.15 E.1.1
+  requires, the output declares the profile and these options in
+  De-identification Method Code Sequence (0012,0064), with the code values and
+  meanings of CID 7050 (scheme DCM): 113100 Basic Application Confidentiality
+  Profile, 113105 Clean Descriptors Option, 113107 Retain Longitudinal Temporal
+  Information Modified Dates Option and 113108 Retain Patient Characteristics
+  Option. Patient Identity Removed is set to YES. A test checks the declaration
+  and that it names exactly the options the table check allows.
 - *Two smaller corrections.* A UID whose keyword ends in "ClassUID" was left
   unchanged; only SOP class UIDs stay now, and a device's class UID is
   remapped. Two existing tests pinned behaviour the table forbids (a Request
@@ -415,5 +421,7 @@ results it affects.
 - *Results affected.* E1 and E2(a) on the Validation set, which are rerun with
   the new rules and reported in both versions. Nothing here touches the Test
   set. The official E3, E7, E2(b) and E5 results were produced with the earlier
-  rules and are not rerun by this entry; whether to rerun E3, E7 and E2(b) on
-  the pipeline of `v0.3.0` is left to the reviewer.
+  rules and are not rerun by this entry. The preprint v1 reports E3, E7, E2(b)
+  and E5 at the commits recorded in their `run.json` files. For v1.0.0 and the
+  journal version, E3, E7 and E2(b) are rerun on the rules of `v0.3.0` and
+  reported as primary; if anything changes, both are reported with the reason.

@@ -24,6 +24,7 @@ Three options of the standard are used on purpose, and the attributes they cover
 """
 
 from pydicom.dataset import Dataset
+from pydicom.sequence import Sequence
 from pydicom.tag import Tag
 
 from . import ps315_e11
@@ -35,6 +36,28 @@ DATE_TIME_VRS = ("DA", "DT", "TM")
 
 ACTION_BY_CODE = {"X": "remove", "Z": "empty", "D": "dummy", "U": "uid", "X/Z": "empty", "X/D": "remove",
                   "X/Z/D": "remove", "Z/D": "empty", "X/Z/U*": "uid"}
+
+# What the output declares in De-identification Method Code Sequence (0012,0064), as PS3.15 E.1.1 requires: the profile and
+# every option used. The code values and meanings are those of CID 7050 (De-identification Method) in PS3.16, scheme DCM.
+DEIDENTIFICATION_METHOD_CODES = (
+    ("113100", "Basic Application Confidentiality Profile"),
+    ("113105", "Clean Descriptors Option"),
+    ("113107", "Retain Longitudinal Temporal Information Modified Dates Option"),
+    ("113108", "Retain Patient Characteristics Option"),
+)
+
+
+def method_code_sequence() -> Sequence:
+    """The items of De-identification Method Code Sequence for this pipeline (both profiles use the same options)."""
+    items = []
+    for value, meaning in DEIDENTIFICATION_METHOD_CODES:
+        item = Dataset()
+        item.CodeValue = value
+        item.CodingSchemeDesignator = "DCM"
+        item.CodeMeaning = meaning
+        items.append(item)
+    return Sequence(items)
+
 
 DUMMY_TEXT = "ANONYMIZED"
 TEXT_VRS = {"AE", "CS", "LO", "LT", "SH", "ST", "UC", "UT"}

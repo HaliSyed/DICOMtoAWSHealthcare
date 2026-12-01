@@ -178,6 +178,41 @@ def test_the_utility_profile_still_keeps_age_size_and_weight_and_both_profiles_k
     assert utility.PatientSize == "1.7" and utility.PatientWeight == "70" and utility.PatientAge == "030Y"
 
 
+# --- the declaration of what was done (PS3.15 E.1.1) ---------------------------------------------------
+
+EXPECTED_DECLARATION = [("113100", "DCM", "Basic Application Confidentiality Profile"),
+                        ("113105", "DCM", "Clean Descriptors Option"),
+                        ("113107", "DCM", "Retain Longitudinal Temporal Information Modified Dates Option"),
+                        ("113108", "DCM", "Retain Patient Characteristics Option")]   # CID 7050 in PS3.16
+
+
+@pytest.mark.parametrize("profile", ["basic", "utility"])
+def test_the_output_declares_the_profile_and_every_option_used(profile):
+    out = deidentify(_dataset(), SECRET, profile=profile).dataset
+    assert out.PatientIdentityRemoved == "YES"
+    declared = [(i.CodeValue, i.CodingSchemeDesignator, i.CodeMeaning) for i in out.DeidentificationMethodCodeSequence]
+    assert declared == EXPECTED_DECLARATION
+
+
+def test_an_earlier_declaration_in_the_input_is_replaced_not_added_to():
+    old = Dataset()
+    old.CodeValue, old.CodingSchemeDesignator, old.CodeMeaning = "113101", "DCM", "Clean Pixel Data Option"
+    ds = _dataset()
+    ds.DeidentificationMethodCodeSequence = Sequence([old])
+    out = deidentify(ds, SECRET).dataset
+    assert [i.CodeValue for i in out.DeidentificationMethodCodeSequence] == ["113100", "113105", "113107", "113108"]
+
+
+def test_the_declared_options_are_exactly_the_options_the_table_check_allows():
+    results = ps315_check.run_check(deidentify, "basic") + ps315_check.run_check(deidentify, "utility")
+    used = {r["option"].split(":")[0] for r in results if r["option"]}
+    declared = {meaning for _value, meaning in ps315.DEIDENTIFICATION_METHOD_CODES[1:]}
+    assert used == {"modified dates option", "clean descriptors option", "retain patient characteristics option"}
+    assert declared == {"Retain Longitudinal Temporal Information Modified Dates Option", "Clean Descriptors Option",
+                        "Retain Patient Characteristics Option"}
+    assert ps315.DEIDENTIFICATION_METHOD_CODES[0] == ("113100", "Basic Application Confidentiality Profile")
+
+
 def _copy(ds):
     import copy
     return copy.deepcopy(ds)
