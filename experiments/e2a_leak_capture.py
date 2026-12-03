@@ -4,7 +4,7 @@ E2(a): of the files E1 scores as still leaking, how many did the pipeline quaran
 Inputs are the two outputs of an E1 run: the scorer's `validation_results.db` and the adapter's
 `quarantine_status.csv` (which records, for each file, whether it was held back and why).
 
-Definition of a *leaking file* (the protocol does not fix one, so it is fixed here and stated in the paper):
+Definition of a *leaking file* (fixed in docs/protocol.md, Deviation 5, and stated in the paper):
 a file with at least one failed check in a HIPAA category whose action removes or alters something:
 `text_removed`, `date_shifted`, `pixels_hidden` or `uid_changed`. Failed retention checks (the benchmark
 rewarding information that was kept) are not leaks and are not counted.
