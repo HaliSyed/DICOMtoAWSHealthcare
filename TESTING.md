@@ -224,6 +224,36 @@ The synthetic cohort for experiments E3 and E7 (see `docs/protocol.md`), built b
 | 67 | `test_same_seed_same_cohort_different_seed_different` | The same seed rebuilds a byte-identical cohort and manifest; a different seed gives a different cohort | ✅ PASS |
 | 68 | `test_manifest_written_and_folders_carry_no_names` | The manifest on disk equals the one returned; folder names are opaque (`p000/s0`), never patient names | ✅ PASS |
 
+### E1 adapter: `tests/test_e1_midi_score.py`
+
+Fixture only: the synthetic fixture files copied under `.dcm` names, and a stand-in scorer. The real scorer is **not** run and no MIDI-B file is read.
+
+| # | Test | What it proves | Result |
+|---|---|---|---|
+| 111 | `test_every_file_is_written_even_if_it_would_be_quarantined` | Every readable file is de-identified and written, so E1 scores all outputs and E2(a) can ask which leaking ones were held back | ✅ PASS |
+| 112 | `test_the_uid_mapping_holds_every_new_uid_the_scorer_will_look_up` | Study, series and SOP UIDs are all in our mapping, old and new | ✅ PASS |
+| 113 | `test_the_uid_mapping_agrees_with_what_is_in_each_file` | The new UID in the mapping is the one written in the output file | ✅ PASS |
+| 114 | `test_the_patient_mapping_sends_each_original_id_to_the_token_written_in_the_files` | The patient-ID mapping equals the tokens in the outputs | ✅ PASS |
+| 115 | `test_the_quarantine_decision_equals_the_pipelines_own` | The adapter's quarantine decision equals the pipeline's `ingest` decision on the same files (both outcomes occur) | ✅ PASS |
+| 116 | `test_a_file_that_is_not_dicom_is_skipped_and_counted` | A non-DICOM file is counted as skipped, not an error | ✅ PASS |
+| 117 | `test_only_dcm_files_are_picked_up_from_a_retriever_folder` | The retriever's per-series `.csv` and metadata files are ignored | ✅ PASS |
+| 118 | `test_the_config_has_every_key_the_scorer_checks` | The scorer's JSON config has every key it requires, with forward-slash paths | ✅ PASS |
+| 119 | `test_the_scorer_runs_only_at_the_pinned_commit` | A scorer checkout that is not the pin stops the run; the two scorer stages run in order from the scorer folder | ✅ PASS |
+| 120 | `test_a_failed_scorer_stage_is_an_error_without_quoting_its_output` | A failing stage raises an error with its exit code only | ✅ PASS |
+| 121 | `test_categories_follow_the_scorers_own_rule` (15 cases) | Category and subcategory match the scorer's own `check_category` for every action | ✅ PASS |
+| 122 | `test_scores_count_pass_fail_and_blank_per_category` | Pass, fail and blank are counted per category, with the scorer's total and Wilson intervals | ✅ PASS |
+| 123 | `test_a_validation_run_writes_provenance_scores_and_the_scorer_output` | `run.json` (scorer pin, dataset DOI and dates), `scores.csv` and the copied scorer output; no paths or file names; nothing written to `results/` | ✅ PASS |
+| 124 | `test_a_missing_answer_key_stops_before_anything_is_run` | Without the extracted key nothing is created | ✅ PASS |
+| 125 | `test_the_test_split_needs_confirmation` | The Test split needs `--confirm-test-run` | ✅ PASS |
+| 126 | `test_the_test_split_waits_for_the_release_tag` | The Test split is refused until the development-complete tag exists | ✅ PASS |
+| 175 | `test_the_lock_requires_the_development_complete_tag_v0_3_0` | The lock checks the tag `v0.3.0` | ✅ PASS |
+| 176 | `test_the_frozen_protocol_tag_alone_is_not_enough_for_the_test_split` | With only `v0.2.0` (the frozen protocol) the Test split is refused, and the message names `v0.3.0` | ✅ PASS |
+| 127 | `test_the_test_split_needs_head_at_or_after_the_tag` | HEAD must be at or after the tag | ✅ PASS |
+| 128 | `test_the_test_split_is_allowed_once_and_a_repeat_needs_a_deviation` | A second Test run is refused unless a deviation is named | ✅ PASS |
+| 129 | `test_a_test_run_is_refused_before_any_work_without_the_tag` | A refused Test run creates no folders | ✅ PASS |
+| 177 | `test_the_status_file_records_why_each_file_was_held_and_matches_the_pipeline` | The status file has one column per reason (burned-in text risk, residual identifier); a file is held exactly when one applies; both columns agree with the reasons `ingest` stores in the database | ✅ PASS |
+| 178 | `test_a_residual_identifier_is_recorded_as_its_own_reason` | A patient's name placed in a field the rules leave alone is recorded as a residual-identifier hold | ✅ PASS |
+
 ### 3.9 MIDI-B scorer pin: `tests/test_midi_b_pin.py`
 
 | # | Test | What it proves | Result |
@@ -263,6 +293,25 @@ Run on 2026-11-26 against a throwaway local PostgreSQL 18.0 server (Windows, psy
 
 Also checked once with a one-off script: the PostgreSQL tables (all text values of all five tables) contain none of the 166 PHI values collected from the raw files, 0 leaks; 3 foreign keys exist; 0 `FAILED` audit events.
 
+### E4 script: `tests/test_e4_quarantine.py`
+
+Fixture only: the synthetic fixture files copied under `.dcm` names. The script is **not** run for results.
+
+| # | Test | What it proves | Result |
+|---|---|---|---|
+| 145 | `test_the_decision_equals_the_pipelines_status_and_reasons` | The quarantined count, and the burned-in and residual-identifier counts, equal what `ingest` records in the database (both outcomes occur) | ✅ PASS |
+| 146 | `test_totals_add_up_by_modality_and_overall` | Modality totals sum to the overall row; the all-except-ultrasound row excludes ultrasound | ✅ PASS |
+| 147 | `test_any_is_at_least_each_reason_and_at_most_their_sum` | A file with both reasons is counted once under "any" | ✅ PASS |
+| 148 | `test_every_rate_has_its_count_denominator_and_an_ordered_interval` | Every rate is count over total, inside its Wilson interval | ✅ PASS |
+| 149 | `test_quarantine_csv_has_the_schema_columns` | The CSV has the columns in `docs/results_schema.md` | ✅ PASS |
+| 150 | `test_cells_under_five_files_are_suppressed_on_site` | On site, a row with fewer than 5 files or fewer than 5 quarantined shows "<5" with no rate or interval | ✅ PASS |
+| 151 | `test_nothing_is_suppressed_when_the_flag_is_off` | Public data is not suppressed | ✅ PASS |
+| 152 | `test_run_json_records_provenance_and_the_suppression_rule` | Experiment, seed, commit, dataset hash and the suppression threshold are recorded | ✅ PASS |
+| 153 | `test_a_file_that_is_not_dicom_is_counted_as_skipped` | An unreadable file is counted, not an error | ✅ PASS |
+| 154 | `test_outputs_hold_no_file_names_uids_or_paths` | No file names, UIDs or paths in any output | ✅ PASS |
+| 155 | `test_same_input_gives_an_identical_table` | A second run gives an identical table | ✅ PASS |
+| 156 | `test_nothing_is_written_to_the_repository_results_folder` | The tests leave `results/` unchanged | ✅ PASS |
+
 ### 3.10 E7 script: `tests/test_e7_age_fidelity.py`
 
 Fixture only: a 30-patient cohort built in a temporary folder. The script is **not** run for results.
@@ -282,6 +331,23 @@ Fixture only: a 30-patient cohort built in a temporary folder. The script is **n
 | 87 | `test_same_seed_gives_identical_files` | A second run gives byte-identical CSVs | ✅ PASS |
 | 88 | `test_nothing_is_written_to_the_repository_results_folder` | The tests leave the repository's `results/` unchanged | ✅ PASS |
 | 89 | `test_clean_tree_is_required_by_default` | A dirty working tree stops a real run | ✅ PASS |
+
+### E6 script: `tests/test_e6_performance.py`
+
+Fixture only: the synthetic fixture files copied under `.dcm` names. Timing numbers from these tests mean nothing; they only check the mechanics. The script is **not** run for results.
+
+| # | Test | What it proves | Result |
+|---|---|---|---|
+| 157 | `test_one_measurement_reports_files_bytes_seconds_and_peak_memory` | One ingest reports files, bytes, seconds and peak memory; its temporary output is deleted and the input is untouched | ✅ PASS |
+| 158 | `test_peak_memory_is_a_positive_number_of_bytes` | The peak-memory reading works on this platform | ✅ PASS |
+| 159 | `test_a_fresh_process_reports_its_own_measurement` | A child process returns its own measurement line | ✅ PASS |
+| 160 | `test_a_failed_child_is_an_error_with_its_exit_code_only` | A failing run raises an error with its exit code, not its output | ✅ PASS |
+| 161 | `test_a_child_without_a_result_line_is_an_error` | A silent child is an error | ✅ PASS |
+| 162 | `test_rows_use_files_per_second_and_megabytes_of_a_million_bytes` | Files per second and MB per second (10^6 bytes) are computed as stated | ✅ PASS |
+| 163 | `test_the_summary_leaves_out_the_warm_up_and_gives_median_and_range` | Median, minimum and maximum come from the 5 measured runs only | ✅ PASS |
+| 164 | `test_a_run_makes_one_warm_up_then_five_measured_runs` | One warm-up plus five runs, the warm-up marked in `timing.csv` | ✅ PASS |
+| 165 | `test_the_machine_is_stated_in_run_json` | OS, CPU, RAM, Python, disk size, package versions and the operator's note are recorded | ✅ PASS |
+| 166 | `test_a_real_run_end_to_end_on_the_fixture` | Real child processes complete a warm-up and measured runs; outputs hold no paths or file names; `results/` is unchanged | ✅ PASS |
 
 ### 3.11 E3 script: `tests/test_e3_linkage.py`
 
@@ -322,6 +388,50 @@ Fixture only: small stand-in `.xlsx` forms built in a temporary folder. The scri
 | 143 | `test_outputs_contain_no_paths_and_the_run_is_reproducible` | No file paths in outputs; a second run is identical | ✅ PASS |
 | 144 | `test_nothing_is_written_to_the_repository_results_folder` | The tests leave `results/` unchanged | ✅ PASS |
 
+
+### E2(a) script: `tests/test_e2a_leak_capture.py`
+
+Fixture only: a hand-made scorer table and status file with seven files whose outcomes are known. The script is **not** run for results.
+
+| # | Test | What it proves | Result |
+|---|---|---|---|
+| 179 | `test_overall_capture_counts_only_decided_leaking_files` | Capture is leaking files that were quarantined, with a Wilson interval; a file with no quarantine decision is counted apart and left out of the rate | ✅ PASS |
+| 180 | `test_capture_is_split_by_reason` | Captured files are split into held by the residual-identifier check and held only by the burned-in-text flag | ✅ PASS |
+| 181 | `test_each_hipaa_category_is_reported_and_a_file_can_count_in_two` | One row per HIPAA category; a file failing two categories counts in both | ✅ PASS |
+| 182 | `test_a_failed_retention_check_is_not_a_leak` | Failed retention checks are not counted as leaks | ✅ PASS |
+| 183 | `test_the_cost_of_quarantining_clean_files_is_reported` | The share of clean files quarantined anyway, and its complement (specificity), are reported | ✅ PASS |
+| 184 | `test_the_definition_is_written_in_the_output` | The definition of a leaking file is written into the output | ✅ PASS |
+| 185 | `test_run_json_hashes_the_two_inputs` | `run.json` has the experiment, seed, commit and the hash of both inputs | ✅ PASS |
+| 186 | `test_outputs_hold_no_uids_or_paths_and_the_run_is_reproducible` | No UIDs or paths in any output; a second run is identical | ✅ PASS |
+| 187 | `test_a_pipeline_that_held_everything_would_show_it_in_the_cost` | A pipeline that quarantined everything scores 100% capture and 0% specificity, so the cost line cannot be missed | ✅ PASS |
+| 188 | `test_nothing_is_written_to_the_repository_results_folder` | The tests leave `results/` unchanged | ✅ PASS |
+
+### PS3.15 Table E.1-1: `tests/test_ps315_table_e11.py`
+
+Fixture only: datasets built in memory from the standard's table (`src/dicom_deid/ps315_e11.py`, edition 2026e). The check runs the pipeline on a dataset that carries every attribute and compares each outcome with the row's code. Before the change it found **352 gaps** in 654 rows (355 inside sequences); after it, none. These tests need the pipeline code of the checkout: run them with `PYTHONPATH=src` when the package is installed from another folder.
+
+| # | Test | What it proves | Result |
+|---|---|---|---|
+| 230 | `test_the_module_holds_every_row_of_table_e11` | 653 fixed rows and 3 repeating-group rows (656 in all); no tag twice; edition 2026e | ✅ PASS |
+| 231 | `test_the_action_codes_are_those_of_the_standard_and_each_has_an_action` | Counts per code (X 416, D 93, U 55, Z 42, X/D 23, X/Z 11, X/Z/D 8, Z/D 6, X/Z/U* 2); each code has an action | ✅ PASS |
+| 232 | `test_the_builder_reads_the_layout_of_the_standards_table` | The table builder finds the right table in a page and writes the rows as data | ✅ PASS |
+| 233–236 | `test_no_row_of_table_e11_is_a_gap[…]` (4 cases) | No gap in the basic and the utility profile, at the top level and inside a sequence; every row except two is built | ✅ PASS |
+| 237 | `test_the_rows_the_check_cannot_build_are_only_file_meta_and_directory_entries` | Only (0002,0003) and (0004,1511) are not built | ✅ PASS |
+| 238 | `test_the_check_can_fail` | A pipeline that does nothing shows over 300 gaps, including Clinical Trial Time Point ID | ✅ PASS |
+| 239 | `test_each_outcome_is_judged_by_its_code` | X allows only removal; Z, D and U allow removal, emptying or replacement; none allows a kept value | ✅ PASS |
+| 240 | `test_only_the_three_options_the_pipeline_uses_allow_a_value_to_stay` | Exactly three options are used: modified dates, clean descriptors (study, series, protocol), patient characteristics (sex; plus age, size, weight in the utility profile) | ✅ PASS |
+| 241 | `test_clinical_trial_time_point_id_is_emptied_and_its_description_removed` | (0012,0050) is emptied (Z) and (0012,0051) removed (X); other clinical-trial identifiers are gone | ✅ PASS |
+| 242 | `test_an_attribute_the_table_removes_is_removed_inside_nested_sequences` | An X attribute two sequence levels deep is removed | ✅ PASS |
+| 243 | `test_dates_are_shifted_and_a_time_of_day_is_kept` | Dates and the date part of a date-time move; a time of day stays | ✅ PASS |
+| 244 | `test_sop_class_uids_stay_and_other_class_uids_are_remapped` | SOP class UIDs stay; a device class UID is remapped | ✅ PASS |
+| 245 | `test_the_media_storage_uid_in_the_file_meta_follows_the_remapped_sop_instance_uid` | (0002,0003) follows the new SOP Instance UID | ✅ PASS |
+| 246 | `test_a_dummy_value_has_the_vr_of_the_attribute` | A D attribute gets a non-empty dummy of its VR | ✅ PASS |
+| 247 | `test_the_utility_profile_still_keeps_age_size_and_weight_and_both_profiles_keep_sex` | Sex is kept in both profiles; age, size and weight only in the utility profile | ✅ PASS |
+| 248–249 | `test_the_output_declares_the_profile_and_every_option_used[…]` (2 cases) | Both profiles write Patient Identity Removed = YES and De-identification Method Code Sequence with the four codes of CID 7050 (113100, 113105, 113107, 113108), scheme DCM, with their meanings | ✅ PASS |
+| 250 | `test_an_earlier_declaration_in_the_input_is_replaced_not_added_to` | An old declaration in the input is replaced by exactly these four items | ✅ PASS |
+| 251 | `test_the_declared_options_are_exactly_the_options_the_table_check_allows` | The options declared are the three the table check lets keep a value: modified dates, clean descriptors, patient characteristics | ✅ PASS |
+
+Two existing tests changed because they pinned behaviour the table forbids: `tests/test_dicom_deid.py::test_person_name_inside_sequence_is_emptied` now uses a sequence and a name the table does not list, and `test_a_sequence_the_table_removes_is_removed_with_its_content` was added; `tests/test_e1_midi_score.py::test_a_residual_identifier_is_recorded_as_its_own_reason` now plants its identifier in Detector Description, which the table does not list.
 
 ## 4. Manual / end-to-end checks
 

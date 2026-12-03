@@ -8,15 +8,22 @@ authors:
     orcid: "https://orcid.org/0000-0002-0271-4811"
     affiliation: Aitropolis Technologies Ltd
     email: syedhaider79@gmail.com
+  - family-names: Abbas
+    given-names: Syed Raza
+    affiliation: Aitropolis Technologies Ltd
+    website: "https://github.com/razaidee"
 repository-code: "https://github.com/HaliSyed/DICOMtoAWSHealthcare"
 license: MIT
-version: 0.1.0
-date-released: 2026-11-24
+version: 0.2.0
+date-released: 2026-11-29
 doi: 10.5281/zenodo.24508517
 identifiers:
   - type: doi
     value: 10.5281/zenodo.24508517
     description: "Concept DOI: all versions, resolves to the latest release"
+  - type: doi
+    value: 10.5281/zenodo.24649900
+    description: "Version DOI: v0.2.0 (protocol frozen)"
   - type: doi
     value: 10.5281/zenodo.24508518
     description: "Version DOI: v0.1.0"

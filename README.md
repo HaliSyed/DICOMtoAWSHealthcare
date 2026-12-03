@@ -650,14 +650,23 @@ If you use this software, please cite it. GitHub's **"Cite this repository"** bu
 (from [CITATION.cff](CITATION.cff)) gives APA and BibTeX formats.
 
 - **All versions** (concept DOI): [10.5281/zenodo.24508517](https://doi.org/10.5281/zenodo.24508517), always resolves to the latest release
-- **v0.1.0** (version DOI): [10.5281/zenodo.24508518](https://doi.org/10.5281/zenodo.24508518), cite this when you need the exact version used
+- **v0.2.0** (version DOI, protocol frozen): [10.5281/zenodo.24649900](https://doi.org/10.5281/zenodo.24649900), cite this when you need the exact version used
+- **v0.1.0** (version DOI): [10.5281/zenodo.24508518](https://doi.org/10.5281/zenodo.24508518)
 
 ## License
 
 MIT, see [LICENSE](LICENSE). Fork it, use it in your own workshop, and adapt
 the generators for your own synthetic datasets.
 
-## Author
+## Authors and study team
 
-**Syed Haider Ali**, Aitropolis Technologies · AWS Community Builder
-Session: *From DICOM to Diagnosis: Building a Medical Imaging AI Pipeline on AWS*, AWS Community Day UAE 2026
+- **Syed Haider Ali**, Aitropolis Technologies · AWS Community Builder.
+  Session: *From DICOM to Diagnosis: Building a Medical Imaging AI Pipeline on AWS*, AWS Community Day UAE 2026.
+- **Syed Raza Abbas**, Aitropolis Technologies Ltd ([razaidee on GitHub](https://github.com/razaidee)), co-author. Reviews and approves the study protocol and every
+  change to it and to the code; the frozen protocol changes only with his agreement.
+- **Dr. Syeda Sana Ali**, Specialist Obstetrician and Gynaecologist, Al Tadawi Specialty Hospital, Dubai, UAE.
+  Clinical rater in experiment E5.
+- **Dr. Syeda Itrat Fatima**, Senior Clinical Fellow, Paediatrics, Addenbrooke's Hospital, Cambridge, UK.
+  Clinical rater in experiment E5 (Paediatrics form primary, Paediatrics and Oncology form as a sensitivity analysis).
+
+What the raters rate, and how agreement is measured, is described in [docs/protocol.md](docs/protocol.md).
