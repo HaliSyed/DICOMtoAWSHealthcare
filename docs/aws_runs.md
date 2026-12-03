@@ -39,10 +39,10 @@ runs, installs the pinned environment from `requirements-lock.txt`, and records 
 | 30 Nov, 06:57 | 0.43 | 0.24 | development branch | E1 rerun with failure reasons, and E2(a) on Validation | Development only |
 | 30 Nov, 11:07 | 1.89 | 1.07 | none | The launcher on the laptop stopped after starting the machine; no job was sent and the machine sat idle until it shut down | No output |
 | 1 Dec, 06:08 | 0.41 | 0.23 | 974787d (rules identical to v0.3.0) | E1 and E2(a) on Validation after the PS3.15 Table E.1-1 rules (deviation 6) | Development only |
-| 3 Dec | pending | pending | tag v0.3.0 (be9b27e) | **The one official MIDI-B Test run: E1, E2(a), E4** | Running |
+| 3 Dec, 16:01 | 0.55 | 0.31 | tag v0.3.0 (be9b27e) | **The one official MIDI-B Test run: E1, E2(a), E4** | Done; finished cleanly, machine stopped itself. These are the reported results |
 
-Validation runs are development only and are never reported as results (deviation 5). The Test set is run
-once. A second Test run would need a dated deviation in [protocol.md](protocol.md). The E1 script refuses to
+Validation runs are development only and are never reported as results (deviation 5). The Test set was run
+once, on 3 Dec 2026. Total machine time for the study: 3.77 h of the 6 h cap, about 2.12 USD. A second Test run would need a dated deviation in [protocol.md](protocol.md). The E1 script refuses to
 run on Test without the v0.3.0 tag and an explicit confirmation flag, and it refuses a repeat run without a
 deviation number.
 
