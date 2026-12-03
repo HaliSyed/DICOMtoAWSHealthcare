@@ -425,3 +425,17 @@ results it affects.
   and E5 at the commits recorded in their `run.json` files. For v1.0.0 and the
   journal version, E3, E7 and E2(b) are rerun on the rules of `v0.3.0` and
   reported as primary; if anything changes, both are reported with the reason.
+
+**7. 2026-12-03. E1: the comparison with pydicom's `deid` package is not run.**
+- *What changed.* E1 compares the pipeline with pydicom's `deid` package on the
+  same files, scored with the same script, with its default recipe and with a
+  recipe tuned on the Validation set only. No script for this comparison was
+  written before `v0.3.0`, and it is not run. E1 reports the pipeline alone.
+  The comparison is listed as future work.
+- *Why.* The comparison was not scripted before development stopped. Writing
+  it after the tag, tuning a recipe and running the Test set for it within the
+  time available would add a second analysis built after the pipeline's Test
+  results were seen, which the frozen protocol is meant to avoid.
+- *Results affected.* The E1 comparison rows only. The pipeline's own E1 run on
+  the Test set (once, at `v0.3.0`, 2026-12-03) is not affected. RSNA CTP, which
+  E1 allowed only if time permitted, is not added either.
