@@ -389,6 +389,23 @@ Fixture only: small stand-in `.xlsx` forms built in a temporary folder. The scri
 | 144 | `test_nothing_is_written_to_the_repository_results_folder` | The tests leave `results/` unchanged | ✅ PASS |
 
 
+### E2(a) script: `tests/test_e2a_leak_capture.py`
+
+Fixture only: a hand-made scorer table and status file with seven files whose outcomes are known. The script is **not** run for results.
+
+| # | Test | What it proves | Result |
+|---|---|---|---|
+| 179 | `test_overall_capture_counts_only_decided_leaking_files` | Capture is leaking files that were quarantined, with a Wilson interval; a file with no quarantine decision is counted apart and left out of the rate | ✅ PASS |
+| 180 | `test_capture_is_split_by_reason` | Captured files are split into held by the residual-identifier check and held only by the burned-in-text flag | ✅ PASS |
+| 181 | `test_each_hipaa_category_is_reported_and_a_file_can_count_in_two` | One row per HIPAA category; a file failing two categories counts in both | ✅ PASS |
+| 182 | `test_a_failed_retention_check_is_not_a_leak` | Failed retention checks are not counted as leaks | ✅ PASS |
+| 183 | `test_the_cost_of_quarantining_clean_files_is_reported` | The share of clean files quarantined anyway, and its complement (specificity), are reported | ✅ PASS |
+| 184 | `test_the_definition_is_written_in_the_output` | The definition of a leaking file is written into the output | ✅ PASS |
+| 185 | `test_run_json_hashes_the_two_inputs` | `run.json` has the experiment, seed, commit and the hash of both inputs | ✅ PASS |
+| 186 | `test_outputs_hold_no_uids_or_paths_and_the_run_is_reproducible` | No UIDs or paths in any output; a second run is identical | ✅ PASS |
+| 187 | `test_a_pipeline_that_held_everything_would_show_it_in_the_cost` | A pipeline that quarantined everything scores 100% capture and 0% specificity, so the cost line cannot be missed | ✅ PASS |
+| 188 | `test_nothing_is_written_to_the_repository_results_folder` | The tests leave `results/` unchanged | ✅ PASS |
+
 ## 4. Manual / end-to-end checks
 
 ### 4.1 README Quick Start, run exactly as written
