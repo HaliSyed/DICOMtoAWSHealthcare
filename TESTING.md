@@ -213,6 +213,38 @@ The single warning is expected. pydicom complains about the deliberately truncat
 | 64a | `test_utility_age_is_capped_at_90[…]` (6 cases) | The utility profile never writes an age over 89: 91 years from dates and exactly 90 give `090Y`; one day short of 90 stays `089Y`; a recorded `096Y` gives `090Y`, a recorded `089Y` is kept; a malformed value is dropped | ✅ PASS |
 | 64b | `test_utility_output_never_holds_age_over_89` | End to end through `deidentify`: a 96-year-old's released `PatientAge` is `090Y` | ✅ PASS |
 
+### 3.8a Figure and table script: `tests/test_make_figures.py`
+
+Fixture only: small made-up result files in a temporary folder. The script `paper/figures/make_figures.py` reads saved result files (CSV and JSON), never DICOM files or a database, and writes SVG charts and Markdown tables. It uses only the standard library. Run on real results with `python paper/figures/make_figures.py --results <folder> --out <folder>`; inputs that do not exist yet are skipped and named.
+
+| # | Test | What it proves | Result |
+|---|---|---|---|
+| 189 | `test_number_formats` | Years print to two decimals, percentages to one, ranges as `81.8 to 88.7%` | ✅ PASS |
+| 190 | `test_values_on_a_rounding_boundary_round_half_up_as_written_in_the_file` | A value written as `2.675` or `0.8865` rounds half up as written; binary float noise does not push it down | ✅ PASS |
+| 191 | `test_age_error_chart_is_valid_svg_with_a_title_and_a_description` | The chart parses as SVG and carries a title and a text description | ✅ PASS |
+| 192 | `test_bar_heights_are_proportional_to_the_values` | A bar 100 times larger is drawn 100 times taller (within 1%); equal values give equal bars | ✅ PASS |
+| 193 | `test_every_bar_sits_on_the_baseline_and_inside_the_plot` | Every bar ends on the axis and none rises above the plot | ✅ PASS |
+| 194 | `test_whiskers_run_from_the_lower_to_the_upper_bound` | Every interval whisker spans from its lower bound up to its upper bound | ✅ PASS |
+| 195 | `test_percentage_chart_is_capped_at_100` | The percentage chart's axis ends at 100 and is written without a decimal | ✅ PASS |
+| 196 | `test_bar_labels_round_the_same_way_as_the_tables` | A value of `0.475` is labelled `0.48` in the chart and in the table, never `0.47` | ✅ PASS |
+| 197 | `test_legend_is_drawn_for_two_series_and_not_for_one` | Two series get a legend; a single series does not | ✅ PASS |
+| 198 | `test_legend_does_not_overlap_the_plot_or_the_group_labels` | The legend sits below the group labels, inside the image | ✅ PASS |
+| 199 | `test_a_single_group_does_not_produce_slab_bars` | With one group, bars are capped at 96 px wide | ✅ PASS |
+| 200 | `test_text_in_a_title_is_escaped` | `<`, `>` and `&` in a title survive a round trip through the SVG | ✅ PASS |
+| 201 | `test_age_error_table_reproduces_the_file_values` | Every cell of the age error table equals the file value, formatted | ✅ PASS |
+| 202 | `test_uniqueness_table_reproduces_the_file_values` | Counts, rates and intervals in the uniqueness table equal the file | ✅ PASS |
+| 203 | `test_linkage_table_counts_unchanged_gaps` | Gaps unchanged = gaps checked minus gaps changed | ✅ PASS |
+| 204 | `test_e2b_table_labels_the_false_positive_row` | The false-positive row is named as such and is not drawn as a bar | ✅ PASS |
+| 205 | `test_e2a_table_reports_the_cost_of_quarantining_clean_files` | The E2(a) table states the clean files quarantined anyway and the specificity | ✅ PASS |
+| 206 | `test_e5_table_handles_defined_and_undefined_kappa` | An undefined kappa or interval is written as such, not as a number | ✅ PASS |
+| 207 | `test_build_writes_what_it_can_and_names_what_is_missing` | Present inputs give files; absent ones are listed as skipped | ✅ PASS |
+| 208 | `test_build_gives_identical_bytes_when_run_twice` | A second build gives byte-identical files | ✅ PASS |
+| 209 | `test_output_has_no_timestamps_dashes_or_curly_quotes` | No dates, em or en dashes, or curly quotes in any output | ✅ PASS |
+| 210 | `test_validation_split_is_not_used_unless_asked_for` | E2(a) reads the Test split by default; the Validation split needs an explicit option and is named in the file name | ✅ PASS |
+| 211 | `test_e2b_output_is_drawn_when_its_file_exists` | The E2(b) chart and table appear once their file exists | ✅ PASS |
+| 212 | `test_command_line_prints_what_was_written_and_skipped` | The command prints what it wrote and what it skipped | ✅ PASS |
+| 213 | `test_nothing_is_written_to_the_repo_results_folder` | The tests leave the repository's `results/` unchanged | ✅ PASS |
+
 ### 3.8 Experiment cohort: `tests/test_cohort.py`
 
 The synthetic cohort for experiments E3 and E7 (see `docs/protocol.md`), built by `experiments/cohort.py`.
