@@ -84,6 +84,8 @@ rules in section 2.0 of the protocol, and no hospital data ever enters the repos
 - **Official runs.** An official run happens once, from a merged commit, with its output kept outside the tracked tree.
   Each run writes a `run.json` with the commit, the seed, a hash of the input files and the environment, so any number can
   be traced to the code and data that produced it.
+- **AWS.** Only the MIDI-B scoring (E1, with E2(a) and E4) runs on AWS, on public data only. What is there, each
+  upload and each session are listed in [aws_runs.md](aws_runs.md).
 - **Review.** Every change goes in through a pull request. The main branch is protected and needs one approving review.
 - **Scripts before results.** Each experiment script is reviewed and merged with tests that use only small made-up files,
   and an official run starts only after that merge.
