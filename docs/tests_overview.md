@@ -63,7 +63,7 @@ primary metric is reported whatever its value.
 | E1, E2(a), E4 on MIDI-B Test | Run once, 3 Dec 2026, from tag v0.3.0 |
 | E2(b), E3, E7 on synthetic data | Run, and re-run at v0.3.0 with identical output |
 | E5 | Run; agreed ratings recorded after the consensus meeting |
-| E6 on MIDI-B Validation | In progress on the laptop |
+| E6 on MIDI-B Validation | Run on the laptop, 3 to 4 Dec 2026, from tag v0.3.0 |
 | E2(b), E4, E6 on hospital files | Pending the on-site visit |
 
 Where each official run was done, and what ran on AWS, is recorded in [docs/aws_runs.md](aws_runs.md).
