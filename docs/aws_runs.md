@@ -15,6 +15,68 @@ records what is on AWS, when data was uploaded and every session the machine ran
 | Access | No inbound traffic. Reached through Session Manager only. Its role can read and write that one bucket and nothing else. IMDSv2 required |
 | Cost controls | Stopped when not in use. Each job shuts the machine down when it finishes, with a safety shutdown after 3 h (6 h for the first run). An alarm stops it after 2 h below 2% CPU. Total compute cap for the study: 6 h |
 
+## Resources, by name
+
+Everything below was created for this study only, in one AWS account, in eu-west-1. Nothing else in the account is
+used by it.
+
+| Resource | Name | Purpose |
+|---|---|---|
+| EC2 instance | `midi-research` (`r6i.2xlarge`) | Runs the MIDI-B scorer for E1, then E2(a) and E4 |
+| EBS volume | 200 GB `gp3`, encrypted, attached to `midi-research` | Working copy of the data, the Python environment and outputs |
+| IAM role and instance profile | `midi-research-ec2-role` | Lets the machine use Session Manager and the one bucket |
+| Role policies | `AmazonSSMManagedInstanceCore` (AWS managed); inline `bucket-access-midi-b-only` | Session Manager access; read and write on the study bucket only |
+| Security group | no inbound rules | No ports open; the machine is reached only through Session Manager |
+| CloudWatch alarm | `midi-research-idle-stop` | Stops the machine if it sits idle (see below) |
+| S3 bucket | `midi-b-research-523e8f04` | Public MIDI-B data and the job outputs (see below) |
+
+## How the machine is stopped after every job
+
+The machine is started only to run a job and is stopped when the job ends. Three independent layers make sure it
+does not keep running:
+
+1. **The job stops the machine itself.** Each job script starts with a safety timer and stops the machine on exit,
+   whether the job succeeded, failed or was interrupted. The pattern used by every job (the Test run's script):
+
+   ```bash
+   shutdown -h +180 "safety stop after 3 hours"     # hard limit for this job
+   finish() {
+     aws s3 cp /tmp/run.log s3://$BUCKET/results/ops/<job>.log   # keep the log
+     aws s3 sync /srv/midi/results/<outputs> s3://$BUCKET/results/<outputs>
+     shutdown -h now                                 # stop the machine
+   }
+   trap finish EXIT                                  # runs on success, failure or interruption
+   ```
+
+   Stopping from inside the machine stops it; it is not terminated, so the disk is kept.
+2. **The laptop launcher stops it too.** A launcher that waits for its job calls `aws ec2 stop-instances` when the
+   job ends, whatever its outcome. A launcher that starts a long job and detaches (as for the Test run) stops the
+   machine itself if anything fails before the job has started; after that, layers 1 and 3 apply.
+3. **The idle alarm.** `midi-research-idle-stop` stops the machine when average CPU stays below 2% for 2 hours
+   (24 periods of 5 minutes).
+
+Every session is listed below with its start time and hours, from the study's compute log.
+
+## The S3 bucket
+
+| Property | Setting |
+|---|---|
+| Name and region | `midi-b-research-523e8f04`, eu-west-1 |
+| Access | Private. All public access blocked, ACLs off. The bucket policy refuses any request not made over HTTPS |
+| Encryption | AES-256 (SSE-S3) on every object |
+| Versioning | Off |
+| Lifecycle | Incomplete multipart uploads are deleted after 3 days |
+
+What it holds (4 Dec 2026):
+
+| Prefix | Contents | Size |
+|---|---|---|
+| `midi-b/images/`, `midi-b/keys/`, `midi-b/manifests/` | Public MIDI-B Validation and Test: images, answer keys, mapping files and manifests, as downloaded from TCIA | 55,005 objects, 19.1 GB |
+| `results/E1-dev/`, `results/E2a-dev/` | Development runs on Validation (never reported as results) | |
+| `results/official_v030/` | The one official Test run: E1, E2(a) and E4 outputs with their `run.json` | |
+| `results/ops/` | Job logs and the git bundle of the code each job ran | |
+| `results/` in total | | 26 objects, 5.0 GB |
+
 ## What data goes there
 
 Only **public** data from The Cancer Imaging Archive: the synthetic MIDI-B images, answer keys, mapping files and
@@ -63,3 +125,14 @@ runs the PS3.15 Table E.1-1 check (`python -m dicom_deid.ps315_check`) before sc
 Each job writes its outputs and `run.json` to the bucket under `results/`, and they are copied back to the laptop.
 Result files stay outside the tracked tree, and the paper's numbers are built from them by
 `paper/figures/make_figures.py`.
+
+## Current state and clean-up
+
+On 4 Dec 2026 all planned AWS work is done. The machine is **stopped**, so it costs nothing for computing time. Two
+things are still billed: the 200 GB disk (about 17 to 18 USD a month) and the bucket (about 0.6 USD a month).
+
+The machine is kept, stopped, until the authors decide whether the E1 comparison with another de-identification tool
+is run (it would run on this machine). After that, it is terminated, which deletes its disk. The bucket is kept
+because it holds the official Test run outputs. If the study's AWS resources are removed later, they are removed in
+this order: the instance (terminate), the alarm, the security group, the instance profile and role, then the bucket.
+Each step will be added to this page with its date.
