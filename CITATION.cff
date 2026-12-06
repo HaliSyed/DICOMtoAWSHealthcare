@@ -14,13 +14,16 @@ authors:
     website: "https://github.com/razaidee"
 repository-code: "https://github.com/HaliSyed/DICOMtoAWSHealthcare"
 license: MIT
-version: 0.2.0
-date-released: 2026-11-29
+version: 0.3.0
+date-released: 2026-12-03
 doi: 10.5281/zenodo.24508517
 identifiers:
   - type: doi
     value: 10.5281/zenodo.24508517
     description: "Concept DOI: all versions, resolves to the latest release"
+  - type: doi
+    value: 10.5281/zenodo.24782506
+    description: "Version DOI: v0.3.0 (development complete)"
   - type: doi
     value: 10.5281/zenodo.24649900
     description: "Version DOI: v0.2.0 (protocol frozen)"
