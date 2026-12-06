@@ -85,6 +85,8 @@ rules in section 2.0 of the protocol, and no hospital data ever enters the repos
 - **Official runs.** An official run happens once, from a merged commit, with its output kept outside the tracked tree.
   Each run writes a `run.json` with the commit, the seed, a hash of the input files and the environment, so any number can
   be traced to the code and data that produced it.
+- **AWS.** Only the MIDI-B scoring (E1, with E2(a) and E4) runs on AWS, on public data only. What is there, each
+  upload and each session are listed in [aws_runs.md](aws_runs.md).
 - **Review.** Every change goes in through a pull request. The main branch is protected and needs one approving review.
 - **Scripts before results.** Each experiment script is reviewed and merged with tests that use only small made-up files,
   and an official run starts only after that merge.
@@ -160,7 +162,9 @@ files follow [docs/results_schema.md](results_schema.md).
 Cite the concept DOI for the software in general, or a version DOI for the exact release used.
 
 - All versions: https://doi.org/10.5281/zenodo.24508517
+- v0.3.0 (development complete): https://doi.org/10.5281/zenodo.24782506
 - v0.2.0 (protocol frozen): https://doi.org/10.5281/zenodo.24649900
 - v0.1.0: https://doi.org/10.5281/zenodo.24508518
+- Paper, version 1, a preprint (not peer reviewed): https://doi.org/10.5281/zenodo.24713147
 
 The authors and the study team are listed in the README. The software is released under the MIT licence.
