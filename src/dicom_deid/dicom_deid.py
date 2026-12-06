@@ -47,14 +47,14 @@ from .pseudonym import (
     remap_uid,
     shift_date,
 )
-from .ps315 import apply_table, method_code_sequence
+from .ps315 import UTILITY_CHARACTERISTICS, apply_table, method_code_sequence
 from .text_deid import redact_free_text
 
 PROFILE_VERSION = "dicom-deid 0.1: PS3.15 E.1 subset + date shift"  # LO VR: max 64 chars
 PROFILES = ("basic", "utility")
-# `utility` keeps exact age, size and weight for age-related research. It is
-# riskier (exact age narrows who a record can be), so it is never the default.
-UTILITY_KEEP = ("PatientSize", "PatientWeight")
+# `utility` keeps the patient characteristics (Retain Patient Characteristics Option: every attribute the table marks K that
+# is present), with the age written as an exact age. It is riskier (exact age narrows who a record can be), so it is never
+# the default.
 UTILITY_AGE_CAP = 90  # years; older ages are written as "090Y"
 
 
@@ -242,9 +242,10 @@ def _pseudonym_key(ds: Dataset) -> str:
     return f"study:{ds.get('StudyInstanceUID', '')}"
 
 
-def _remove_recursive(ds: Dataset, actions: Counter) -> None:
+def _remove_recursive(ds: Dataset, actions: Counter, spare: frozenset = frozenset()) -> None:
+    """Remove the explicit tags at every level; `spare` (top level only) are characteristics the profile keeps."""
     for elem in list(ds):
-        if elem.tag in _REMOVE_TAGS:
+        if elem.tag in _REMOVE_TAGS and (elem.tag.group, elem.tag.element) not in spare:
             del ds[elem.tag]
             actions["removed"] += 1
         elif elem.VR == "SQ":
@@ -313,7 +314,8 @@ def deidentify(ds: Dataset, secret: bytes | None = None, profile: str = "basic")
         exact_age = _utility_age(ds)
         if exact_age:
             keep["PatientAge"] = exact_age
-        keep.update({kw: ds[kw].value for kw in UTILITY_KEEP if kw in ds and ds[kw].value not in (None, "")})
+    kept_characteristics = UTILITY_CHARACTERISTICS if profile == "utility" else frozenset()
+    spared = kept_characteristics - {(0x0010, 0x1010)}  # the age is always rewritten from the dates, never kept as recorded
     identifiers = collect_identifiers(ds)
     token = patient_token(_pseudonym_key(ds), secret)
     days = date_shift_days(token, secret)
@@ -328,16 +330,16 @@ def deidentify(ds: Dataset, secret: bytes | None = None, profile: str = "basic")
     _remove_groups(ds, actions)
 
     # 2-3. explicit removals and empties
-    _remove_recursive(ds, actions)
+    _remove_recursive(ds, actions, spared)
     for kw in EMPTY_KEYWORDS:
         if kw in ds:
             ds[kw].value = ""
             actions["emptied"] += 1
 
     # 2b. every attribute of PS3.15 Table E.1-1, by its Basic Profile code
-    apply_table(ds, actions)
+    apply_table(ds, actions, kept_characteristics)
 
-    # utility profile: put back the values it keeps (top level only)
+    # utility profile: write the exact age (top level only)
     for kw, value in keep.items():
         setattr(ds, kw, value)
         actions["retained_utility"] += 1
@@ -360,7 +362,7 @@ def deidentify(ds: Dataset, secret: bytes | None = None, profile: str = "basic")
     # 6. markers
     ds.PatientIdentityRemoved = "YES"
     ds.DeidentificationMethod = profile_version(profile)
-    ds.DeidentificationMethodCodeSequence = method_code_sequence()  # the profile and every option used (PS3.15 E.1.1)
+    ds.DeidentificationMethodCodeSequence = method_code_sequence(profile)  # the profile and every option used (PS3.15 E.1.1)
     ds.LongitudinalTemporalInformationModified = "MODIFIED"
 
     meta = getattr(ds, "file_meta", None)

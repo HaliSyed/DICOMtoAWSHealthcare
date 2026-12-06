@@ -18,7 +18,9 @@ Three options of the standard are used on purpose, and the attributes they cover
 * Retain Longitudinal Temporal Information Modified Dates Option: dates and date-times (DA, DT) are shifted by the
   per-patient offset in `dicom_deid`; a time of day (TM) carries no calendar date and is kept.
 * Clean Descriptors Option: the three descriptions below are kept with names and dates redacted from the text.
-* Retain Patient Characteristics Option: the patient's sex is kept; the utility profile also keeps age, size and weight.
+* Retain Patient Characteristics Option (113108), utility profile only: every attribute the table marks K that is present is
+  kept (sex, age, size, weight, and the rest), as PS3.15 E.3.7 requires ("shall be retained"); the option does not allow
+  keeping a subset. The basic profile does not use it, so Patient's Sex is emptied (Z) and 113108 is not declared.
 
 `ps315_check` runs the pipeline on a dataset that carries every row and checks each outcome against its code.
 """
@@ -30,8 +32,9 @@ from pydicom.tag import Tag
 from . import ps315_e11
 
 CLEANED_DESCRIPTORS = frozenset({(0x0008, 0x1030), (0x0008, 0x103E), (0x0018, 0x1030)})  # study, series, protocol
-KEPT_CHARACTERISTICS = frozenset({(0x0010, 0x0040)})  # patient's sex
-UTILITY_CHARACTERISTICS = frozenset({(0x0010, 0x1010), (0x0010, 0x1020), (0x0010, 0x1030)})  # age, size, weight
+KEPT_CHARACTERISTICS: frozenset = frozenset()  # basic profile: the option is not used, nothing is kept on its account
+# utility profile: every attribute the table marks K (patient characteristics), kept as the option requires
+UTILITY_CHARACTERISTICS = frozenset((row[0] >> 16, row[0] & 0xFFFF) for row in ps315_e11.ROWS if row[5] == "K")
 DATE_TIME_VRS = ("DA", "DT", "TM")
 
 ACTION_BY_CODE = {"X": "remove", "Z": "empty", "D": "dummy", "U": "uid", "X/Z": "empty", "X/D": "remove",
@@ -47,10 +50,16 @@ DEIDENTIFICATION_METHOD_CODES = (
 )
 
 
-def method_code_sequence() -> Sequence:
-    """The items of De-identification Method Code Sequence for this pipeline (both profiles use the same options)."""
+RETAIN_CHARACTERISTICS_CODE = "113108"
+
+
+def method_code_sequence(profile: str = "basic") -> Sequence:
+    """The items of De-identification Method Code Sequence: the basic profile and the options used. Retain Patient
+    Characteristics is declared for the utility profile only, which is the one that keeps the characteristics."""
     items = []
     for value, meaning in DEIDENTIFICATION_METHOD_CODES:
+        if value == RETAIN_CHARACTERISTICS_CODE and profile != "utility":
+            continue
         item = Dataset()
         item.CodeValue = value
         item.CodingSchemeDesignator = "DCM"
