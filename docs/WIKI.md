@@ -3,7 +3,8 @@
 A one-stop guide to DICOMtoAWSHealthcare: what it does, how the code is laid out, how the study is run and how to work
 in the repository. The README is the front door; this page connects the pieces. Everything here is also written down in
 more detail in [README.md](../README.md), [docs/protocol.md](protocol.md), [docs/results_schema.md](results_schema.md),
-[docs/midi_b.md](midi_b.md) and [TESTING.md](../TESTING.md).
+[docs/midi_b.md](midi_b.md) and [TESTING.md](../TESTING.md). Every test and experiment is listed on one page in
+[docs/tests_overview.md](tests_overview.md).
 
 ## 1. What this project is
 
@@ -21,7 +22,7 @@ short.
 | `src/dicom_deid/` | The pipeline: pseudonyms, de-identification rules, the verifier, reading DICOM, the database, the command line |
 | `experiments/` | One script per experiment (E1 to E7), the synthetic cohort generator and shared helpers (`common.py`) |
 | `tests/` | The pytest suite; every experiment script has tests that use only small made-up files |
-| `docs/` | The frozen protocol, the results schema and the MIDI-B guide, plus this page |
+| `docs/` | The frozen protocol, the results schema, the MIDI-B guide, the tests overview and this page |
 | `tools/` | `sync_to_main.py`: runs the tests and a secret scan, pushes a branch and opens its pull request |
 | `scripts/` | Workshop demos and `leak_scan.py`, an independent check of the pipeline's output |
 | `AWS-Managed-Healthcare/` | The setup guide for the AWS-managed path |
@@ -141,6 +142,17 @@ files follow [docs/results_schema.md](results_schema.md).
 | Quarantine | Holding a file back because the verifier found a residual identifier or the pixels may carry text |
 | Verifier | The separate scan that re-reads every output for identifiers taken from the original file |
 | MIDI-B | A public benchmark of synthetic DICOM with planted identifiers, an answer key and a scoring script |
+| Validation and Test | MIDI-B's two splits. Validation is for development and may be run often; Test is run once, after development stops |
+| Synthetic data | Made-up records that belong to no real person; the test files and the cohort are generated from fixed seeds |
+| Released | A file that passed every check and is written to the output folder |
+| Residual identifier | A value from the original file that the verifier still finds in the output; the file is quarantined |
+| Burned-in text risk | Text may be drawn into the image pixels (typical of ultrasound), which header changes cannot remove; the file is quarantined |
+| Check | One item the MIDI-B scorer tests, such as "this attribute was removed"; results are grouped by the rule set behind them |
+| DICOM, HIPAA and TCIA categories | The three rule sets MIDI-B scores against: the DICOM standard's de-identification table, the HIPAA Safe Harbor identifiers, and the stricter TCIA policy |
+| HIPAA-A to HIPAA-R | Safe Harbor identifier types by letter, e.g. A names, B geographic data, C dates, D phone numbers, G Social Security numbers, H medical record numbers, R other unique numbers |
+| TCIA-PTKB-K | Private (manufacturer) attributes that TCIA's policy allows to be kept; the basic profile removes all private attributes, so it fails these checks by design |
+| Leaking file | A MIDI-B file where at least one identifier the answer key says to remove or change is still in the output (E2(a)) |
+| Profile | A set of de-identification rules: basic keeps the least; utility also keeps exact age, size and weight |
 | Wilson interval | A confidence interval for a proportion that behaves well for small counts and values near 0 or 1 |
 | Cohen's kappa | Agreement between two raters beyond what chance would give; the weighted form counts near misses as smaller disagreements |
 | Deviation | A dated entry in the protocol recording any change made after the freeze |
