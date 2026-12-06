@@ -599,7 +599,7 @@ project's cloud accounts.
 
 - **Pixels are not inspected.** Burned-in text is handled by quarantine rules, not OCR (that comes in Phase 1).
 - **No defacing** of head CT/MR volumes (Phase 1).
-- **Only part of PS3.15 is implemented.** The profile is a documented subset, not a conformance claim. `PatientSex` is kept on purpose for research value.
+- **Only part of PS3.15 is implemented.** The profile is a documented subset, not a conformance claim. The basic profile empties `PatientSex`, as Table E.1-1 requires; only the utility profile keeps the patient characteristics (Retain Patient Characteristics Option, 113108).
 - **Free-text redaction is regex-based**, which is fine for a demo but not enough for production (Comprehend Medical comes in Phase 1).
 - **Shifted dates can fall in the future** (a shift of up to +26 weeks on a recent study). This is harmless for research, but some viewers warn about it.
 - **The default `DEID_SECRET` is public.** It is only acceptable for synthetic data.

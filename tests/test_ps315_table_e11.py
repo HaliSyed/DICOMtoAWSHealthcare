@@ -99,8 +99,11 @@ def test_only_the_three_options_the_pipeline_uses_allow_a_value_to_stay():
     assert descriptors == {"(0008,1030)", "(0008,103E)", "(0018,1030)"}            # study, series, protocol
     basic_kept = {r["tag"] for r in ps315_check.run_check(deidentify, "basic") if r["option"] and "characteristics" in r["option"]}
     utility_kept = {r["tag"] for r in ps315_check.run_check(deidentify, "utility") if r["option"] and "characteristics" in r["option"]}
-    assert basic_kept == {"(0010,0040)"}                                           # the patient's sex
-    assert utility_kept == {"(0010,0040)", "(0010,1010)", "(0010,1020)", "(0010,1030)"}   # and age, size, weight
+    assert basic_kept == set()                       # the option is not used: Patient's Sex (0010,0040) is emptied (Z)
+    rows, _ = ps315_check.testable_rows()
+    every_k_row = {f"({r[0] >> 16:04X},{r[0] & 0xFFFF:04X})" for r in rows if r[5] == "K"}
+    assert utility_kept == every_k_row               # all of them, not a subset: PS3.15 E.3.7 says "shall be retained"
+    assert {"(0010,0040)", "(0010,1010)", "(0010,1020)", "(0010,1030)"} <= utility_kept   # sex, age, size, weight
 
 
 # --- the attributes that prompted the check ---------------------------------------------------------
@@ -168,14 +171,20 @@ def test_a_dummy_value_has_the_vr_of_the_attribute():
     assert out.ClinicalTrialSponsorName == ps315.DUMMY_TEXT and out.ClinicalTrialProtocolID == ps315.DUMMY_TEXT
 
 
-def test_the_utility_profile_still_keeps_age_size_and_weight_and_both_profiles_keep_sex():
-    ds = _dataset(PatientSex="F", PatientSize="1.7", PatientWeight="70", PatientBirthDate="19900101", StudyDate="20200101")
+def test_the_basic_profile_empties_sex_and_drops_the_characteristics_the_utility_profile_keeps_all_of_them():
+    ds = _dataset(PatientSex="F", PatientSize="1.7", PatientWeight="70", PatientBirthDate="19900101", StudyDate="20200101",
+                  EthnicGroup="Sentinel", SmokingStatus="NO", PregnancyStatus=4, PatientSexNeutered="ALTERED")
     ds.PatientAge = "030Y"
     basic = deidentify(_copy(ds), SECRET, profile="basic").dataset
     utility = deidentify(_copy(ds), SECRET, profile="utility").dataset
-    assert basic.PatientSex == utility.PatientSex == "F"
-    assert "PatientSize" not in basic and "PatientWeight" not in basic and "PatientAge" not in basic
-    assert utility.PatientSize == "1.7" and utility.PatientWeight == "70" and utility.PatientAge == "030Y"
+    assert basic.PatientSex == ""                                    # (0010,0040) is Z; only the option allows keeping it
+    for keyword in ("PatientSize", "PatientWeight", "PatientAge", "EthnicGroup", "SmokingStatus", "PregnancyStatus",
+                    "PatientSexNeutered"):
+        assert keyword not in basic or basic[keyword].value in ("", None), keyword
+    assert utility.PatientSex == "F" and utility.PatientSize == "1.7" and utility.PatientWeight == "70"
+    assert utility.PatientAge == "030Y"                              # rewritten from the dates
+    assert utility.EthnicGroup == "Sentinel" and utility.SmokingStatus == "NO" and utility.PregnancyStatus == 4
+    assert utility.PatientSexNeutered == "ALTERED"                   # all K rows, not a subset
 
 
 # --- the declaration of what was done (PS3.15 E.1.1) ---------------------------------------------------
@@ -191,7 +200,8 @@ def test_the_output_declares_the_profile_and_every_option_used(profile):
     out = deidentify(_dataset(), SECRET, profile=profile).dataset
     assert out.PatientIdentityRemoved == "YES"
     declared = [(i.CodeValue, i.CodingSchemeDesignator, i.CodeMeaning) for i in out.DeidentificationMethodCodeSequence]
-    assert declared == EXPECTED_DECLARATION
+    # 113108 only where the characteristics are kept: the utility profile
+    assert declared == (EXPECTED_DECLARATION if profile == "utility" else EXPECTED_DECLARATION[:3])
 
 
 def test_an_earlier_declaration_in_the_input_is_replaced_not_added_to():
@@ -200,7 +210,7 @@ def test_an_earlier_declaration_in_the_input_is_replaced_not_added_to():
     ds = _dataset()
     ds.DeidentificationMethodCodeSequence = Sequence([old])
     out = deidentify(ds, SECRET).dataset
-    assert [i.CodeValue for i in out.DeidentificationMethodCodeSequence] == ["113100", "113105", "113107", "113108"]
+    assert [i.CodeValue for i in out.DeidentificationMethodCodeSequence] == ["113100", "113105", "113107"]
 
 
 def test_the_declared_options_are_exactly_the_options_the_table_check_allows():
@@ -211,6 +221,11 @@ def test_the_declared_options_are_exactly_the_options_the_table_check_allows():
     assert declared == {"Retain Longitudinal Temporal Information Modified Dates Option", "Clean Descriptors Option",
                         "Retain Patient Characteristics Option"}
     assert ps315.DEIDENTIFICATION_METHOD_CODES[0] == ("113100", "Basic Application Confidentiality Profile")
+    # each profile declares an option exactly when the check shows it using that option
+    for profile, options in (("basic", {"modified dates option", "clean descriptors option"}),
+                             ("utility", {"modified dates option", "clean descriptors option", "retain patient characteristics option"})):
+        used_here = {r["option"].split(":")[0] for r in ps315_check.run_check(deidentify, profile) if r["option"]}
+        assert used_here == options
 
 
 def _copy(ds):

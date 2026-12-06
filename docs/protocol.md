@@ -425,3 +425,43 @@ results it affects.
   and E5 at the commits recorded in their `run.json` files. For v1.0.0 and the
   journal version, E3, E7 and E2(b) are rerun on the rules of `v0.3.0` and
   reported as primary; if anything changes, both are reported with the reason.
+
+**7. 2026-12-03. E1: the comparison with pydicom's `deid` package is not run.**
+- *What changed.* E1 compares the pipeline with pydicom's `deid` package on the
+  same files, scored with the same script, with its default recipe and with a
+  recipe tuned on the Validation set only. No script for this comparison was
+  written before `v0.3.0`, and it is not run. E1 reports the pipeline alone.
+  The comparison is listed as future work.
+- *Why.* The comparison was not scripted before development stopped. Writing
+  it after the tag, tuning a recipe and running the Test set for it within the
+  time available would add a second analysis built after the pipeline's Test
+  results were seen, which the frozen protocol is meant to avoid.
+- *Results affected.* The E1 comparison rows only. The pipeline's own E1 run on
+  the Test set (once, at `v0.3.0`, 2026-12-03) is not affected. RSNA CTP, which
+  E1 allowed only if time permitted, is not added either.
+
+**8. 2026-12-06. De-identification: Retain Patient Characteristics Option (113108) is declared only by the utility profile, which keeps every characteristic; the basic profile empties Patient's Sex.**
+- *What changed.* `v0.3.0` declared 113108 on the output of both profiles but kept
+  only Patient's Sex in the basic profile, and only sex, age, size and weight
+  in the utility profile. PS3.15 E.3.7 says that under this option "information
+  about age, sex, height and weight and other characteristics present in the
+  Attributes shall be retained, as described in Table E.1-1", so the option
+  does not allow keeping a subset. After this change the basic profile does
+  not use the option: Patient's Sex (0010,0040), code Z, is emptied, the
+  characteristics stay removed, and 113108 is not declared. The utility
+  profile declares 113108 and keeps every attribute that Table E.1-1 marks K
+  and that is present (sex, size, weight, ethnic group, smoking and pregnancy
+  status, and the others), at the top level; age is still written as an exact
+  age from the dates, capped at 90. Tokens, UIDs and date shifts are unchanged,
+  so outputs stay linkable with `v0.3.0` outputs.
+- *Why.* The reviewer could not confirm that declaring 113108 while keeping a
+  subset conforms, and the text of E.3.7 says it does not. A test now checks
+  each profile against the table, the declaration of each profile, and that a
+  profile declares an option exactly when the table check shows it using it.
+- *Results affected.* None of the reported results: every official run was made
+  at `v0.3.0` or earlier, and the Test set is not run again. Until a release
+  contains this change, the paper states it as a limitation of the `v0.3.0`
+  basic-profile output. The E7 uniqueness figure for the basic profile uses
+  Patient's Sex as a quasi-identifier and would change if E7 were rerun on the
+  new rules; it is not rerun for the preprint. Deviation 6 describes the rules
+  as of `v0.3.0`; this entry replaces its sentence on Patient Characteristics.

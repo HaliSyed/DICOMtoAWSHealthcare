@@ -451,17 +451,17 @@ Fixture only: datasets built in memory from the standard's table (`src/dicom_dei
 | 237 | `test_the_rows_the_check_cannot_build_are_only_file_meta_and_directory_entries` | Only (0002,0003) and (0004,1511) are not built | ✅ PASS |
 | 238 | `test_the_check_can_fail` | A pipeline that does nothing shows over 300 gaps, including Clinical Trial Time Point ID | ✅ PASS |
 | 239 | `test_each_outcome_is_judged_by_its_code` | X allows only removal; Z, D and U allow removal, emptying or replacement; none allows a kept value | ✅ PASS |
-| 240 | `test_only_the_three_options_the_pipeline_uses_allow_a_value_to_stay` | Exactly three options are used: modified dates, clean descriptors (study, series, protocol), patient characteristics (sex; plus age, size, weight in the utility profile) | ✅ PASS |
+| 240 | `test_only_the_three_options_the_pipeline_uses_allow_a_value_to_stay` | Exactly three options are used: modified dates, clean descriptors (study, series, protocol), patient characteristics (utility profile only: every row the table marks K; none in the basic profile) | ✅ PASS |
 | 241 | `test_clinical_trial_time_point_id_is_emptied_and_its_description_removed` | (0012,0050) is emptied (Z) and (0012,0051) removed (X); other clinical-trial identifiers are gone | ✅ PASS |
 | 242 | `test_an_attribute_the_table_removes_is_removed_inside_nested_sequences` | An X attribute two sequence levels deep is removed | ✅ PASS |
 | 243 | `test_dates_are_shifted_and_a_time_of_day_is_kept` | Dates and the date part of a date-time move; a time of day stays | ✅ PASS |
 | 244 | `test_sop_class_uids_stay_and_other_class_uids_are_remapped` | SOP class UIDs stay; a device class UID is remapped | ✅ PASS |
 | 245 | `test_the_media_storage_uid_in_the_file_meta_follows_the_remapped_sop_instance_uid` | (0002,0003) follows the new SOP Instance UID | ✅ PASS |
 | 246 | `test_a_dummy_value_has_the_vr_of_the_attribute` | A D attribute gets a non-empty dummy of its VR | ✅ PASS |
-| 247 | `test_the_utility_profile_still_keeps_age_size_and_weight_and_both_profiles_keep_sex` | Sex is kept in both profiles; age, size and weight only in the utility profile | ✅ PASS |
-| 248–249 | `test_the_output_declares_the_profile_and_every_option_used[…]` (2 cases) | Both profiles write Patient Identity Removed = YES and De-identification Method Code Sequence with the four codes of CID 7050 (113100, 113105, 113107, 113108), scheme DCM, with their meanings | ✅ PASS |
-| 250 | `test_an_earlier_declaration_in_the_input_is_replaced_not_added_to` | An old declaration in the input is replaced by exactly these four items | ✅ PASS |
-| 251 | `test_the_declared_options_are_exactly_the_options_the_table_check_allows` | The options declared are the three the table check lets keep a value: modified dates, clean descriptors, patient characteristics | ✅ PASS |
+| 247 | `test_the_basic_profile_empties_sex_and_drops_the_characteristics_the_utility_profile_keeps_all_of_them` | The basic profile empties Patient's Sex and drops size, weight, age, ethnic group, smoking and pregnancy status; the utility profile keeps all of them (age rewritten from the dates) | ✅ PASS |
+| 248–249 | `test_the_output_declares_the_profile_and_every_option_used[…]` (2 cases) | Both profiles write Patient Identity Removed = YES and De-identification Method Code Sequence with the codes of CID 7050, scheme DCM, with their meanings: 113100, 113105, 113107 for the basic profile; the same plus 113108 for the utility profile | ✅ PASS |
+| 250 | `test_an_earlier_declaration_in_the_input_is_replaced_not_added_to` | An old declaration in the input is replaced by exactly the basic profile's three items | ✅ PASS |
+| 251 | `test_the_declared_options_are_exactly_the_options_the_table_check_allows` | The options declared are the three the table check lets keep a value (modified dates, clean descriptors, patient characteristics), and each profile declares an option exactly when the check shows it using it | ✅ PASS |
 
 Two existing tests changed because they pinned behaviour the table forbids: `tests/test_dicom_deid.py::test_person_name_inside_sequence_is_emptied` now uses a sequence and a name the table does not list, and `test_a_sequence_the_table_removes_is_removed_with_its_content` was added; `tests/test_e1_midi_score.py::test_a_residual_identifier_is_recorded_as_its_own_reason` now plants its identifier in Detector Description, which the table does not list.
 
