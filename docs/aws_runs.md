@@ -136,3 +136,8 @@ is run (it would run on this machine). After that, it is terminated, which delet
 because it holds the official Test run outputs. If the study's AWS resources are removed later, they are removed in
 this order: the instance (terminate), the alarm, the security group, the instance profile and role, then the bucket.
 Each step will be added to this page with its date.
+
+**6 Dec 2026.** The reviewer decided that the E1 comparison with another de-identification tool is not run (Deviation 7). The
+machine was therefore terminated, which deleted its 200 GB disk. The official Test run outputs were already in the
+bucket and copied to the study laptop. The bucket is kept. Remaining resources: the alarm, the security group, the
+instance profile and role, and the bucket.
