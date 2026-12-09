@@ -263,10 +263,10 @@ analysis).
     Secondary: the share of patients with at least one unique study.
 - **No success threshold.**
 
-### E8: AI-agent use of de-identified data
+### E8: reserved (see Deviation 9)
 
-AI-agent use of de-identified data (OctoTools) is future work and out of
-scope for this study.
+Earlier drafts listed here "AI-agent use of de-identified data (OctoTools)". That is future work F1 and out of
+scope for this study. The experiment names E8 and E9 are used for the machine-learning extension described in Deviation 9.
 
 ## 4. What we will not do
 
@@ -465,3 +465,19 @@ results it affects.
   Patient's Sex as a quasi-identifier and would change if E7 were rerun on the
   new rules; it is not rerun for the preprint. Deviation 6 describes the rules
   as of `v0.3.0`; this entry replaces its sentence on Patient Characteristics.
+
+
+**9. 2026-12-09 (takes effect at the freeze of the E8 and E9 addendum). Scope: E8 and E9 are added.**
+- *What changed.* Two experiments are added after the v0.2.0 freeze: E8 (a learned text detector inside the verifier, compared with the rule-based burned-in check) and E9 (a downstream model trained on de-identified age labels). The former E8 (OctoTools) stays future work and is renamed F1. Their own protocol is frozen before they run.
+- *Why.* The scope grew after the benchmark results were known; the extension answers whether learned methods add safety over rules.
+- *Results affected.* None: E1 to E7 and every reported number are unchanged.
+
+**10. 2026-12-09 (takes effect at the freeze). E8: the MIDI-B Test set is scored a second time.**
+- *What changed.* The Test set was scored once for E1 at v0.3.0. E8 scores it once more at a later tagged release, with every E8 setting frozen beforehand on Validation and synthetic data.
+- *Why.* E8 needs the benchmark's own answer key for files whose pixels must be hidden.
+- *Results affected.* E1 is not rerun and is unchanged. E8 is reported with this statement.
+
+**11. 2026-12-09 (takes effect at the freeze). Compute: E8 and E9 run on an AWS GPU instance.**
+- *What changed.* E8 and E9 use one instance type and one disk image for development and final runs, recorded in each result file. Earlier experiments ran on other machines.
+- *Why.* A text detector and an image model need a GPU to run in reasonable time.
+- *Results affected.* E8 speeds are not comparable with E6.
