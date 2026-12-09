@@ -32,7 +32,7 @@ identifiers:
     description: "Version DOI: v0.1.0"
 references:
   - type: report
-    title: "A DICOM de-identification pipeline with an independent verifier: partial results from a pre-registered evaluation (version 2)"
+    title: "Independent Verification and Risk-Based Quarantine for Rule-Based DICOM De-identification: A Benchmark Evaluation with an Obstetric and Paediatric Utility Audit"
     status: preprint
     authors:
       - family-names: Ali
