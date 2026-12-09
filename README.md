@@ -653,7 +653,8 @@ If you use this software, please cite it. GitHub's **"Cite this repository"** bu
 - **v0.3.0** (version DOI, development complete): [10.5281/zenodo.24782506](https://doi.org/10.5281/zenodo.24782506), the release used for the MIDI-B Test run
 - **v0.2.0** (version DOI, protocol frozen): [10.5281/zenodo.24649900](https://doi.org/10.5281/zenodo.24649900), cite this when you need the exact version used
 - **v0.1.0** (version DOI): [10.5281/zenodo.24508518](https://doi.org/10.5281/zenodo.24508518)
-- **Paper, version 1**, a preprint (not peer reviewed): [10.5281/zenodo.24713147](https://doi.org/10.5281/zenodo.24713147)
+- **Paper, version 2** (latest), a preprint (not peer reviewed): [10.5281/zenodo.24899378](https://doi.org/10.5281/zenodo.24899378)
+- **Paper, version 1**, a preprint: [10.5281/zenodo.24713147](https://doi.org/10.5281/zenodo.24713147)
 
 ## License
 
