@@ -669,7 +669,7 @@ the generators for your own synthetic datasets.
   change to it and to the code; the frozen protocol changes only with his agreement.
 - **Dr. Syeda Sana Ali**, Specialist Obstetrician and Gynaecologist, Al Tadawi Specialty Hospital, Dubai, UAE.
   Clinical rater in experiment E5.
-- **Dr. Syeda Itrat Fatima**, Senior Clinical Fellow, Paediatrics, Addenbrooke's Hospital, Cambridge, UK.
+- **Dr. Syeda Itrat Fatima**, Senior Clinical Fellow, Paediatrics (Bone Marrow Transplant), Addenbrooke's Hospital, Cambridge, UK.
   Clinical rater in experiment E5 (Paediatrics form primary, Paediatrics and Oncology form as a sensitivity analysis).
 
 What the raters rate, and how agreement is measured, is described in [docs/protocol.md](docs/protocol.md).
