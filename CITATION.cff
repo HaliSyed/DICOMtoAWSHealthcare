@@ -30,6 +30,21 @@ identifiers:
   - type: doi
     value: 10.5281/zenodo.24508518
     description: "Version DOI: v0.1.0"
+references:
+  - type: report
+    title: "A DICOM de-identification pipeline with an independent verifier: partial results from a pre-registered evaluation (version 1)"
+    status: preprint
+    authors:
+      - family-names: Ali
+        given-names: Syed Haider
+      - family-names: Abbas
+        given-names: Syed Raza
+      - family-names: Ali
+        given-names: Syeda Sana
+      - family-names: Fatima
+        given-names: Syeda Itrat
+    doi: 10.5281/zenodo.24713147
+    notes: "Preprint, not peer reviewed. Version 2 is on medRxiv and arXiv once posted; add its DOI here."
 keywords:
   - DICOM
   - de-identification
