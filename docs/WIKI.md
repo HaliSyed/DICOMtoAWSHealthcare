@@ -165,6 +165,7 @@ Cite the concept DOI for the software in general, or a version DOI for the exact
 - v0.3.0 (development complete): https://doi.org/10.5281/zenodo.24782506
 - v0.2.0 (protocol frozen): https://doi.org/10.5281/zenodo.24649900
 - v0.1.0: https://doi.org/10.5281/zenodo.24508518
-- Paper, version 1, a preprint (not peer reviewed): https://doi.org/10.5281/zenodo.24713147
+- Paper, version 2 (latest), a preprint (not peer reviewed): https://doi.org/10.5281/zenodo.24899378
+- Paper, version 1, a preprint: https://doi.org/10.5281/zenodo.24713147
 
 The authors and the study team are listed in the README. The software is released under the MIT licence.
