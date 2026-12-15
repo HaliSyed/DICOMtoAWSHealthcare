@@ -1,0 +1,4 @@
+numpy==2.5.5
+pydicom==3.0.2
+python-doctr==1.2.0
+torch==2.15.0

@@ -1,0 +1,180 @@
+{
+ "note": "Derived from e8_files.csv.gz of the single Test run by tools/derive_e8_final_intervals.py. Exact intervals are Clopper-Pearson, 95%, files as units. Nothing was scored again.",
+ "run": {
+  "commit": "d8cf046c2324e32e523b0b9d5b5d0b0f9c7b60ca",
+  "tag": "v0.5.0",
+  "utc_end": "2026-12-13T18:06:12+00:00",
+  "n_files": 29660,
+  "n_scored": 29660
+ },
+ "methods": {
+  "1": {
+   "all": {
+    "positives": {
+     "held_back": 1,
+     "files": 27,
+     "share": 0.037037037037037035,
+     "ci95_exact": [
+      0.0009372570919447543,
+      0.18970561741304465
+     ]
+    },
+    "clean": {
+     "held_back": 103,
+     "files": 29633,
+     "share": 0.0034758546215368003,
+     "ci95_exact": [
+      0.002837964367972512,
+      0.004213924729702889
+     ]
+    }
+   },
+   "cr_dx_mg": {
+    "positives": {
+     "held_back": 1,
+     "files": 27,
+     "share": 0.037037037037037035,
+     "ci95_exact": [
+      0.0009372570919447543,
+      0.18970561741304465
+     ]
+    },
+    "clean": {
+     "held_back": 1,
+     "files": 115,
+     "share": 0.008695652173913044,
+     "ci95_exact": [
+      0.00022013061973619186,
+      0.04749694688499467
+     ]
+    }
+   }
+  },
+  "2": {
+   "all": {
+    "positives": {
+     "held_back": 27,
+     "files": 27,
+     "share": 1.0,
+     "ci95_exact": [
+      0.872297132384575,
+      1.0
+     ]
+    },
+    "clean": {
+     "held_back": 7086,
+     "files": 29633,
+     "share": 0.2391252994971822,
+     "ci95_exact": [
+      0.2342776131652154,
+      0.24402417805238946
+     ]
+    }
+   },
+   "cr_dx_mg": {
+    "positives": {
+     "held_back": 27,
+     "files": 27,
+     "share": 1.0,
+     "ci95_exact": [
+      0.872297132384575,
+      1.0
+     ]
+    },
+    "clean": {
+     "held_back": 80,
+     "files": 115,
+     "share": 0.6956521739130435,
+     "ci95_exact": [
+      0.6029260263784069,
+      0.7780095585049875
+     ]
+    }
+   }
+  },
+  "3": {
+   "all": {
+    "positives": {
+     "held_back": 15,
+     "files": 27,
+     "share": 0.5555555555555556,
+     "ci95_exact": [
+      0.35326423032201626,
+      0.7452011933682625
+     ]
+    },
+    "clean": {
+     "held_back": 0,
+     "files": 29633,
+     "share": 0.0,
+     "ci95_exact": [
+      0.0,
+      0.00012447777334728682
+     ]
+    }
+   },
+   "cr_dx_mg": {
+    "positives": {
+     "held_back": 15,
+     "files": 27,
+     "share": 0.5555555555555556,
+     "ci95_exact": [
+      0.35326423032201626,
+      0.7452011933682625
+     ]
+    },
+    "clean": {
+     "held_back": 0,
+     "files": 115,
+     "share": 0.0,
+     "ci95_exact": [
+      0.0,
+      0.03156819598824706
+     ]
+    }
+   }
+  },
+  "6": {
+   "all": {
+    "positives": {
+     "held_back": 27,
+     "files": 27,
+     "share": 1.0,
+     "ci95_exact": [
+      0.872297132384575,
+      1.0
+     ]
+    },
+    "clean": {
+     "held_back": 182,
+     "files": 29633,
+     "share": 0.006141801370094152,
+     "ci95_exact": [
+      0.005284072677226137,
+      0.007098398675348727
+     ]
+    }
+   },
+   "cr_dx_mg": {
+    "positives": {
+     "held_back": 27,
+     "files": 27,
+     "share": 1.0,
+     "ci95_exact": [
+      0.872297132384575,
+      1.0
+     ]
+    },
+    "clean": {
+     "held_back": 80,
+     "files": 115,
+     "share": 0.6956521739130435,
+     "ci95_exact": [
+      0.6029260263784069,
+      0.7780095585049875
+     ]
+    }
+   }
+  }
+ }
+}

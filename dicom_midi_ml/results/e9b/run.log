@@ -1,0 +1,35 @@
+E9b stage 2 start 2026-12-14T00:34:19Z
+gpu NVIDIA L4, 580.126.09
+commit 9c6e3cafd51afa009da035917226580e440ce0f2 uncommitted 0
+volumes 488
+python Python 3.12.10
+side unpack exit 0
+cloudpickle-3.1.3-py3-none-any.whl: OK
+joblib-1.6.0-py3-none-any.whl: OK
+narwhals-2.31.0-py3-none-any.whl: OK
+pandas-3.1.2-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl: OK
+python_dateutil-4.0.0-py3-none-any.whl: OK
+scikit_learn-1.9.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl: OK
+threadpoolctl-3.8.0-py3-none-any.whl: OK
+tzdata-2026.6-py2.py3-none-any.whl: OK
+xlrd-2.0.2-py2.py3-none-any.whl: OK
+unpacked cloudpickle-3.1.3-py3-none-any.whl
+unpacked joblib-1.6.0-py3-none-any.whl
+unpacked narwhals-2.31.0-py3-none-any.whl
+unpacked pandas-3.1.2-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl
+unpacked python_dateutil-4.0.0-py3-none-any.whl
+unpacked scikit_learn-1.9.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+unpacked threadpoolctl-3.8.0-py3-none-any.whl
+unpacked tzdata-2026.6-py2.py3-none-any.whl
+unpacked xlrd-2.0.2-py2.py3-none-any.whl
+numpy 2.5.5 torch 2.15.0+cu132 pandas 3.1.2 sklearn 1.9.1
+library version lines: 78
+GPU check on random arrays: ok, 40 made-up subjects, 66 seconds; parameters 184001
+run start 2026-12-14T00:36:44Z
+run end 2026-12-14T01:32:01Z exit 0
+{"sanity_check": {"mae_exact_labels": 6.251857069672131, "mae_baseline": 14.474484943382475, "improvement_over_baseline": 8.222627873710344, "improvement_ci95": [7.443536527726573, 9.01447174165932], "mae_bar": 10.0, "meets_mae_bar": true, "interval_above_zero": true, "passed": true}, "label_comparison_done": true}
+stderr lines: 2
+/srv/ml/e9b/repo/experiments/e9/run_e9b.py:128: Pandas4Warning: The xlrd engine is deprecated and will be removed in a future version. Use the calamine engine instead, by setting engine='calamine'.
+  table = pd.read_excel(xls).dropna(subset=["AGE"]).groupby("IXI_ID").first()
+job done 01:32:01
+log end 2026-12-14T01:32:01Z

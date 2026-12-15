@@ -1,0 +1,250 @@
+{
+ "methods": {
+  "1": {
+   "leaking_held_back": [
+    0,
+    600,
+    [
+     0.0,
+     0.006361933328210577
+    ]
+   ],
+   "leaking_ci95_patients": [
+    0.0,
+    0.0
+   ],
+   "clean_held_back": [
+    0,
+    0,
+    [
+     NaN,
+     NaN
+    ]
+   ],
+   "clean_ci95_patients": [
+    NaN,
+    NaN
+   ],
+   "leaking_ci95_exact": [
+    0.0,
+    0.006129271330669258
+   ]
+  },
+  "2": {
+   "leaking_held_back": [
+    520,
+    600,
+    [
+     0.8371200225460241,
+     0.8915478930132882
+    ]
+   ],
+   "leaking_ci95_patients": [
+    0.8201320132013201,
+    0.9115696278511405
+   ],
+   "clean_held_back": [
+    0,
+    0,
+    [
+     NaN,
+     NaN
+    ]
+   ],
+   "clean_ci95_patients": [
+    NaN,
+    NaN
+   ],
+   "leaking_ci95_exact": [
+    0.8368232683211245,
+    0.8928403132004777
+   ]
+  },
+  "3": {
+   "leaking_held_back": [
+    433,
+    600,
+    [
+     0.6844811475651119,
+     0.7560317286593815
+    ]
+   ],
+   "leaking_ci95_patients": [
+    0.677075441919192,
+    0.7663629283489096
+   ],
+   "clean_held_back": [
+    0,
+    0,
+    [
+     NaN,
+     NaN
+    ]
+   ],
+   "clean_ci95_patients": [
+    NaN,
+    NaN
+   ],
+   "leaking_ci95_exact": [
+    0.6839398974501785,
+    0.7571951135507576
+   ]
+  },
+  "4": {
+   "leaking_held_back": [
+    0,
+    0,
+    [
+     NaN,
+     NaN
+    ]
+   ],
+   "leaking_ci95_patients": [
+    NaN,
+    NaN
+   ],
+   "clean_held_back": [
+    0,
+    0,
+    [
+     NaN,
+     NaN
+    ]
+   ],
+   "clean_ci95_patients": [
+    NaN,
+    NaN
+   ],
+   "leaking_ci95_exact": [
+    NaN,
+    NaN
+   ]
+  },
+  "5": {
+   "leaking_held_back": [
+    0,
+    0,
+    [
+     NaN,
+     NaN
+    ]
+   ],
+   "leaking_ci95_patients": [
+    NaN,
+    NaN
+   ],
+   "clean_held_back": [
+    0,
+    0,
+    [
+     NaN,
+     NaN
+    ]
+   ],
+   "clean_ci95_patients": [
+    NaN,
+    NaN
+   ],
+   "leaking_ci95_exact": [
+    NaN,
+    NaN
+   ]
+  },
+  "6": {
+   "leaking_held_back": [
+    520,
+    600,
+    [
+     0.8371200225460241,
+     0.8915478930132882
+    ]
+   ],
+   "leaking_ci95_patients": [
+    0.8201320132013201,
+    0.9115696278511405
+   ],
+   "clean_held_back": [
+    0,
+    0,
+    [
+     NaN,
+     NaN
+    ]
+   ],
+   "clean_ci95_patients": [
+    NaN,
+    NaN
+   ],
+   "leaking_ci95_exact": [
+    0.8368232683211245,
+    0.8928403132004777
+   ]
+  }
+ },
+ "primary": {
+  "diff_points": 86.66666666666667,
+  "ci95": [
+   82.01320132013201,
+   91.15696278511405
+  ],
+  "clean_share_method6": NaN,
+  "clean_share_method6_ci95_patients": [
+   NaN,
+   NaN
+  ],
+  "meets_X": true,
+  "meets_C": false,
+  "X": 20.0,
+  "C": 0.02,
+  "method6_better": false
+ },
+ "intervals": {
+  "ci95": "bootstrap over patients, percentile method",
+  "resamples": 2000,
+  "seed": 20261211,
+  "patients": 56,
+  "patients_with_leaking_files": 56,
+  "resamples_without_leaking_files": 0,
+  "count_lists": "third item is a Wilson interval over files, for comparison only",
+  "leaking_ci95_exact": "Clopper-Pearson, from the count and the number of leaking files",
+  "resampled_unit": "source image of the synthetic file (source_sha256 in the generator's manifest); the count under 'patients' is the number of source images"
+ },
+ "run": {
+  "final": false,
+  "n_files": 600,
+  "n_scored": 600,
+  "unscored": 0,
+  "leaking_files_found": 600,
+  "seconds": 418.1,
+  "library_warnings": {
+   "header_pass": 1,
+   "scoring": 108,
+   "note": "counted, text not kept"
+  },
+  "starts": [
+   {
+    "start": "2026-12-12T19:07:26+00:00",
+    "at": 0
+   }
+  ],
+  "utc_end": "2026-12-12T19:14:53+00:00",
+  "commit": "0342474d578ae7a160ecec9d365b56eba264e4f0",
+  "tag": "",
+  "config": {
+   "detector": "docTR",
+   "confidence": 0.3
+  },
+  "cluster_by": "synthetic-source",
+  "device": "cuda",
+  "file_list_sha256": "2c90e4b32ccfb39c4b3bf7d7eb2d797b7fba27981bfd3d9020934639ed911ae1",
+  "answer_key_sha256": "c7f102f73137de07329f6b1c2b3da7cdfeb028ca10d8817d1f246bf57e4f2c3a",
+  "answer_key_rows": 56,
+  "python": "3.12.10",
+  "versions": {
+   "python-doctr": "1.2.0",
+   "torch": "2.15.0",
+   "pydicom": "3.0.2",
+   "numpy": "2.5.5"
+  }
+ }
+}

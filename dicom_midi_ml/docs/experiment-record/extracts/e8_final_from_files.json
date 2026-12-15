@@ -1,0 +1,21 @@
+{
+ "scored_rows": 29660,
+ "clean_files": 29633,
+ "clean_cr_dx_mg_files": 115,
+ "clean_m1": 103,
+ "clean_rate_m1": 0.0034758546215368003,
+ "cdm_m1": 1,
+ "cdm_rate_m1": 0.008695652173913044,
+ "clean_m2": 7086,
+ "clean_rate_m2": 0.2391252994971822,
+ "cdm_m2": 80,
+ "cdm_rate_m2": 0.6956521739130435,
+ "clean_m3": 0,
+ "clean_rate_m3": 0.0,
+ "cdm_m3": 0,
+ "cdm_rate_m3": 0.0,
+ "clean_m6": 182,
+ "clean_rate_m6": 0.006141801370094152,
+ "cdm_m6": 80,
+ "cdm_rate_m6": 0.6956521739130435
+}

@@ -1,0 +1,51 @@
+{
+ "kind": {
+  "accession | held back": 119,
+  "accession | no text read": 27,
+  "accession | text read but no match": 15,
+  "birth_date | held back": 100,
+  "birth_date | no text read": 33,
+  "birth_date | text read but no match": 11,
+  "name | held back": 90,
+  "name | no text read": 24,
+  "name | text read but no match": 47,
+  "patient_id | held back": 95,
+  "patient_id | no text read": 21,
+  "patient_id | text read but no match": 18
+ },
+ "text size px": {
+  "18 | held back": 120,
+  "18 | no text read": 42,
+  "18 | text read but no match": 33,
+  "26 | held back": 136,
+  "26 | no text read": 36,
+  "26 | text read but no match": 31,
+  "36 | held back": 148,
+  "36 | no text read": 27,
+  "36 | text read but no match": 27
+ },
+ "image size": {
+  "long side >= 2000 px | held back": 404,
+  "long side >= 2000 px | no text read": 105,
+  "long side >= 2000 px | text read but no match": 91
+ },
+ "modality": {
+  "CR | held back": 83,
+  "CR | no text read": 22,
+  "CR | text read but no match": 24,
+  "DX | held back": 135,
+  "DX | no text read": 2,
+  "DX | text read but no match": 34,
+  "MG | held back": 186,
+  "MG | no text read": 81,
+  "MG | text read but no match": 33
+ },
+ "contrast": {
+  "bright | held back": 249,
+  "bright | no text read": 12,
+  "bright | text read but no match": 61,
+  "dark | held back": 155,
+  "dark | no text read": 93,
+  "dark | text read but no match": 30
+ }
+}

@@ -1,0 +1,216 @@
+{
+ "note": "Copied from E4/test/quarantine.csv of the first study's official result folder; nothing computed.",
+ "source_sha256": "3b81279d99aec94e5aa14fe641f3b37c5b100aed6e2d2a5b68b0956d8dd5b47d",
+ "rows": {
+  "CR|any": {
+   "quarantined": 8,
+   "total": 40,
+   "rate": 0.2,
+   "ci_low": 0.105,
+   "ci_high": 0.3476
+  },
+  "CR|burned_in_text_risk": {
+   "quarantined": 0,
+   "total": 40,
+   "rate": 0.0,
+   "ci_low": 0.0,
+   "ci_high": 0.0876
+  },
+  "CR|residual_identifier_check_failed": {
+   "quarantined": 8,
+   "total": 40,
+   "rate": 0.2,
+   "ci_low": 0.105,
+   "ci_high": 0.3476
+  },
+  "CT|any": {
+   "quarantined": 6507,
+   "total": 7433,
+   "rate": 0.8754,
+   "ci_low": 0.8677,
+   "ci_high": 0.8827
+  },
+  "CT|burned_in_text_risk": {
+   "quarantined": 0,
+   "total": 7433,
+   "rate": 0.0,
+   "ci_low": 0.0,
+   "ci_high": 0.0005
+  },
+  "CT|residual_identifier_check_failed": {
+   "quarantined": 6507,
+   "total": 7433,
+   "rate": 0.8754,
+   "ci_low": 0.8677,
+   "ci_high": 0.8827
+  },
+  "DX|any": {
+   "quarantined": 11,
+   "total": 58,
+   "rate": 0.1897,
+   "ci_low": 0.1093,
+   "ci_high": 0.3085
+  },
+  "DX|burned_in_text_risk": {
+   "quarantined": 0,
+   "total": 58,
+   "rate": 0.0,
+   "ci_low": 0.0,
+   "ci_high": 0.0621
+  },
+  "DX|residual_identifier_check_failed": {
+   "quarantined": 11,
+   "total": 58,
+   "rate": 0.1897,
+   "ci_low": 0.1093,
+   "ci_high": 0.3085
+  },
+  "MG|any": {
+   "quarantined": 20,
+   "total": 44,
+   "rate": 0.4545,
+   "ci_low": 0.3171,
+   "ci_high": 0.5993
+  },
+  "MG|burned_in_text_risk": {
+   "quarantined": 2,
+   "total": 44,
+   "rate": 0.0455,
+   "ci_low": 0.0126,
+   "ci_high": 0.1513
+  },
+  "MG|residual_identifier_check_failed": {
+   "quarantined": 18,
+   "total": 44,
+   "rate": 0.4091,
+   "ci_low": 0.2769,
+   "ci_high": 0.5559
+  },
+  "MR|any": {
+   "quarantined": 3875,
+   "total": 5407,
+   "rate": 0.7167,
+   "ci_low": 0.7045,
+   "ci_high": 0.7285
+  },
+  "MR|burned_in_text_risk": {
+   "quarantined": 0,
+   "total": 5407,
+   "rate": 0.0,
+   "ci_low": 0.0,
+   "ci_high": 0.0007
+  },
+  "MR|residual_identifier_check_failed": {
+   "quarantined": 3875,
+   "total": 5407,
+   "rate": 0.7167,
+   "ci_low": 0.7045,
+   "ci_high": 0.7285
+  },
+  "PT|any": {
+   "quarantined": 12138,
+   "total": 16534,
+   "rate": 0.7341,
+   "ci_low": 0.7273,
+   "ci_high": 0.7408
+  },
+  "PT|burned_in_text_risk": {
+   "quarantined": 0,
+   "total": 16534,
+   "rate": 0.0,
+   "ci_low": 0.0,
+   "ci_high": 0.0002
+  },
+  "PT|residual_identifier_check_failed": {
+   "quarantined": 12138,
+   "total": 16534,
+   "rate": 0.7341,
+   "ci_low": 0.7273,
+   "ci_high": 0.7408
+  },
+  "SR|any": {
+   "quarantined": 2,
+   "total": 42,
+   "rate": 0.0476,
+   "ci_low": 0.0132,
+   "ci_high": 0.1579
+  },
+  "SR|burned_in_text_risk": {
+   "quarantined": 0,
+   "total": 42,
+   "rate": 0.0,
+   "ci_low": 0.0,
+   "ci_high": 0.0838
+  },
+  "SR|residual_identifier_check_failed": {
+   "quarantined": 2,
+   "total": 42,
+   "rate": 0.0476,
+   "ci_low": 0.0132,
+   "ci_high": 0.1579
+  },
+  "US|any": {
+   "quarantined": 102,
+   "total": 102,
+   "rate": 1.0,
+   "ci_low": 0.9637,
+   "ci_high": 1.0
+  },
+  "US|burned_in_text_risk": {
+   "quarantined": 102,
+   "total": 102,
+   "rate": 1.0,
+   "ci_low": 0.9637,
+   "ci_high": 1.0
+  },
+  "US|residual_identifier_check_failed": {
+   "quarantined": 55,
+   "total": 102,
+   "rate": 0.5392,
+   "ci_low": 0.4428,
+   "ci_high": 0.6328
+  },
+  "ALL|any": {
+   "quarantined": 22663,
+   "total": 29660,
+   "rate": 0.7641,
+   "ci_low": 0.7592,
+   "ci_high": 0.7689
+  },
+  "ALL|burned_in_text_risk": {
+   "quarantined": 104,
+   "total": 29660,
+   "rate": 0.0035,
+   "ci_low": 0.0029,
+   "ci_high": 0.0042
+  },
+  "ALL|residual_identifier_check_failed": {
+   "quarantined": 22614,
+   "total": 29660,
+   "rate": 0.7624,
+   "ci_low": 0.7576,
+   "ci_high": 0.7673
+  },
+  "ALL_EXCEPT_US|any": {
+   "quarantined": 22561,
+   "total": 29558,
+   "rate": 0.7633,
+   "ci_low": 0.7584,
+   "ci_high": 0.7681
+  },
+  "ALL_EXCEPT_US|burned_in_text_risk": {
+   "quarantined": 2,
+   "total": 29558,
+   "rate": 0.0001,
+   "ci_low": 0.0,
+   "ci_high": 0.0002
+  },
+  "ALL_EXCEPT_US|residual_identifier_check_failed": {
+   "quarantined": 22559,
+   "total": 29558,
+   "rate": 0.7632,
+   "ci_low": 0.7583,
+   "ci_high": 0.768
+  }
+ }
+}

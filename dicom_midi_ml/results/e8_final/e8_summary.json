@@ -1,0 +1,250 @@
+{
+ "methods": {
+  "1": {
+   "leaking_held_back": [
+    1,
+    27,
+    [
+     0.006567976533097597,
+     0.1828385393415652
+    ]
+   ],
+   "leaking_ci95_patients": [
+    0.0,
+    0.125
+   ],
+   "clean_held_back": [
+    103,
+    29633,
+    [
+     0.002867069663689003,
+     0.004213360931182484
+    ]
+   ],
+   "clean_ci95_patients": [
+    0.0008604485357306325,
+    0.009766896723266184
+   ],
+   "leaking_ci95_exact": [
+    0.0009372570919447077,
+    0.1897056174130446
+   ]
+  },
+  "2": {
+   "leaking_held_back": [
+    27,
+    27,
+    [
+     0.8754409628553641,
+     1.0
+    ]
+   ],
+   "leaking_ci95_patients": [
+    1.0,
+    1.0
+   ],
+   "clean_held_back": [
+    7086,
+    29633,
+    [
+     0.23430265293347763,
+     0.2440155764962063
+    ]
+   ],
+   "clean_ci95_patients": [
+    0.19315167708874548,
+    0.29176991721304046
+   ],
+   "leaking_ci95_exact": [
+    0.8722971323845676,
+    1.0
+   ]
+  },
+  "3": {
+   "leaking_held_back": [
+    15,
+    27,
+    [
+     0.37312719479576884,
+     0.7241440232992717
+    ]
+   ],
+   "leaking_ci95_patients": [
+    0.34778428093645486,
+    0.7838320463320461
+   ],
+   "clean_held_back": [
+    0,
+    29633,
+    [
+     1.3552527156068805e-20,
+     0.00012962244937733176
+    ]
+   ],
+   "clean_ci95_patients": [
+    0.0,
+    0.0
+   ],
+   "leaking_ci95_exact": [
+    0.35326423032200543,
+    0.7452011933682622
+   ]
+  },
+  "4": {
+   "leaking_held_back": [
+    0,
+    0,
+    [
+     NaN,
+     NaN
+    ]
+   ],
+   "leaking_ci95_patients": [
+    NaN,
+    NaN
+   ],
+   "clean_held_back": [
+    0,
+    0,
+    [
+     NaN,
+     NaN
+    ]
+   ],
+   "clean_ci95_patients": [
+    NaN,
+    NaN
+   ],
+   "leaking_ci95_exact": [
+    NaN,
+    NaN
+   ]
+  },
+  "5": {
+   "leaking_held_back": [
+    0,
+    0,
+    [
+     NaN,
+     NaN
+    ]
+   ],
+   "leaking_ci95_patients": [
+    NaN,
+    NaN
+   ],
+   "clean_held_back": [
+    0,
+    0,
+    [
+     NaN,
+     NaN
+    ]
+   ],
+   "clean_ci95_patients": [
+    NaN,
+    NaN
+   ],
+   "leaking_ci95_exact": [
+    NaN,
+    NaN
+   ]
+  },
+  "6": {
+   "leaking_held_back": [
+    27,
+    27,
+    [
+     0.8754409628553641,
+     1.0
+    ]
+   ],
+   "leaking_ci95_patients": [
+    1.0,
+    1.0
+   ],
+   "clean_held_back": [
+    182,
+    29633,
+    [
+     0.005314007257057077,
+     0.007097625701834199
+    ]
+   ],
+   "clean_ci95_patients": [
+    0.002854930879593518,
+    0.012864003438306052
+   ],
+   "leaking_ci95_exact": [
+    0.8722971323845676,
+    1.0
+   ]
+  }
+ },
+ "primary": {
+  "diff_points": 96.29629629629629,
+  "ci95": [
+   87.5,
+   100.0
+  ],
+  "clean_share_method6": 0.006141801370094152,
+  "clean_share_method6_ci95_patients": [
+   0.002854930879593518,
+   0.012864003438306052
+  ],
+  "meets_X": true,
+  "meets_C": true,
+  "X": 20.0,
+  "C": 0.02,
+  "method6_better": true
+ },
+ "intervals": {
+  "ci95": "bootstrap over patients, percentile method",
+  "resamples": 2000,
+  "seed": 20261211,
+  "patients": 322,
+  "patients_with_leaking_files": 24,
+  "resamples_without_leaking_files": 0,
+  "count_lists": "third item is a Wilson interval over files, for comparison only",
+  "leaking_ci95_exact": "Clopper-Pearson, from the count and the number of leaking files",
+  "resampled_unit": "patient (PatientID)"
+ },
+ "run": {
+  "final": true,
+  "n_files": 29660,
+  "n_scored": 29660,
+  "unscored": 0,
+  "leaking_files_found": 27,
+  "seconds": 2109.0,
+  "library_warnings": {
+   "header_pass": 1,
+   "scoring": 6060,
+   "note": "counted, text not kept"
+  },
+  "starts": [
+   {
+    "start": "2026-12-13T17:29:26+00:00",
+    "at": 0
+   }
+  ],
+  "utc_end": "2026-12-13T18:06:12+00:00",
+  "commit": "d8cf046c2324e32e523b0b9d5b5d0b0f9c7b60ca",
+  "tag": "v0.5.0",
+  "config": {
+   "detector": "docTR",
+   "confidence": 0.3
+  },
+  "cluster_by": "patient",
+  "device": "cuda",
+  "file_list_sha256": "4c65ceaafa96e9e9520b2c01fdfe2bc713dfc978cfe9649ab90d14e9ced9bd1a",
+  "answer_key_sha256": "9d418176cdabdae9d6d73acc01f7f06bc3b6792e21bc6a9fdce7115c996e9237",
+  "answer_key_rows": 27,
+  "python": "3.12.10",
+  "versions": {
+   "python-doctr": "1.2.0",
+   "torch": "2.15.0",
+   "pydicom": "3.0.2",
+   "numpy": "2.5.5"
+  }
+ }
+}

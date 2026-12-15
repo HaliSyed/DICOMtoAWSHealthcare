@@ -1,0 +1,12 @@
+{
+ "basic": {
+  "records": 409.0,
+  "unique_k1": 350.0,
+  "unique_k1_rate": 0.8557
+ },
+ "utility": {
+  "records": 409.0,
+  "unique_k1": 399.0,
+  "unique_k1_rate": 0.9756
+ }
+}

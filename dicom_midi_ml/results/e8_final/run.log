@@ -1,0 +1,33 @@
+E8 job. start 2026-12-13T17:27:05Z
+mode: TEST RUN (all locations are the defaults)
+  STOP_HOURS=10
+  EXPECT_COMMIT=d8cf046c2324e32e523b0b9d5b5d0b0f9c7b60ca
+  BUNDLE=s3://<private-bucket>/code/e8_v050.bundle
+  J=/srv/ml/e8_final
+  OUT=/srv/ml/e8_final/out
+  KD=/srv/ml/e8_final/keys
+  DEST=s3://<private-bucket>/results/e8_final
+  SRC=/srv/ml/test/MIDI-B-Synthetic-Test
+  MAN=/srv/ml/test/test_manifest.csv
+  KZ=/srv/ml/test/keys/MIDI-B-Answer-Key-Test.zip
+  KEY_DB=MIDI-B-Answer-Key-Test.db
+  MAN_SHA=41f3c4780a04dcc7af8f3ed142b9b98af86fbcff7af4ee54f9788d6844e4215f
+  KEY_SHA=dfa352e47f99fb75407b6f09364370b87c9b63aeaaac7f8a428e83ed8f282deb
+  EXPECT_DCM=29660
+  EXPECT_POS=27
+  PY=/srv/ml/e8g/venv/bin/python
+  PKGS=/srv/ml/e8g/pkgs
+gpu NVIDIA L4, 580.126.09
+commit d8cf046c2324e32e523b0b9d5b5d0b0f9c7b60ca tag v0.5.0 uncommitted 0
+library version lines: 69
+RESULT: folder matches the manifest
+dcm files 29660
+positives 27 list sha256 9d418176cdabdae9d6d73acc01f7f06bc3b6792e21bc6a9fdce7115c996e9237
+run start 2026-12-13T17:28:54Z
+run end 2026-12-13T18:06:13Z exit 0
+library-warning lines in the runner output: 0
+{"primary": {"diff_points": 96.29629629629629, "ci95": [87.5, 100.0], "clean_share_method6": 0.006141801370094152, "clean_share_method6_ci95_patients": [0.002854930879593518, 0.012864003438306052], "m
+run record written; empty fields: []
+job done 18:06:14
+log lines with a UID-like string or a library warning: 0
+log end 18:06:14

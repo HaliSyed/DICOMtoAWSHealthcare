@@ -1,0 +1,92 @@
+{
+ "note": "List-price estimates (USD) from the cost ledger. Items without an itemised basis are not included.",
+ "items": {
+  "cpu_development_m6i": {
+   "list": 1.5,
+   "planning": 1.9,
+   "basis": "about 8 h at 0.192 per h"
+  },
+  "gpu_development": {
+   "list": 2.2,
+   "planning": 2.8,
+   "basis": "about 2.3 h at 0.9776 per h"
+  },
+  "aws_pipeline_arm": {
+   "list": 0.35,
+   "planning": 0.44,
+   "basis": "199 images, 108 units"
+  },
+  "e8_freeze_cpu_run": {
+   "list": 1.08,
+   "planning": 1.35,
+   "basis": "3.17 h at 0.34 per h"
+  },
+  "missed_file_diagnostic": {
+   "list": 0.01,
+   "planning": 0.02,
+   "basis": "under 0.05 h at 0.34 per h"
+  },
+  "e8_revision1_gpu_run": {
+   "list": 1.58,
+   "planning": 1.98,
+   "basis": "1.62 h at 0.9776 per h"
+  },
+  "e8_validation_dry_run": {
+   "list": 0.1,
+   "planning": 0.13,
+   "basis": "about 0.3 h at 0.34 per h"
+  },
+  "lock_file_install_check": {
+   "list": 0.03,
+   "planning": 0.04,
+   "basis": "about 0.08 h at 0.34 per h"
+  },
+  "e8_validation_dry_run_changed_runner": {
+   "list": 0.08,
+   "planning": 0.1,
+   "basis": "about 0.24 h at 0.34 per h"
+  },
+  "e8_validation_dry_run_final_runner": {
+   "list": 0.08,
+   "planning": 0.1,
+   "basis": "about 0.23 h at 0.34 per h"
+  },
+  "e8_synthetic_primary_gpu": {
+   "list": 0.29,
+   "planning": 0.37,
+   "basis": "about 0.30 h at 0.9776 per h"
+  },
+  "e8_final_path_rehearsal_gpu": {
+   "list": 0.18,
+   "planning": 0.23,
+   "basis": "about 0.18 h at 0.9776 per h; rehearsal on Validation files, not a result"
+  },
+  "e8_job_script_rehearsal_gpu": {
+   "list": 0.06,
+   "planning": 0.08,
+   "basis": "0.06 h at 0.9776 per h (started 17:04:57, powered off 17:08:36 UTC, 13 Dec 2026); rehearsal of the committed job script on Validation files, not a result"
+  },
+  "e8_final_test_run_gpu": {
+   "list": 0.77,
+   "planning": 0.96,
+   "basis": "0.79 h at 0.9776 per h (server started 17:19:29, powered off about 18:06:36 UTC, 13 Dec 2026; scoring 17:28:54 to 18:06:13; includes reading the rehearsal log after the restart)"
+  },
+  "e9b_stage1_cpu": {
+   "list": 2.39,
+   "planning": 2.99,
+   "basis": "7.04 h at 0.34 per h (CPU server started 16:26:40, script ended 23:28:55 and powered the server off about 23:29 UTC, 13 Dec 2026; 488 of 488 volumes, 0 failures)"
+  },
+  "e9b_stage2_gpu": {
+   "list": 1.16,
+   "planning": 1.45,
+   "basis": "about 1.19 h at 0.9776 per h in three starts on 14 Dec 2026, all g6.2xlarge copies of the GPU disk: 23:59:12 to about 00:05:35 UTC (us-east-1c, stopped before training, library install), 00:17:21 to about 00:18:35 (us-east-1c, stopped before training, missing library), 00:28:46 to about 01:32:30 (us-east-1d, GPU check and the one training run, 00:36:44 to 01:32:01)"
+  },
+  "e9b_copy_log_collection_gpu": {
+   "list": 0.24,
+   "planning": 0.3,
+   "basis": "0.25 h at 0.9776 per h (14 Dec 2026: the two GPU copies started once more to copy the logs left on their disks to the bucket before deletion; 02:37:14 to 02:44:45 and 02:44:55 to 02:52:22 UTC)"
+  }
+ },
+ "total_list": 12.1,
+ "total_planning": 15.24
+}

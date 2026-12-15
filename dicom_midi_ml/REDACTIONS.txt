@@ -1,0 +1,2 @@
+docs/experiment-record/E8-freeze.md: path changed to the released copy of the addendum at v0.4.0 (the addendum itself is released as docs/addendum-release/) (1 place)
+results/e8_final/run.log: redacted copy; storage bucket name replaced by <private-bucket> (2 places)
