@@ -1,0 +1,44 @@
+# secrets and local config
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*
+# data: never committed (MIDI-B, IXI, synthetic sets, caches, weights)
+data/*
+!data/.gitkeep
+*.dcm
+*.nii
+*.nii.gz
+*.npy
+*.npz
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.safetensors
+cache/
+# python
+venv/
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+# editors, os
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# real or hospital data is never kept in this repo
+realdata*/
+real_data*/
+*hospital*/
+
+# per-subject predictions are not released (IXI CC BY-SA 3.0)
+results/*PRIVATE*
+data/e9_dev_sfcn_check_per_subject.json

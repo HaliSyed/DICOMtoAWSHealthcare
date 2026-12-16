@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dicom-midi-ml"
+version = "0.0.1"
+description = "E8 (learned burned-in text detection) and E9 (downstream brain-age model on de-identified labels) for the DICOM de-identification study"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Syed Haider Ali" }, { name = "Syed Raza Abbas" }]
+dependencies = [
+  "dicom-deid @ git+https://github.com/HaliSyed/DICOMtoAWSHealthcare@v0.3.0",
+  "numpy",
+  "pydicom",
+  "scikit-learn",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+# ML extras are pinned after the feasibility report (P0) picks the detector.
+ml = []
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

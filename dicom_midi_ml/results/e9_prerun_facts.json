@@ -1,0 +1,22 @@
+{
+ "n_total_with_age_and_T1": 563,
+ "development_removed": 75,
+ "n_used": 488,
+ "per_scanner": {
+  "Guys": 283,
+  "HH": 138,
+  "IOP": 67
+ },
+ "age_mean": 46.69,
+ "age_sd": 16.44,
+ "baseline_pooled_mae": 14.47,
+ "baseline_mae_bootstrap_se": 0.36,
+ "baseline_fold_mae": [
+  14.76,
+  14.74,
+  14.22,
+  14.05,
+  14.56
+ ],
+ "paired_diff_se_if_model_mae_10_independent_errors": 0.59
+}

@@ -1,0 +1,32 @@
+{
+ "top_level": {
+  "detected": 50.0,
+  "planted": 50.0,
+  "sensitivity": 1.0
+ },
+ "nested_sequence": {
+  "detected": 50.0,
+  "planted": 50.0,
+  "sensitivity": 1.0
+ },
+ "private_tag": {
+  "detected": 50.0,
+  "planted": 50.0,
+  "sensitivity": 1.0
+ },
+ "free_text": {
+  "detected": 50.0,
+  "planted": 50.0,
+  "sensitivity": 1.0
+ },
+ "overall": {
+  "detected": 200.0,
+  "planted": 200.0,
+  "sensitivity": 1.0
+ },
+ "false_positive_files_with_no_plant": {
+  "detected": 1.0,
+  "planted": 384.0,
+  "sensitivity": 0.0026
+ }
+}

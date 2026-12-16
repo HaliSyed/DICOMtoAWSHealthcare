@@ -1,0 +1,13 @@
+group,method,held_back,files,percent,ci95_low_percent,ci95_high_percent,source_file
+Pixel-text files,1 header rule,1,27,3.7037,0.0937,18.9706,results/e8_final/e8_exact_intervals.json
+Pixel-text files,2 any text,27,27,100.0000,87.2297,100.0000,results/e8_final/e8_exact_intervals.json
+Pixel-text files,3 text matches header,15,27,55.5556,35.3264,74.5201,results/e8_final/e8_exact_intervals.json
+Pixel-text files,"6 rule, or any text in CR, DX, MG",27,27,100.0000,87.2297,100.0000,results/e8_final/e8_exact_intervals.json
+"Clean files, all modalities",1 header rule,103,29633,0.3476,0.2838,0.4214,results/e8_final/e8_exact_intervals.json
+"Clean files, all modalities",2 any text,7086,29633,23.9125,23.4278,24.4024,results/e8_final/e8_exact_intervals.json
+"Clean files, all modalities",3 text matches header,0,29633,0.0000,0.0000,0.0124,results/e8_final/e8_exact_intervals.json
+"Clean files, all modalities","6 rule, or any text in CR, DX, MG",182,29633,0.6142,0.5284,0.7098,results/e8_final/e8_exact_intervals.json
+"Clean files, CR, DX and MG",1 header rule,1,115,0.8696,0.0220,4.7497,results/e8_final/e8_exact_intervals.json
+"Clean files, CR, DX and MG",2 any text,80,115,69.5652,60.2926,77.8010,results/e8_final/e8_exact_intervals.json
+"Clean files, CR, DX and MG",3 text matches header,0,115,0.0000,0.0000,3.1568,results/e8_final/e8_exact_intervals.json
+"Clean files, CR, DX and MG","6 rule, or any text in CR, DX, MG",80,115,69.5652,60.2926,77.8010,results/e8_final/e8_exact_intervals.json

@@ -1,0 +1,8 @@
+SHA-256 of the addendum files in this release (UTF-8, line endings LF).
+907fc400deed992aa46b3be179acad028492a474fede6cbc652343acc8281bbd  protocol_addendum_E8_E9_v0.4.0_redacted.md
+3d589b1d539827a8b41b3e0f1e01bc015c5d5a12bc2c04d90d4153191b62de7b  protocol_addendum_E8_E9_amendments_after_v0.4.0.md
+
+protocol_addendum_E8_E9_v0.4.0_redacted.md is a redacted copy of docs/protocol_addendum_E8_E9.md at tag v0.4.0 (commit 29f2e29). It is not identical
+to that file: six places are replaced by a marker "[removed: <category>]" and no other character is changed. Categories:
+budget clause (1 place), hospital name (1), account number (1), tool name (3).
+SHA-256 of the unredacted file at the tag (not released): 355da2df93de7577cb95df57d96579e05eaa93c8db314e8ff2a5e3b8f6fe9e93

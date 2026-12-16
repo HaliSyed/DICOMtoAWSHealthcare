@@ -1,0 +1,36 @@
+{
+ "note": "Aggregates only. No per-subject values. SFCN development checks on IXI subjects excluded from E9.",
+ "rule": {
+  "pearson_r_min": 0.8,
+  "mae_years_max": 4.0,
+  "max_abs_error_years_max": 8.0
+ },
+ "attempt1": {
+  "subjects": 3,
+  "mae_years": 8.442,
+  "max_abs_error_years": 14.043,
+  "pass": false,
+  "pearson_r": null
+ },
+ "attempt2": {
+  "n": 24,
+  "pearson_r": 0.7705741611499762,
+  "mae_years": 6.375420820445005,
+  "max_abs_error_years": 14.506655532541139,
+  "PASS": false
+ },
+ "attempt3": {
+  "n": 24,
+  "pearson_r": 0.7149344624418261,
+  "mae_years": 6.750195422643212,
+  "max_abs_error_years": 16.185937342891812,
+  "PASS": false
+ },
+ "attempt4": {
+  "n": 24,
+  "pearson_r": 0.6532442763976467,
+  "mae_years": 5.615081039601456,
+  "max_abs_error_years": 12.187124836723093,
+  "PASS": false
+ }
+}

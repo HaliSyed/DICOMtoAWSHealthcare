@@ -1,0 +1,28 @@
+{
+ "source": "per-file decisions from the revision 1 tuning output (same 1,800 files, docTR 1.2.0, threshold 0.3); they reproduce the saved primary run exactly (counts, point estimate and image-level interval)",
+ "leaking_files": 600,
+ "source_images": 56,
+ "patients": 43,
+ "method1_held_back": [
+  0,
+  600
+ ],
+ "method6_held_back": [
+  520,
+  600
+ ],
+ "diff_points": 86.66666666666667,
+ "ci95_patients": [
+  81.49953703703704,
+  91.76439774904213
+ ],
+ "ci95_source_images_saved": [
+  82.01320132013201,
+  91.15696278511405
+ ],
+ "lower_bound_above_0": true,
+ "meets_X_at_patient_level": true,
+ "resamples": 2000,
+ "seed": 20261211,
+ "test_files_read": 0
+}

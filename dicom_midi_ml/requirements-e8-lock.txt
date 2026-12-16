@@ -1,0 +1,20 @@
+# E8 detector environment, read from the CPU server on 10 Dec 2026 (Python 3.12.3). Pin these for the frozen runs; install the same versions on the GPU image before any final run.
+# 11 Dec 2026: the GPU timing and the revision 1 run were repeated on these pinned versions (docTR 1.2.0, torch 2.15.0, Python 3.12.10, g6.2xlarge); the earlier GPU timing with docTR 1.0.1 is superseded.
+boto3==1.44.21
+h5py==3.16.0
+huggingface_hub==2.6.0
+langdetect==1.0.9
+numpy==2.5.5
+onnx==1.23.2
+opencv-python==5.1.0.95
+pillow==13.0.0
+pyclipper==1.4.0
+pydicom==3.0.2
+python-doctr==1.2.0
+RapidFuzz==3.14.7
+scipy==1.18.1
+shapely==2.2.0
+torch==2.15.0
+torchvision==0.29.2
+tqdm==4.70.1
+easyocr==1.7.2
