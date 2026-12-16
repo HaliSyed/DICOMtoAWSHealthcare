@@ -92,6 +92,10 @@ dicom-deid ingest    # 2. de-identify, verify, store                    -> data/
 dicom-deid report    # 3. summarise what is in the database
 ```
 
+The same steps in a notebook, with a before-and-after view of one file and the
+two profiles side by side: [examples/quickstart.ipynb](examples/quickstart.ipynb)
+(synthetic data only; it writes to a temporary folder).
+
 **Profiles.** `dicom-deid ingest --profile basic` (the default) keeps only a
 10-year age band. `--profile utility` additionally keeps the exact age, size and
 weight, for research where age matters (e.g. ageing and longevity studies).
