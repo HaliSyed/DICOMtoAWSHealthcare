@@ -6,6 +6,9 @@ resolves to the latest one.
 
 ## Unreleased
 
+- `dicom_midi_ml/`: the E8 and E9b extension, release v0.6.0
+  ([10.5281/zenodo.25188992](https://doi.org/10.5281/zenodo.25188992)), and DOI
+  badges for the paper, software and data in the README (#33).
 - Protocol deviations 9 to 11 for the E8 and E9 extension; the earlier E8 plan
   is renamed F1 (#32).
 - Version 2 title in CITATION.cff and a department in the author list (#31).
