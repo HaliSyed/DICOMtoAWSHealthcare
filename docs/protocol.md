@@ -48,7 +48,7 @@ modification is not proof of anonymity.
   were provided to us only after that patient gave approval, so records
   arrive as and when approvals are given.
 - **Approval.** Written approval on 8 June 2026 by the hospital's ethics and
-  compliance team, led by Mr. Aashiq Ali, before any records were released.
+  compliance team, before any records were released.
   No reference number is recorded.
 - **How the files were modified before handover.** At the hospital's
   premises, before the joint teams collected them, partly by hand and partly
@@ -299,7 +299,7 @@ All resolved; the protocol is frozen.
 | 4 | E5 | Hospital of the two raters | Resolved: Dr. Sana Ali, Al Tadawi Specialty Hospital, Dubai, UAE; Dr. Itrat Fatima, Addenbrooke's Hospital, Cambridge, UK |
 | 5 | E5 | Titles of the two raters | Resolved: Specialist Obstetrician and Gynaecologist (Dr. Sana Ali); Senior Clinical Fellow, Paediatrics (Dr. Itrat Fatima) |
 | 6 | Section 2.0 | Which experiments (E1 to E7) use the modified hospital files | Resolved: E2(b), E4 and E6, on site only, after the freeze; not E1, E3 or E7 |
-| 7 | Section 2.0 | Consent and its scope; ethics or institutional approval (issuing body, reference, date, or state that none exists) | Resolved: consent is per patient; written approval on 8 June 2026 by the hospital's ethics and compliance team, led by Mr. Aashiq Ali; no reference number recorded |
+| 7 | Section 2.0 | Consent and its scope; ethics or institutional approval (issuing body, reference, date, or state that none exists) | Resolved: consent is per patient; written approval on 8 June 2026 by the hospital's ethics and compliance team; no reference number recorded |
 | 8 | Section 2.0 | Exactly how the files were modified before handover; file and patient counts | Resolved: dummy data per the doctors' instructions and the 18-field standard; tools kept outside the repository; approximately 100 records |
 | 9 | Section 2.0 | Where the files are held | Resolved: the hospital's dedicated colocation server in Pakistan; never leaves the country |
 | 10 | E5 | Which of Dr. Itrat Fatima's two forms is primary | Resolved: Paediatrics is primary (matches her clinical role); Paediatrics and Oncology is a sensitivity analysis; fixed after an informal agreement check and before the E5 script ran |
@@ -483,6 +483,6 @@ results it affects.
 - *Results affected.* E8 speeds are not comparable with E6.
 
 **Pending agreement (not numbered). 2026-12-16. Wording: the source hospital is no longer named.**
-- *What changed.* The hospital that provided the modified files of section 2.0 is now called "a partner hospital in Pakistan" or "the hospital". Its name and city are removed from this protocol, from `docs/aws_runs.md` and from the docstring of `experiments/e4_quarantine.py`. Nothing else changes: the same files, the same on-site experiments (E2(b), E4 and E6), and the same storage and export rules.
-- *Why.* Public files of the study do not need to name the hospital, and the paper does not name it. The frozen text at `v0.2.0` is not changed.
+- *What changed.* The hospital that provided the modified files of section 2.0 is now called "a partner hospital in Pakistan" or "the hospital". Its name and city, and the name of the person who leads its ethics and compliance team, are removed from this protocol, from `docs/aws_runs.md` and from the docstring of `experiments/e4_quarantine.py`. Nothing else changes: the same files, the same on-site experiments (E2(b), E4 and E6), and the same storage and export rules.
+- *Why.* Public files of the study do not need to name the hospital, and the paper does not name it. The frozen text at `v0.2.0` is not changed, so that tag and its archived copy on Zenodo still name the hospital; this change stops new public files from naming it, but cannot remove the name from those earlier copies.
 - *Results affected.* None. Hospital results are reported separately (section 2.0, Reporting) and are not among the results reported in the paper.
