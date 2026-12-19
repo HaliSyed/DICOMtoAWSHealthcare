@@ -1,0 +1,7 @@
+{
+ "note": "Aggregates only. Clean synthetic copies are the 56 clean CR/DX/MG Validation sources without added text; threshold 0.3; revision 1 reading.",
+ "distinct_sources": 56,
+ "sources_with_any_text_read": 26,
+ "clean_copies_total": 600,
+ "clean_copies_with_text": 294
+}

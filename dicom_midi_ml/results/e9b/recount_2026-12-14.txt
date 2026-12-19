@@ -1,0 +1,17 @@
+same | subjects | 488 in the result, 488 in the pre-run facts
+same | baseline MAE against the pre-run figure | 14.4745 against 14.47
+DIFFERENT | baseline fold MAEs against the pre-run figures | [14.78, 14.79, 14.2, 14.06, 14.54] against [14.76, 14.74, 14.22, 14.05, 14.56]
+same | pooled MAE equals the size-weighted fold MAEs | 6.251857 against 6.251857 (fold sizes [98, 98, 98, 97, 97])
+same | baseline MAE equals the size-weighted fold MAEs | 14.474485 against 14.474485
+same | improvement equals baseline minus model | 8.222628 against 8.222628
+same | improvement inside its own interval | 8.2226 in [7.4435, 9.0145]
+same | MAE bar is the pre-set 10.0 | 10.0
+same | pass or fail re-derived from the written rule | re-derived PASS, stored PASS
+same | basic_minus_exact: difference of the pooled MAEs | 0.669666 against 0.669666
+same | basic_minus_exact: inside its interval, spans-zero flag | [0.3276, 1.0314], spans zero False
+same | utility_minus_exact: difference of the pooled MAEs | 0.000000 against 0.000000
+same | utility_minus_exact: inside its interval, spans-zero flag | [0.0000, 0.0000], spans zero True
+same | basic_minus_utility: difference of the pooled MAEs | 0.669666 against 0.669666
+same | basic_minus_utility: inside its interval, spans-zero flag | [0.3276, 1.0314], spans zero False
+same | exact-label MAE same in both parts | 6.251857
+differences: 1

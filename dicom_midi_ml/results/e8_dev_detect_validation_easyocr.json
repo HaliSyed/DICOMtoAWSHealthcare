@@ -1,0 +1,1500 @@
+{
+ "summary": {
+  "detector": "easyocr",
+  "positives": 35,
+  "negatives_sampled": 150,
+  "skipped": 0,
+  "positive": {
+   "any_text": 33,
+   "header_match": 9,
+   "median_s": 23.311659187000032
+  },
+  "negative": {
+   "any_text": 2,
+   "header_match": 0,
+   "median_s": 0.10313967399997637
+  }
+ },
+ "rows": [
+  {
+   "label": "positive",
+   "modality": "DX",
+   "n_words": 4,
+   "any_text": true,
+   "header_match": false,
+   "seconds": 23.670301389999963
+  },
+  {
+   "label": "positive",
+   "modality": "DX",
+   "n_words": 4,
+   "any_text": true,
+   "header_match": true,
+   "seconds": 23.45283398500004
+  },
+  {
+   "label": "positive",
+   "modality": "DX",
+   "n_words": 1,
+   "any_text": true,
+   "header_match": false,
+   "seconds": 23.446510538999974
+  },
+  {
+   "label": "positive",
+   "modality": "CR",
+   "n_words": 1,
+   "any_text": true,
+   "header_match": false,
+   "seconds": 16.880650382
+  },
+  {
+   "label": "positive",
+   "modality": "CR",
+   "n_words": 1,
+   "any_text": true,
+   "header_match": false,
+   "seconds": 17.561425136999958
+  },
+  {
+   "label": "positive",
+   "modality": "CR",
+   "n_words": 4,
+   "any_text": true,
+   "header_match": false,
+   "seconds": 23.702818337000053
+  },
+  {
+   "label": "positive",
+   "modality": "DX",
+   "n_words": 3,
+   "any_text": true,
+   "header_match": true,
+   "seconds": 27.49076154300002
+  },
+  {
+   "label": "positive",
+   "modality": "CR",
+   "n_words": 4,
+   "any_text": true,
+   "header_match": false,
+   "seconds": 26.751933919000066
+  },
+  {
+   "label": "positive",
+   "modality": "CR",
+   "n_words": 1,
+   "any_text": true,
+   "header_match": false,
+   "seconds": 18.160267137000005
+  },
+  {
+   "label": "positive",
+   "modality": "CR",
+   "n_words": 2,
+   "any_text": true,
+   "header_match": false,
+   "seconds": 18.148969541000042
+  },
+  {
+   "label": "positive",
+   "modality": "DX",
+   "n_words": 3,
+   "any_text": true,
+   "header_match": false,
+   "seconds": 23.271156404999942
+  },
+  {
+   "label": "positive",
+   "modality": "MG",
+   "n_words": 3,
+   "any_text": true,
+   "header_match": true,
+   "seconds": 18.561035921999974
+  },
+  {
+   "label": "positive",
+   "modality": "CR",
+   "n_words": 3,
+   "any_text": true,
+   "header_match": true,
+   "seconds": 23.311659187000032
+  },
+  {
+   "label": "positive",
+   "modality": "DX",
+   "n_words": 4,
+   "any_text": true,
+   "header_match": false,
+   "seconds": 23.66160416699995
+  },
+  {
+   "label": "positive",
+   "modality": "DX",
+   "n_words": 4,
+   "any_text": true,
+   "header_match": false,
+   "seconds": 23.82206026999995
+  },
+  {
+   "label": "positive",
+   "modality": "DX",
+   "n_words": 7,
+   "any_text": true,
+   "header_match": false,
+   "seconds": 23.431381702999943
+  },
+  {
+   "label": "positive",
+   "modality": "CR",
+   "n_words": 1,
+   "any_text": true,
+   "header_match": false,
+   "seconds": 27.836801212999944
+  },
+  {
+   "label": "positive",
+   "modality": "DX",
+   "n_words": 4,
+   "any_text": true,
+   "header_match": false,
+   "seconds": 23.65185412699998
+  },
+  {
+   "label": "positive",
+   "modality": "DX",
+   "n_words": 2,
+   "any_text": true,
+   "header_match": false,
+   "seconds": 24.480669120000016
+  },
+  {
+   "label": "positive",
+   "modality": "MG",
+   "n_words": 3,
+   "any_text": true,
+   "header_match": true,
+   "seconds": 19.30434444499997
+  },
+  {
+   "label": "positive",
+   "modality": "CR",
+   "n_words": 3,
+   "any_text": true,
+   "header_match": false,
+   "seconds": 23.246574708000026
+  },
+  {
+   "label": "positive",
+   "modality": "CR",
+   "n_words": 4,
+   "any_text": true,
+   "header_match": true,
+   "seconds": 23.376319952000017
+  },
+  {
+   "label": "positive",
+   "modality": "CR",
+   "n_words": 3,
+   "any_text": true,
+   "header_match": true,
+   "seconds": 23.410459736000007
+  },
+  {
+   "label": "positive",
+   "modality": "CR",
+   "n_words": 4,
+   "any_text": true,
+   "header_match": false,
+   "seconds": 26.099546452000027
+  },
+  {
+   "label": "positive",
+   "modality": "DX",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 17.92207891399994
+  },
+  {
+   "label": "positive",
+   "modality": "DX",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 18.011104826000064
+  },
+  {
+   "label": "positive",
+   "modality": "DX",
+   "n_words": 3,
+   "any_text": true,
+   "header_match": false,
+   "seconds": 23.154082177000078
+  },
+  {
+   "label": "positive",
+   "modality": "CR",
+   "n_words": 2,
+   "any_text": true,
+   "header_match": false,
+   "seconds": 23.13415380699996
+  },
+  {
+   "label": "positive",
+   "modality": "MG",
+   "n_words": 3,
+   "any_text": true,
+   "header_match": false,
+   "seconds": 22.03618567000001
+  },
+  {
+   "label": "positive",
+   "modality": "DX",
+   "n_words": 5,
+   "any_text": true,
+   "header_match": true,
+   "seconds": 23.284019568999952
+  },
+  {
+   "label": "positive",
+   "modality": "DX",
+   "n_words": 3,
+   "any_text": true,
+   "header_match": false,
+   "seconds": 23.122620003999828
+  },
+  {
+   "label": "positive",
+   "modality": "DX",
+   "n_words": 2,
+   "any_text": true,
+   "header_match": true,
+   "seconds": 23.153829133000045
+  },
+  {
+   "label": "positive",
+   "modality": "DX",
+   "n_words": 6,
+   "any_text": true,
+   "header_match": false,
+   "seconds": 27.20468123899991
+  },
+  {
+   "label": "positive",
+   "modality": "DX",
+   "n_words": 6,
+   "any_text": true,
+   "header_match": false,
+   "seconds": 27.26311842599989
+  },
+  {
+   "label": "positive",
+   "modality": "CR",
+   "n_words": 2,
+   "any_text": true,
+   "header_match": false,
+   "seconds": 23.093418218000124
+  },
+  {
+   "label": "negative",
+   "modality": "MR",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.2395738390000588
+  },
+  {
+   "label": "negative",
+   "modality": "PT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.09145581600000696
+  },
+  {
+   "label": "negative",
+   "modality": "PT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.07740532799994071
+  },
+  {
+   "label": "negative",
+   "modality": "PT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.07780255200009378
+  },
+  {
+   "label": "negative",
+   "modality": "MR",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 1.2262779330001194
+  },
+  {
+   "label": "negative",
+   "modality": "PT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.0757324769999741
+  },
+  {
+   "label": "negative",
+   "modality": "MR",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.22881908699991982
+  },
+  {
+   "label": "negative",
+   "modality": "PT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.12215100499997789
+  },
+  {
+   "label": "negative",
+   "modality": "CT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.968971589000148
+  },
+  {
+   "label": "negative",
+   "modality": "PT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.10484169300002577
+  },
+  {
+   "label": "negative",
+   "modality": "PT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.08132849999992686
+  },
+  {
+   "label": "negative",
+   "modality": "CT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.9660312739999881
+  },
+  {
+   "label": "negative",
+   "modality": "PT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.07928347000006397
+  },
+  {
+   "label": "negative",
+   "modality": "PT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.10764129900007902
+  },
+  {
+   "label": "negative",
+   "modality": "PT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.1078965290000724
+  },
+  {
+   "label": "negative",
+   "modality": "CT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.9563169230000312
+  },
+  {
+   "label": "negative",
+   "modality": "PT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.10616778600001453
+  },
+  {
+   "label": "negative",
+   "modality": "PT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.07709311500002514
+  },
+  {
+   "label": "negative",
+   "modality": "PT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.0752905130000272
+  },
+  {
+   "label": "negative",
+   "modality": "PT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.10583145600003263
+  },
+  {
+   "label": "negative",
+   "modality": "PT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.07899374099997658
+  },
+  {
+   "label": "negative",
+   "modality": "PT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.07515391100014313
+  },
+  {
+   "label": "negative",
+   "modality": "PT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.07636977300012404
+  },
+  {
+   "label": "negative",
+   "modality": "PT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.07783608099998673
+  },
+  {
+   "label": "negative",
+   "modality": "PT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.07685094500016021
+  },
+  {
+   "label": "negative",
+   "modality": "MR",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.3801915139999892
+  },
+  {
+   "label": "negative",
+   "modality": "PT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.07677901200008819
+  },
+  {
+   "label": "negative",
+   "modality": "MR",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 2.3637499559999924
+  },
+  {
+   "label": "negative",
+   "modality": "PT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.07757783200008816
+  },
+  {
+   "label": "negative",
+   "modality": "PT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.07490429500012397
+  },
+  {
+   "label": "negative",
+   "modality": "MR",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.23137286199994378
+  },
+  {
+   "label": "negative",
+   "modality": "CT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.9581336009998722
+  },
+  {
+   "label": "negative",
+   "modality": "PT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.07766869400006726
+  },
+  {
+   "label": "negative",
+   "modality": "PT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.07828574199993454
+  },
+  {
+   "label": "negative",
+   "modality": "CT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.9586682450001263
+  },
+  {
+   "label": "negative",
+   "modality": "PT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.07781607499987331
+  },
+  {
+   "label": "negative",
+   "modality": "MR",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.22595929199997045
+  },
+  {
+   "label": "negative",
+   "modality": "PT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.10757489999991776
+  },
+  {
+   "label": "negative",
+   "modality": "PT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.10294691900003272
+  },
+  {
+   "label": "negative",
+   "modality": "PT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.10389253200014537
+  },
+  {
+   "label": "negative",
+   "modality": "CT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.9579583949998778
+  },
+  {
+   "label": "negative",
+   "modality": "PT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.10643360499989285
+  },
+  {
+   "label": "negative",
+   "modality": "PT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.07542451299991626
+  },
+  {
+   "label": "negative",
+   "modality": "PT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.07832852100000309
+  },
+  {
+   "label": "negative",
+   "modality": "PT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.0756436809999741
+  },
+  {
+   "label": "negative",
+   "modality": "PT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.07736398099996222
+  },
+  {
+   "label": "negative",
+   "modality": "PT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.10440280700004223
+  },
+  {
+   "label": "negative",
+   "modality": "MR",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.22838901299996905
+  },
+  {
+   "label": "negative",
+   "modality": "PT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.10888414200007901
+  },
+  {
+   "label": "negative",
+   "modality": "PT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.07828741399998762
+  },
+  {
+   "label": "negative",
+   "modality": "PT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.16527663299984852
+  },
+  {
+   "label": "negative",
+   "modality": "PT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.07930001199997605
+  },
+  {
+   "label": "negative",
+   "modality": "CT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.9666321390000121
+  },
+  {
+   "label": "negative",
+   "modality": "PT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.1045578129999285
+  },
+  {
+   "label": "negative",
+   "modality": "PT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.07937072400000034
+  },
+  {
+   "label": "negative",
+   "modality": "CT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.9588220040000124
+  },
+  {
+   "label": "negative",
+   "modality": "PT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.07479736199979925
+  },
+  {
+   "label": "negative",
+   "modality": "DX",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 17.95631999300008
+  },
+  {
+   "label": "negative",
+   "modality": "CT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.9985886810000011
+  },
+  {
+   "label": "negative",
+   "modality": "PT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.07761029500011318
+  },
+  {
+   "label": "negative",
+   "modality": "PT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.07850272399991809
+  },
+  {
+   "label": "negative",
+   "modality": "PT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.07886064799981796
+  },
+  {
+   "label": "negative",
+   "modality": "PT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.07665868899994166
+  },
+  {
+   "label": "negative",
+   "modality": "MR",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.22401882700000897
+  },
+  {
+   "label": "negative",
+   "modality": "PT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.10638360400002966
+  },
+  {
+   "label": "negative",
+   "modality": "PT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.10459972300009213
+  },
+  {
+   "label": "negative",
+   "modality": "PT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.07780483400006233
+  },
+  {
+   "label": "negative",
+   "modality": "PT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.10065222499997617
+  },
+  {
+   "label": "negative",
+   "modality": "PT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.10333242899992001
+  },
+  {
+   "label": "negative",
+   "modality": "PT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.1081060989999969
+  },
+  {
+   "label": "negative",
+   "modality": "MR",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.9560412869998345
+  },
+  {
+   "label": "negative",
+   "modality": "PT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.07605116400009138
+  },
+  {
+   "label": "negative",
+   "modality": "CT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.965641579000021
+  },
+  {
+   "label": "negative",
+   "modality": "PT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.07555219999994733
+  },
+  {
+   "label": "negative",
+   "modality": "PT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.1065778820000105
+  },
+  {
+   "label": "negative",
+   "modality": "CT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.9588658980001128
+  },
+  {
+   "label": "negative",
+   "modality": "PT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.10383495800010678
+  },
+  {
+   "label": "negative",
+   "modality": "MR",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.36250915699997677
+  },
+  {
+   "label": "negative",
+   "modality": "CT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.9882249159998082
+  },
+  {
+   "label": "negative",
+   "modality": "CT",
+   "n_words": 1,
+   "any_text": true,
+   "header_match": false,
+   "seconds": 0.975254533999987
+  },
+  {
+   "label": "negative",
+   "modality": "PT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.10337090100006208
+  },
+  {
+   "label": "negative",
+   "modality": "PT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.07918156999994608
+  },
+  {
+   "label": "negative",
+   "modality": "MR",
+   "n_words": 1,
+   "any_text": true,
+   "header_match": false,
+   "seconds": 2.3541135250000025
+  },
+  {
+   "label": "negative",
+   "modality": "PT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.07490577299995493
+  },
+  {
+   "label": "negative",
+   "modality": "PT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.10555573999999979
+  },
+  {
+   "label": "negative",
+   "modality": "PT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.10287760200003504
+  },
+  {
+   "label": "negative",
+   "modality": "PT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.07441281399997024
+  },
+  {
+   "label": "negative",
+   "modality": "PT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.076723764999997
+  },
+  {
+   "label": "negative",
+   "modality": "MR",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.23092223200001172
+  },
+  {
+   "label": "negative",
+   "modality": "PT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.1023068729998613
+  },
+  {
+   "label": "negative",
+   "modality": "PT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.147209415999896
+  },
+  {
+   "label": "negative",
+   "modality": "PT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.07741184500014242
+  },
+  {
+   "label": "negative",
+   "modality": "PT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.07614526799989108
+  },
+  {
+   "label": "negative",
+   "modality": "CT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.9550148939999872
+  },
+  {
+   "label": "negative",
+   "modality": "PT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.07584053099981247
+  },
+  {
+   "label": "negative",
+   "modality": "CT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.9589123650000602
+  },
+  {
+   "label": "negative",
+   "modality": "PT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.07443579400000999
+  },
+  {
+   "label": "negative",
+   "modality": "PT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.07367446300008851
+  },
+  {
+   "label": "negative",
+   "modality": "PT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.07494439800007058
+  },
+  {
+   "label": "negative",
+   "modality": "CT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.9559632840000631
+  },
+  {
+   "label": "negative",
+   "modality": "PT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.10618919100011226
+  },
+  {
+   "label": "negative",
+   "modality": "PT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.07822425700010172
+  },
+  {
+   "label": "negative",
+   "modality": "PT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.07381584800009477
+  },
+  {
+   "label": "negative",
+   "modality": "PT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.07733342699998502
+  },
+  {
+   "label": "negative",
+   "modality": "PT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.08127753999997367
+  },
+  {
+   "label": "negative",
+   "modality": "PT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.1070795900000121
+  },
+  {
+   "label": "negative",
+   "modality": "PT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.10146072499992442
+  },
+  {
+   "label": "negative",
+   "modality": "PT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.07775010399996063
+  },
+  {
+   "label": "negative",
+   "modality": "PT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.10754095700008293
+  },
+  {
+   "label": "negative",
+   "modality": "CT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.9600228279998646
+  },
+  {
+   "label": "negative",
+   "modality": "MR",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.22432000000003427
+  },
+  {
+   "label": "negative",
+   "modality": "PT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.07566228800010322
+  },
+  {
+   "label": "negative",
+   "modality": "PT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.07486483800016686
+  },
+  {
+   "label": "negative",
+   "modality": "PT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.07632291599998098
+  },
+  {
+   "label": "negative",
+   "modality": "CT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.956564877999881
+  },
+  {
+   "label": "negative",
+   "modality": "CT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.9589983349999329
+  },
+  {
+   "label": "negative",
+   "modality": "PT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.07698859299989635
+  },
+  {
+   "label": "negative",
+   "modality": "PT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.07586901600006968
+  },
+  {
+   "label": "negative",
+   "modality": "PT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.07497013000011066
+  },
+  {
+   "label": "negative",
+   "modality": "MR",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.944205452999995
+  },
+  {
+   "label": "negative",
+   "modality": "PT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.07811394600003041
+  },
+  {
+   "label": "negative",
+   "modality": "PT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.07588776500006134
+  },
+  {
+   "label": "negative",
+   "modality": "PT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.07823076300019238
+  },
+  {
+   "label": "negative",
+   "modality": "CT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.95412654200004
+  },
+  {
+   "label": "negative",
+   "modality": "PT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.07774302900020302
+  },
+  {
+   "label": "negative",
+   "modality": "PT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.07619225400003415
+  },
+  {
+   "label": "negative",
+   "modality": "CT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.9546748269999625
+  },
+  {
+   "label": "negative",
+   "modality": "MR",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.9684174599999551
+  },
+  {
+   "label": "negative",
+   "modality": "CT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.955728272999977
+  },
+  {
+   "label": "negative",
+   "modality": "CT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.9506046880001122
+  },
+  {
+   "label": "negative",
+   "modality": "PT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.07760680100000172
+  },
+  {
+   "label": "negative",
+   "modality": "PT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.07661871100003737
+  },
+  {
+   "label": "negative",
+   "modality": "CT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.9539967489999981
+  },
+  {
+   "label": "negative",
+   "modality": "PT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.10562502600009793
+  },
+  {
+   "label": "negative",
+   "modality": "PT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.07852811699990525
+  },
+  {
+   "label": "negative",
+   "modality": "MR",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.22426577900000666
+  },
+  {
+   "label": "negative",
+   "modality": "PT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.07501256199998352
+  },
+  {
+   "label": "negative",
+   "modality": "MR",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 1.2291258170000674
+  },
+  {
+   "label": "negative",
+   "modality": "PT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.07788909199985028
+  },
+  {
+   "label": "negative",
+   "modality": "PT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.07622933199991166
+  },
+  {
+   "label": "negative",
+   "modality": "PT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.10375841499990202
+  },
+  {
+   "label": "negative",
+   "modality": "PT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.07514284000012594
+  },
+  {
+   "label": "negative",
+   "modality": "PT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.07884858800002803
+  },
+  {
+   "label": "negative",
+   "modality": "MR",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.22907217500005572
+  },
+  {
+   "label": "negative",
+   "modality": "CT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.9524926770000093
+  },
+  {
+   "label": "negative",
+   "modality": "MR",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 1.2437933070000327
+  },
+  {
+   "label": "negative",
+   "modality": "MR",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.22597020200009865
+  },
+  {
+   "label": "negative",
+   "modality": "PT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.10587868099992193
+  },
+  {
+   "label": "negative",
+   "modality": "PT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.07690937399979703
+  },
+  {
+   "label": "negative",
+   "modality": "PT",
+   "n_words": 0,
+   "any_text": false,
+   "header_match": false,
+   "seconds": 0.10137910799994643
+  }
+ ]
+}

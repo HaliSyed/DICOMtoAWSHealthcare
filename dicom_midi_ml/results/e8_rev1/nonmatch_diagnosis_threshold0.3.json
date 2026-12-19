@@ -1,0 +1,13 @@
+{
+ "note": "Aggregates from the saved results of the fresh synthetic set (revision 1), threshold 0.3 (placeholder). Read-only analysis; no rule, config or threshold changed. Drawn identifiers are invented.",
+ "leaking_files_by_kind": {
+  "name":       {"n": 139, "held_back": 82,  "read_near_miss": 35, "read_other_text_only": 7,  "no_text_read": 15},
+  "patient_id": {"n": 153, "held_back": 109, "read_near_miss": 10, "read_other_text_only": 15, "no_text_read": 19},
+  "birth_date": {"n": 161, "held_back": 129, "read_near_miss": 3,  "read_other_text_only": 4,  "no_text_read": 25},
+  "accession":  {"n": 147, "held_back": 113, "read_near_miss": 11, "read_other_text_only": 2,  "no_text_read": 21}
+ },
+ "total": {"n": 600, "held_back": 433, "read_near_miss": 59, "read_other_text_only": 28, "no_text_read": 80},
+ "near_miss_definition": "closest word (or adjacent word pair), punctuation and case removed, has string similarity >= 0.7 with the drawn text",
+ "names_read_but_not_matched": {"n": 42, "family_and_given_read_joined_by_one_extra_character": 33, "one_part_in_longer_or_damaged_word": 2, "neither_part_found_intact": 7},
+ "read_but_no_match_by_contrast_and_size_px": {"bright_18": 14, "bright_26": 12, "bright_36": 15, "dark_18": 12, "dark_26": 18, "dark_36": 16}
+}

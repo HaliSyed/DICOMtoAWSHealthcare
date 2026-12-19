@@ -1,0 +1,37 @@
+{
+ "note": "Counts with their sources; written by tools/count_data_sources.py. No image was read.",
+ "sets": {
+  "Validation": {
+   "patients": 216,
+   "studies": 241,
+   "series": 280,
+   "images": 23921
+  },
+  "Test": {
+   "patients": 322,
+   "studies": 364,
+   "series": 428,
+   "images": 29660,
+   "recounted_from_our_test_manifest": true
+  },
+  "both": {
+   "patients": 538,
+   "studies": 605,
+   "series": 708,
+   "images": 53581
+  }
+ },
+ "sources": {
+  "patients": "rows of MIDI-B-Patient-Mapping-Validation.csv and MIDI-B-Patient-Mapping-Test.csv (challenge files, downloaded with the collection)",
+  "series": "series listed in TCIA-MIDI-B-Synthetic-Validation_20250502.tcia and TCIA-MIDI-B-Synthetic-Test_20250502.tcia (TCIA download manifests)",
+  "studies_and_images": "TCIA collection counts recorded in the study repository's data/midi/PROVENANCE.md (commit b892da2), checked there against the files on disk; Test also recounted from the paths of MIDI-B-Synthetic-Test_manifest.csv",
+  "synthetic_e8": "rows of synthetic_set_1_manifest.csv and synthetic_set_rev1_manifest.csv (data package)"
+ },
+ "synthetic_e8": {
+  "files_per_manifest": {
+   "set_1": 1800,
+   "set_rev1": 1800
+  },
+  "files_total": 3600
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "basic": {
+  "patients": 100,
+  "linkage_rate": 1.0,
+  "token_collisions": 0,
+  "intervals_checked": 663,
+  "intervals_changed": 0,
+  "max_interval_error_days": 0
+ },
+ "utility": {
+  "patients": 100,
+  "linkage_rate": 1.0,
+  "token_collisions": 0,
+  "intervals_checked": 663,
+  "intervals_changed": 0,
+  "max_interval_error_days": 0
+ }
+}

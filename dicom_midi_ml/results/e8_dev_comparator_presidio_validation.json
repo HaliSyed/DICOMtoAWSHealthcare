@@ -1,0 +1,59 @@
+{
+ "summary": {
+  "arm": "presidio",
+  "meta": {
+   "presidio_image_redactor": "0.0.62",
+   "region": "local CPU"
+  },
+  "n_files": 200,
+  "n_scored": 198,
+  "skipped": 2,
+  "total_units": 0,
+  "n_images": 198,
+  "positive": {
+   "n": 35,
+   "flagged": 9
+  },
+  "negative": {
+   "n": 163,
+   "flagged": 20
+  },
+  "negative_flagged_by_modality": {
+   "CR": [
+    0,
+    12
+   ],
+   "CT": [
+    0,
+    22
+   ],
+   "DX": [
+    0,
+    16
+   ],
+   "MG": [
+    0,
+    28
+   ],
+   "MR": [
+    0,
+    21
+   ],
+   "PT": [
+    0,
+    21
+   ],
+   "US": [
+    20,
+    43
+   ]
+  }
+ },
+ "cost": {
+  "list_price_cost_usd": 0.0,
+  "planning_figure_usd": 0.0,
+  "basis": "local CPU; instance hours in the ledger",
+  "phase": "development"
+ },
+ "note": "Aggregates only. The 200 per-file rows (label, modality, seconds, flags; no file name and no text) were removed on 12 Dec 2026 for the public release; the summary is unchanged."
+}

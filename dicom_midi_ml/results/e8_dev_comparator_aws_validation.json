@@ -1,0 +1,63 @@
+{
+ "summary": {
+  "arm": "aws",
+  "meta": {
+   "account": "[account number withheld]",
+   "region": "us-east-1",
+   "services": [
+    "rekognition:DetectText",
+    "comprehendmedical:DetectPHI"
+   ]
+  },
+  "n_files": 200,
+  "n_scored": 198,
+  "skipped": 2,
+  "total_units": 107,
+  "n_images": 198,
+  "positive": {
+   "n": 35,
+   "flagged": 12
+  },
+  "negative": {
+   "n": 163,
+   "flagged": 1
+  },
+  "negative_flagged_by_modality": {
+   "CR": [
+    0,
+    12
+   ],
+   "CT": [
+    0,
+    22
+   ],
+   "DX": [
+    1,
+    16
+   ],
+   "MG": [
+    0,
+    28
+   ],
+   "MR": [
+    0,
+    21
+   ],
+   "PT": [
+    0,
+    21
+   ],
+   "US": [
+    0,
+    43
+   ]
+  }
+ },
+ "cost": {
+  "list_price_cost_usd": 0.35,
+  "planning_figure_usd": 0.438,
+  "basis": "AWS public price list, us-east-1 (Rekognition 2026-09-11, Comprehend Medical 2026-12-08), first tier, our own call counts",
+  "phase": "development"
+ },
+ "note": "Aggregates only. The 200 per-file rows (label, modality, seconds, flags; no file name and no text) were removed on 12 Dec 2026 for the public release; the summary is unchanged."
+}

@@ -1,0 +1,247 @@
+{
+ "methods": {
+  "1": {
+   "leaking_held_back": [
+    2,
+    35,
+    [
+     0.015812829614043955,
+     0.1860738073937003
+    ]
+   ],
+   "leaking_ci95_patients": [
+    0.0,
+    0.14814814814814814
+   ],
+   "clean_held_back": [
+    8,
+    107,
+    [
+     0.03836964356083345,
+     0.1406389597072536
+    ]
+   ],
+   "clean_ci95_patients": [
+    0.026312344998622207,
+    0.17950819672131135
+   ],
+   "leaking_ci95_exact": [
+    0.006996763628309521,
+    0.19157140634523914
+   ]
+  },
+  "2": {
+   "leaking_held_back": [
+    35,
+    35,
+    [
+     0.9010957324106112,
+     1.0
+    ]
+   ],
+   "leaking_ci95_patients": [
+    1.0,
+    1.0
+   ],
+   "clean_held_back": [
+    47,
+    107,
+    [
+     0.3489394134727517,
+     0.5337761012798321
+    ]
+   ],
+   "clean_ci95_patients": [
+    0.1111111111111111,
+    0.6913597883597883
+   ],
+   "leaking_ci95_exact": [
+    0.8999675644278949,
+    1.0
+   ]
+  },
+  "3": {
+   "leaking_held_back": [
+    10,
+    35,
+    [
+     0.16326363398295565,
+     0.45055248069821086
+    ]
+   ],
+   "leaking_ci95_patients": [
+    0.14632876016260163,
+    0.4595801158301152
+   ],
+   "clean_held_back": [
+    0,
+    107,
+    [
+     0.0,
+     0.03465846757895952
+    ]
+   ],
+   "clean_ci95_patients": [
+    0.0,
+    0.0
+   ],
+   "leaking_ci95_exact": [
+    0.1463547452790593,
+    0.46304464455442
+   ]
+  },
+  "4": {
+   "leaking_held_back": [
+    0,
+    0,
+    [
+     NaN,
+     NaN
+    ]
+   ],
+   "leaking_ci95_patients": [
+    NaN,
+    NaN
+   ],
+   "clean_held_back": [
+    0,
+    0,
+    [
+     NaN,
+     NaN
+    ]
+   ],
+   "clean_ci95_patients": [
+    NaN,
+    NaN
+   ],
+   "leaking_ci95_exact": [
+    NaN,
+    NaN
+   ]
+  },
+  "5": {
+   "leaking_held_back": [
+    0,
+    0,
+    [
+     NaN,
+     NaN
+    ]
+   ],
+   "leaking_ci95_patients": [
+    NaN,
+    NaN
+   ],
+   "clean_held_back": [
+    0,
+    0,
+    [
+     NaN,
+     NaN
+    ]
+   ],
+   "clean_ci95_patients": [
+    NaN,
+    NaN
+   ],
+   "leaking_ci95_exact": [
+    NaN,
+    NaN
+   ]
+  },
+  "6": {
+   "leaking_held_back": [
+    35,
+    35,
+    [
+     0.9010957324106112,
+     1.0
+    ]
+   ],
+   "leaking_ci95_patients": [
+    1.0,
+    1.0
+   ],
+   "clean_held_back": [
+    8,
+    107,
+    [
+     0.03836964356083345,
+     0.1406389597072536
+    ]
+   ],
+   "clean_ci95_patients": [
+    0.026312344998622207,
+    0.17950819672131135
+   ],
+   "leaking_ci95_exact": [
+    0.8999675644278949,
+    1.0
+   ]
+  }
+ },
+ "primary": {
+  "diff_points": 94.28571428571428,
+  "ci95": [
+   85.18518518518519,
+   100.0
+  ],
+  "clean_share_method6": 0.07476635514018691,
+  "clean_share_method6_ci95_patients": [
+   0.026312344998622207,
+   0.17950819672131135
+  ],
+  "meets_X": true,
+  "meets_C": false,
+  "X": 20.0,
+  "C": 0.02,
+  "method6_better": false
+ },
+ "intervals": {
+  "ci95": "bootstrap over patients, percentile method",
+  "resamples": 2000,
+  "seed": 20261211,
+  "patients": 72,
+  "patients_with_leaking_files": 28,
+  "resamples_without_leaking_files": 0,
+  "count_lists": "third item is a Wilson interval over files, for comparison only",
+  "leaking_ci95_exact": "Clopper-Pearson, from the count and the number of leaking files"
+ },
+ "run": {
+  "final": false,
+  "n_files": 144,
+  "n_scored": 142,
+  "unscored": 2,
+  "leaking_files_found": 35,
+  "seconds": 747.7,
+  "starts": [
+   {
+    "start": "2026-12-12T13:46:41+00:00",
+    "at": 0
+   },
+   {
+    "start": "2026-12-12T13:50:41+00:00",
+    "at": 42
+   }
+  ],
+  "utc_end": "2026-12-12T13:59:23+00:00",
+  "commit": "e746537c3e51a7c91182255d066b80ac6b4ddcbe",
+  "tag": "",
+  "config": {
+   "detector": "docTR",
+   "confidence": 0.3
+  },
+  "device": "cpu",
+  "file_list_sha256": "142313d7c9a29e3b1ca52c757e83795918a9e70d966730ed7ee109d2f92f7697",
+  "answer_key_sha256": "b9edc726d3f34ea99330d0088d2166f83126c61e60547edc93ba1a7117dc5192",
+  "answer_key_rows": 35,
+  "python": "3.12.3",
+  "versions": {
+   "python-doctr": "1.2.0",
+   "torch": "2.15.0",
+   "pydicom": "3.0.2",
+   "numpy": "2.5.5"
+  }
+ }
+}
