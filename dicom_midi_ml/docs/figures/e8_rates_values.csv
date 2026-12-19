@@ -1,0 +1,17 @@
+group,method,held_back,files,percent,source_file
+"Synthetic, leaking",1 header rule,0,600,0.00,results/e8_synthetic_primary/e8_summary.json
+"Synthetic, leaking",2 any text,520,600,86.67,results/e8_synthetic_primary/e8_summary.json
+"Synthetic, leaking",3 text matches header,433,600,72.17,results/e8_synthetic_primary/e8_summary.json
+"Synthetic, leaking","6 rule, or any text in CR, DX, MG",520,600,86.67,results/e8_synthetic_primary/e8_summary.json
+"Synthetic, harmless text",1 header rule,,,not measured,
+"Synthetic, harmless text",2 any text,509,600,84.83,results/e8_rev1/tuning.json
+"Synthetic, harmless text",3 text matches header,0,600,0.00,results/e8_rev1/tuning.json
+"Synthetic, harmless text","6 rule, or any text in CR, DX, MG",,,not measured,
+"Synthetic, clean",1 header rule,,,not measured,
+"Synthetic, clean",2 any text,294,600,49.00,results/e8_rev1/tuning.json
+"Synthetic, clean",3 text matches header,0,600,0.00,results/e8_rev1/tuning.json
+"Synthetic, clean","6 rule, or any text in CR, DX, MG",,,not measured,
+"MIDI-B Test, clean",1 header rule,103,29633,0.35,results/e8_final/e8_summary.json
+"MIDI-B Test, clean",2 any text,7086,29633,23.91,results/e8_final/e8_summary.json
+"MIDI-B Test, clean",3 text matches header,0,29633,0.00,results/e8_final/e8_summary.json
+"MIDI-B Test, clean","6 rule, or any text in CR, DX, MG",182,29633,0.61,results/e8_final/e8_summary.json

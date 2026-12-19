@@ -1,0 +1,7 @@
+{
+ "leaking_files": 20385.0,
+ "quarantined": 18816.0,
+ "rate": 0.923,
+ "ci_low": 0.9193,
+ "ci_high": 0.9266
+}

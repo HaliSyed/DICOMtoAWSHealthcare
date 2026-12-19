@@ -1,0 +1,13 @@
+{
+ "note": "Counts from the file list built by list91.py over every file in MIDI-B Synthetic Validation with modality CR, DX or MG.",
+ "cr_dx_mg_files_total": 91,
+ "with_pixel_text": 35,
+ "clean": 56,
+ "clean_used_as_synthetic_sources": 56,
+ "clean_outside_sample_and_sources": 0,
+ "validation_files_total": 23921,
+ "validation_pixel_text": 35,
+ "validation_clean": 23886,
+ "clean_cr_dx_mg_share_of_clean_validation": 0.00234,
+ "basis_for_totals": "results/e8_dev_rule_baseline_validation.json: files 23921, positives_in_answer_key 35; clean = 23921 - 35. This is the Validation set; the share in the Test set is not known."
+}

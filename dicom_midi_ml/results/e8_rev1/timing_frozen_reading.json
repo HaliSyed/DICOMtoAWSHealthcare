@@ -1,0 +1,7 @@
+{
+ "note": "Per-image time of the FROZEN reading (tiles at native resolution plus an inverted pass, docTR 1.2.0, torch 2.15.0, Python 3.12.10, NVIDIA L4, g6.2xlarge) over the 1,800 fresh synthetic images of revision 1. Not the single-pass protocol.",
+ "n_images": 1800,
+ "median_s": 0.45,
+ "mean_s": 0.59,
+ "p95_s": 1.5
+}

@@ -1,0 +1,219 @@
+{
+ "files": 23921,
+ "unreadable": 0,
+ "positives_in_answer_key": 35,
+ "positives_found_in_files": 35,
+ "positives_flagged_by_rule": 2,
+ "flagged_by_modality": {
+  "CR": [
+   0,
+   26
+  ],
+  "CT": [
+   0,
+   4406
+  ],
+  "DX": [
+   0,
+   34
+  ],
+  "MG": [
+   2,
+   31
+  ],
+  "MR": [
+   0,
+   3511
+  ],
+  "PT": [
+   0,
+   15724
+  ],
+  "SR": [
+   0,
+   22
+  ],
+  "US": [
+   24,
+   167
+  ]
+ },
+ "files_flagged": 26,
+ "positives_detail": [
+  {
+   "modality": "DX",
+   "flagged": false,
+   "BurnedInAnnotation": "NO"
+  },
+  {
+   "modality": "CR",
+   "flagged": false,
+   "BurnedInAnnotation": "NO"
+  },
+  {
+   "modality": "CR",
+   "flagged": false,
+   "BurnedInAnnotation": "NO"
+  },
+  {
+   "modality": "CR",
+   "flagged": false,
+   "BurnedInAnnotation": "NO"
+  },
+  {
+   "modality": "MG",
+   "flagged": true,
+   "BurnedInAnnotation": "unset"
+  },
+  {
+   "modality": "DX",
+   "flagged": false,
+   "BurnedInAnnotation": "NO"
+  },
+  {
+   "modality": "CR",
+   "flagged": false,
+   "BurnedInAnnotation": "NO"
+  },
+  {
+   "modality": "MG",
+   "flagged": false,
+   "BurnedInAnnotation": "NO"
+  },
+  {
+   "modality": "CR",
+   "flagged": false,
+   "BurnedInAnnotation": "NO"
+  },
+  {
+   "modality": "CR",
+   "flagged": false,
+   "BurnedInAnnotation": "NO"
+  },
+  {
+   "modality": "CR",
+   "flagged": false,
+   "BurnedInAnnotation": "unset"
+  },
+  {
+   "modality": "DX",
+   "flagged": false,
+   "BurnedInAnnotation": "NO"
+  },
+  {
+   "modality": "DX",
+   "flagged": false,
+   "BurnedInAnnotation": "NO"
+  },
+  {
+   "modality": "DX",
+   "flagged": false,
+   "BurnedInAnnotation": "NO"
+  },
+  {
+   "modality": "DX",
+   "flagged": false,
+   "BurnedInAnnotation": "NO"
+  },
+  {
+   "modality": "DX",
+   "flagged": false,
+   "BurnedInAnnotation": "NO"
+  },
+  {
+   "modality": "DX",
+   "flagged": false,
+   "BurnedInAnnotation": "NO"
+  },
+  {
+   "modality": "DX",
+   "flagged": false,
+   "BurnedInAnnotation": "NO"
+  },
+  {
+   "modality": "CR",
+   "flagged": false,
+   "BurnedInAnnotation": "NO"
+  },
+  {
+   "modality": "CR",
+   "flagged": false,
+   "BurnedInAnnotation": "NO"
+  },
+  {
+   "modality": "CR",
+   "flagged": false,
+   "BurnedInAnnotation": "NO"
+  },
+  {
+   "modality": "CR",
+   "flagged": false,
+   "BurnedInAnnotation": "NO"
+  },
+  {
+   "modality": "MG",
+   "flagged": true,
+   "BurnedInAnnotation": "unset"
+  },
+  {
+   "modality": "DX",
+   "flagged": false,
+   "BurnedInAnnotation": "NO"
+  },
+  {
+   "modality": "CR",
+   "flagged": false,
+   "BurnedInAnnotation": "NO"
+  },
+  {
+   "modality": "CR",
+   "flagged": false,
+   "BurnedInAnnotation": "NO"
+  },
+  {
+   "modality": "DX",
+   "flagged": false,
+   "BurnedInAnnotation": "NO"
+  },
+  {
+   "modality": "DX",
+   "flagged": false,
+   "BurnedInAnnotation": "NO"
+  },
+  {
+   "modality": "DX",
+   "flagged": false,
+   "BurnedInAnnotation": "NO"
+  },
+  {
+   "modality": "DX",
+   "flagged": false,
+   "BurnedInAnnotation": "NO"
+  },
+  {
+   "modality": "DX",
+   "flagged": false,
+   "BurnedInAnnotation": "NO"
+  },
+  {
+   "modality": "CR",
+   "flagged": false,
+   "BurnedInAnnotation": "NO"
+  },
+  {
+   "modality": "DX",
+   "flagged": false,
+   "BurnedInAnnotation": "NO"
+  },
+  {
+   "modality": "DX",
+   "flagged": false,
+   "BurnedInAnnotation": "NO"
+  },
+  {
+   "modality": "DX",
+   "flagged": false,
+   "BurnedInAnnotation": "NO"
+  }
+ ]
+}

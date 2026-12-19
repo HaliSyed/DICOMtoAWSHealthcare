@@ -1,0 +1,195 @@
+{
+ "rule": "largest threshold with leaking share >= 0.99; ties: fewer clean and harmless held back",
+ "table": [
+  {
+   "threshold": 0.1,
+   "leaking_share": 0.6733333333333333,
+   "harmless_held": 0,
+   "clean_held": 0,
+   "method2_any_text_held": {
+    "leaking": 498,
+    "harmless": 410,
+    "clean": 151
+   },
+   "method3_held": {
+    "leaking": 404,
+    "harmless": 0,
+    "clean": 0
+   },
+   "n": {
+    "leaking": 600,
+    "harmless": 600,
+    "clean": 600
+   }
+  },
+  {
+   "threshold": 0.2,
+   "leaking_share": 0.6733333333333333,
+   "harmless_held": 0,
+   "clean_held": 0,
+   "method2_any_text_held": {
+    "leaking": 498,
+    "harmless": 410,
+    "clean": 151
+   },
+   "method3_held": {
+    "leaking": 404,
+    "harmless": 0,
+    "clean": 0
+   },
+   "n": {
+    "leaking": 600,
+    "harmless": 600,
+    "clean": 600
+   }
+  },
+  {
+   "threshold": 0.3,
+   "leaking_share": 0.6733333333333333,
+   "harmless_held": 0,
+   "clean_held": 0,
+   "method2_any_text_held": {
+    "leaking": 495,
+    "harmless": 401,
+    "clean": 140
+   },
+   "method3_held": {
+    "leaking": 404,
+    "harmless": 0,
+    "clean": 0
+   },
+   "n": {
+    "leaking": 600,
+    "harmless": 600,
+    "clean": 600
+   }
+  },
+  {
+   "threshold": 0.4,
+   "leaking_share": 0.6733333333333333,
+   "harmless_held": 0,
+   "clean_held": 0,
+   "method2_any_text_held": {
+    "leaking": 495,
+    "harmless": 400,
+    "clean": 140
+   },
+   "method3_held": {
+    "leaking": 404,
+    "harmless": 0,
+    "clean": 0
+   },
+   "n": {
+    "leaking": 600,
+    "harmless": 600,
+    "clean": 600
+   }
+  },
+  {
+   "threshold": 0.5,
+   "leaking_share": 0.67,
+   "harmless_held": 0,
+   "clean_held": 0,
+   "method2_any_text_held": {
+    "leaking": 489,
+    "harmless": 394,
+    "clean": 129
+   },
+   "method3_held": {
+    "leaking": 402,
+    "harmless": 0,
+    "clean": 0
+   },
+   "n": {
+    "leaking": 600,
+    "harmless": 600,
+    "clean": 600
+   }
+  },
+  {
+   "threshold": 0.6,
+   "leaking_share": 0.665,
+   "harmless_held": 0,
+   "clean_held": 0,
+   "method2_any_text_held": {
+    "leaking": 481,
+    "harmless": 386,
+    "clean": 107
+   },
+   "method3_held": {
+    "leaking": 399,
+    "harmless": 0,
+    "clean": 0
+   },
+   "n": {
+    "leaking": 600,
+    "harmless": 600,
+    "clean": 600
+   }
+  },
+  {
+   "threshold": 0.7,
+   "leaking_share": 0.6616666666666666,
+   "harmless_held": 0,
+   "clean_held": 0,
+   "method2_any_text_held": {
+    "leaking": 474,
+    "harmless": 386,
+    "clean": 107
+   },
+   "method3_held": {
+    "leaking": 397,
+    "harmless": 0,
+    "clean": 0
+   },
+   "n": {
+    "leaking": 600,
+    "harmless": 600,
+    "clean": 600
+   }
+  },
+  {
+   "threshold": 0.8,
+   "leaking_share": 0.6516666666666666,
+   "harmless_held": 0,
+   "clean_held": 0,
+   "method2_any_text_held": {
+    "leaking": 468,
+    "harmless": 386,
+    "clean": 107
+   },
+   "method3_held": {
+    "leaking": 391,
+    "harmless": 0,
+    "clean": 0
+   },
+   "n": {
+    "leaking": 600,
+    "harmless": 600,
+    "clean": 600
+   }
+  },
+  {
+   "threshold": 0.9,
+   "leaking_share": 0.6416666666666667,
+   "harmless_held": 0,
+   "clean_held": 0,
+   "method2_any_text_held": {
+    "leaking": 460,
+    "harmless": 384,
+    "clean": 97
+   },
+   "method3_held": {
+    "leaking": 385,
+    "harmless": 0,
+    "clean": 0
+   },
+   "n": {
+    "leaking": 600,
+    "harmless": 600,
+    "clean": 600
+   }
+  }
+ ],
+ "chosen": null
+}

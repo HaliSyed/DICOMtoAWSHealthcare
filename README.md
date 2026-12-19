@@ -2,6 +2,9 @@
 
 [![tests](https://github.com/HaliSyed/DICOMtoAWSHealthcare/actions/workflows/tests.yml/badge.svg)](https://github.com/HaliSyed/DICOMtoAWSHealthcare/actions/workflows/tests.yml)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24508517.svg)](https://doi.org/10.5281/zenodo.24508517)
+[![Paper DOI](https://img.shields.io/badge/paper-10.5281%2Fzenodo.25066500-blue)](https://doi.org/10.5281/zenodo.25066500)
+[![Software DOI](https://img.shields.io/badge/software-10.5281%2Fzenodo.25188992-blue)](https://doi.org/10.5281/zenodo.25188992)
+[![Data DOI](https://img.shields.io/badge/data-10.5281%2Fzenodo.25135442-blue)](https://doi.org/10.5281/zenodo.25135442)
 
 **A verifiable DICOM de-identification pipeline for research imaging data:**
 read DICOM → extract metadata → de-identify → independently verify → store in a
@@ -49,6 +52,7 @@ data enters Path B's managed services.
 - [Database: what we use and why](#database-what-we-use-and-why)
 - [Getting DICOM test data (public sources)](#getting-dicom-test-data-public-sources)
 - [Workshop demos (Demo 1 / Demo 2)](#workshop-demos-demo-1--demo-2)
+- [E8 and E9b extension (dicom_midi_ml)](#e8-and-e9b-extension-dicom_midi_ml)
 - [Roadmap](#roadmap)
 - [Compliance notes (UAE PDPL, GDPR, HIPAA)](#compliance-notes)
 - [Known limitations](#known-limitations-phase-0)
@@ -412,6 +416,20 @@ protocol and reported in the paper. How results are recorded:
 and the scoring script commit are pinned in the protocol and in
 `experiments/midi_b.py`.
 
+## E8 and E9b extension (dicom_midi_ml)
+
+The folder [dicom_midi_ml/](dicom_midi_ml/README.md) holds two pre-specified
+experiments that extend the study. E8 adds a pretrained text detector to the
+verifier and compares it with the header rule for files that have identifying
+text burned into the pixels, on MIDI-B. E9b trains a small brain-age network on
+public IXI MRI with exact, basic-profile and utility-profile age labels, to
+compare label quality under the de-identification profiles. The
+folder carries its own code, result files, experiment record, deviation annex
+and supplement tables; start with [dicom_midi_ml/README.md](dicom_midi_ml/README.md).
+Paper version 3: [10.5281/zenodo.25066500](https://doi.org/10.5281/zenodo.25066500).
+Software release v0.6.0: [10.5281/zenodo.25188992](https://doi.org/10.5281/zenodo.25188992).
+Synthetic data: [10.5281/zenodo.25135442](https://doi.org/10.5281/zenodo.25135442).
+
 ## Roadmap
 
 ### Phase 0: Local DICOM de-identification (✅ current)
@@ -551,7 +569,7 @@ clearinghouse) or its business associate.
 - **De-identification method (45 CFR 164.514(b)).** HIPAA offers two routes, and the current output fits neither fully on its own:
   - **Safe Harbor** removes 18 identifiers. We already remove names, addresses, phone numbers, IDs, device and UID identifiers, and (in the default `basic` profile) collapse ages of 90 and over into `90+`. The `utility` profile keeps exact age, including over 89, so its output is never Safe Harbor de-identified. **Gap:** Safe Harbor requires dates reduced to the year only, whereas we shift full dates by a per-patient offset to keep intervals. A year-only output mode is planned for Safe Harbor exports.
   - **Expert Determination** lets a qualified statistician certify that the re-identification risk is very small. This is the route that fits shifted dates and linkable tokens; the k-anonymity risk assessment planned for Phase 1 feeds it.
-- **Re-identification codes (164.514(c)).** HIPAA allows a code for re-linking only if it is not derived from information about the individual. Our token is an HMAC of the patient ID, so under Safe Harbor it must be treated as an identifier and replaced by a random study code (with the mapping held by the key-holder) for any HIPAA de-identified release. Under Expert Determination the keyed token is assessed as part of the risk analysis.
+- **Re-identification codes (164.514(c)).** HIPAA allows a code for re-linking only if it is not derived from information about the individual. Our token is an HMAC of the patient ID, so in a release prepared under Safe Harbor it must be treated as an identifier and replaced by a random study code (with the mapping held by the key-holder). Under Expert Determination the keyed token is assessed as part of the risk analysis.
 - **Limited Data Set (164.514(e)).** For research that needs real or shifted dates, a limited data set under a data use agreement is the alternative to full de-identification.
 - **Images.** Full-face photographs and comparable images are a Safe Harbor identifier. Burned-in text is quarantined today; defacing of head CT/MR arrives in Phase 1.
 - **Business Associate Agreements.** A BAA with every vendor that handles PHI, including AWS, and only HIPAA-eligible AWS services in Path B.
@@ -575,8 +593,8 @@ business associate; the study holds no such data, and the controls above
 follow its principles. This is a statement of how data is stored and handled.
 It is not a certification, and the paper makes no compliance claim.
 
-The modified Al-Kareem Hospital files are processed on site only and never
-leave Pakistan; temporary copies made for a run are deleted after it. Only
+The results reported in the paper use public data only (MIDI-B, IXI and
+synthetic files). For hospital data, only
 aggregate results are exported (counts, rates with 95%
 intervals, timings and quarantine reasons; cells with fewer than 5 files are
 suppressed), and the hospital's compliance team reviews each export first. No
