@@ -29,12 +29,12 @@ result will be presented as proof of anonymity or of regulatory compliance.
 | **MIDI-B** (Medical Image De-Identification Benchmark, NCI, on TCIA): DICOM files with synthetic identifiers planted, an answer key and an official scoring script | E1, E2(a), E4, E6 | Collections `MIDI-B-Synthetic-Validation` (216 patients) and `MIDI-B-Synthetic-Test` (322 patients): in total 538 patients, 605 studies, 708 series and 53,581 instances (Rutherford et al., arXiv:2508.01889). DOI: 10.7937/cf2p-aw56. Licence: CC BY 4.0 under the TCIA Data Usage Policy; citation required (confirmed on the TCIA collection page). Cite as: "Data in Support of the MIDI-B Challenge (MIDI-B-Synthetic-Validation, MIDI-B-Curated-Validation, MIDI-B-Synthetic-Test, MIDI-B-Curated-Test)", Version 1. Collection version: 1, updated 2025-05-02. Access date: 2026-07-02 (first download). The copy used in this repository's runs was downloaded again on 2026-11-28; both downloads are Version 1, and the checksums of the copy used are recorded in `results/datasets.json`. Sizes listed on TCIA: Synthetic Validation 7.63 GB, 216 subjects; Synthetic Test 11.09 GB, 322 subjects. Only the two Synthetic collections are used; the Curated collections are not. Scoring script: https://github.com/CBIIT/MIDI_validation_script pinned at commit `ccc0939317d5ffd14edda33bc04641490d6f2254` (2026-06-22; latest tag v3.14), also written to each `run.json`. The test answer key is public, so the test set is run once, at the frozen commit, and never used for tuning. File checksums are written to `results/datasets.json` by the scripts. **Never committed to git.** Splits: see 2.1. |
 | **Synthetic cohort** (part of this study, built by `experiments/cohort.py`; `dicom-deid synth` is not used): 100 synthetic patients with 3 to 5 studies each, including at least 20 children under 2 years at their first study and at least 5 patients over 90, generated with seed `20261125` | E3, E7 | Generated, never downloaded; the seed and generator commit are recorded. |
 | **Seeded-identifier set**: 200 planted synthetic identifiers in at least 20 synthetic files, seed `20261125` | E2(b) | See E2(b). |
-| **Al-Kareem Hospital files**: modified real patient files, approximately 100 records (see 2.0) | E2(b), E4, E6 (on site only, after the freeze) | Stay on the hospital's server in Pakistan; only aggregate results leave. Not used in E1, E3 or E7. |
+| **Hospital files**: modified real patient files, approximately 100 records (see 2.0) | E2(b), E4, E6 (on site only, after the freeze) | Stay on the hospital's server in Pakistan; only aggregate results leave. Not used in E1, E3 or E7. |
 | **Attribute list** of everything the pipeline removes or changes | E5 | Produced from the de-identification rules at the frozen commit. |
 
 ### 2.0 Data derived from real sources (modified)
 
-Some modified patient files from Al-Kareem Hospital, Rawalpindi, Pakistan are
+Some modified patient files from a partner hospital in Pakistan are
 used in this study, and in no other study. They come from real patients. The
 modification is not proof of anonymity.
 
@@ -48,9 +48,9 @@ modification is not proof of anonymity.
   were provided to us only after that patient gave approval, so records
   arrive as and when approvals are given.
 - **Approval.** Written approval on 8 June 2026 by the hospital's ethics and
-  compliance team, led by Mr. Aashiq Ali, before any records were released.
+  compliance team, before any records were released.
   No reference number is recorded.
-- **How the files were modified before handover.** At Al-Kareem Hospital's
+- **How the files were modified before handover.** At the hospital's
   premises, before the joint teams collected them, partly by hand and partly
   with Python tools that generate dummy IDs and dummy information for each
   record. All required fields were replaced with dummy data, following the
@@ -74,7 +74,7 @@ modification is not proof of anonymity.
   file names or attribute values. Any modality or category cell with fewer
   than 5 files is suppressed. The hospital's compliance team reviews each
   export before it leaves.
-- **Reporting.** Al-Kareem results are reported separately from the MIDI-B and
+- **Reporting.** Hospital results are reported separately from the MIDI-B and
   synthetic-cohort results.
 - The only DICOM files in this repository are five public Rubo Medical demo
   samples in `tests/data/dicom/` (patient name "Rubo DEMO"). They are used by
@@ -153,7 +153,7 @@ analysis).
   de-identification and verifier rules.
   Primary metric: verifier sensitivity per location and overall, with 95%
   CIs. Secondary: false-positive rate on files with no plant.
-- **E2(b) on the Al-Kareem files.** Run on site, after the freeze. Take a
+- **E2(b) on the hospital files.** Run on site, after the freeze. Take a
   seeded random sample of files from the on-site manifest and make temporary
   copies. In each copy, plant that file's own identifying values in the same
   four locations (top-level attribute, nested sequence, private tag and free
@@ -184,7 +184,7 @@ analysis).
   residual-identifier check failed).
 - **Metrics.** Quarantine rate per modality and per reason, with 95% CIs.
   Ultrasound is reported separately because of its role in obstetrics.
-- **Al-Kareem files.** They have no E1 run, so the same counts come from a
+- **Hospital files.** They have no E1 run, so the same counts come from a
   separate ingest on site, after the freeze. The on-site results are reported
   separately, with the hospital server's hardware stated (see 2.0). Any
   modality or reason cell with fewer than 5 files is suppressed.
@@ -226,7 +226,7 @@ analysis).
 - **Metrics.** Files per second and MB per second (median and range over the
   5 runs) and peak memory. Peak memory is the process's peak resident set size, read with `psutil` (an
   experiment-only dependency, version recorded).
-- **Al-Kareem files.** The same timing is run on the hospital's server, after
+- **Hospital files.** The same timing is run on the hospital's server, after
   the freeze. The on-site results are reported separately, with the server's
   hardware stated (CPU, RAM, disk, OS and Python version; see 2.0).
 - **No success threshold.**
@@ -298,8 +298,8 @@ All resolved; the protocol is frozen.
 | 3 | Section 2 | MIDI-B licence check, collection version, access date, scoring script commit hash | Resolved: CC BY 4.0 (TCIA Data Usage Policy); version 1 (2025-05-02); access date 2026-07-02 (first download), re-downloaded 2026-11-28 for this repository's runs; scorer pinned at `ccc0939` |
 | 4 | E5 | Hospital of the two raters | Resolved: Dr. Sana Ali, Al Tadawi Specialty Hospital, Dubai, UAE; Dr. Itrat Fatima, Addenbrooke's Hospital, Cambridge, UK |
 | 5 | E5 | Titles of the two raters | Resolved: Specialist Obstetrician and Gynaecologist (Dr. Sana Ali); Senior Clinical Fellow, Paediatrics (Dr. Itrat Fatima) |
-| 6 | Section 2.0 | Which experiments (E1 to E7) use the modified Al-Kareem files | Resolved: E2(b), E4 and E6, on site only, after the freeze; not E1, E3 or E7 |
-| 7 | Section 2.0 | Consent and its scope; ethics or institutional approval (issuing body, reference, date, or state that none exists) | Resolved: consent is per patient; written approval on 8 June 2026 by the hospital's ethics and compliance team, led by Mr. Aashiq Ali; no reference number recorded |
+| 6 | Section 2.0 | Which experiments (E1 to E7) use the modified hospital files | Resolved: E2(b), E4 and E6, on site only, after the freeze; not E1, E3 or E7 |
+| 7 | Section 2.0 | Consent and its scope; ethics or institutional approval (issuing body, reference, date, or state that none exists) | Resolved: consent is per patient; written approval on 8 June 2026 by the hospital's ethics and compliance team; no reference number recorded |
 | 8 | Section 2.0 | Exactly how the files were modified before handover; file and patient counts | Resolved: dummy data per the doctors' instructions and the 18-field standard; tools kept outside the repository; approximately 100 records |
 | 9 | Section 2.0 | Where the files are held | Resolved: the hospital's dedicated colocation server in Pakistan; never leaves the country |
 | 10 | E5 | Which of Dr. Itrat Fatima's two forms is primary | Resolved: Paediatrics is primary (matches her clinical role); Paediatrics and Oncology is a sensitivity analysis; fixed after an informal agreement check and before the E5 script ran |
@@ -481,3 +481,8 @@ results it affects.
 - *What changed.* E8 and E9 use one instance type and one disk image for development and final runs, recorded in each result file. Earlier experiments ran on other machines.
 - *Why.* A text detector and an image model need a GPU to run in reasonable time.
 - *Results affected.* E8 speeds are not comparable with E6.
+
+**Pending agreement (not numbered). 2026-12-16. Wording: the source hospital is no longer named.**
+- *What changed.* The hospital that provided the modified files of section 2.0 is now called "a partner hospital in Pakistan" or "the hospital". Its name and city, and the name of the person who leads its ethics and compliance team, are removed from this protocol, from `docs/aws_runs.md` and from the docstring of `experiments/e4_quarantine.py`. Nothing else changes: the same files, the same on-site experiments (E2(b), E4 and E6), and the same storage and export rules.
+- *Why.* Public files of the study do not need to name the hospital, and the paper does not name it. The frozen text at `v0.2.0` is not changed, so that tag and its archived copy on Zenodo still name the hospital; this change stops new public files from naming it, but cannot remove the name from those earlier copies.
+- *Results affected.* None. Hospital results are reported separately (section 2.0, Reporting) and are not among the results reported in the paper.
