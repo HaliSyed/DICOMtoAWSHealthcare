@@ -30,9 +30,15 @@ identifiers:
   - type: doi
     value: 10.5281/zenodo.24508518
     description: "Version DOI: v0.1.0"
+  - type: doi
+    value: 10.5281/zenodo.25188992
+    description: "dicom_midi_ml software (E8 and E9b extension), release v0.6.0"
+  - type: doi
+    value: 10.5281/zenodo.25135442
+    description: "Data record (synthetic data)"
 references:
   - type: report
-    title: "Independent Verification and Risk-Based Quarantine for Rule-Based DICOM De-identification: A Benchmark Evaluation with an Obstetric and Paediatric Utility Audit"
+    title: "Independent Verification and Risk-Based Quarantine for Rule-Based DICOM De-identification: A Benchmark Evaluation with Text Detection, Age-Label Tests and an Obstetric and Paediatric Utility Audit"
     status: preprint
     authors:
       - family-names: Ali
@@ -43,8 +49,9 @@ references:
         given-names: Syeda Sana
       - family-names: Fatima
         given-names: Syeda Itrat
-    doi: 10.5281/zenodo.24899378
-    notes: "Preprint, not peer reviewed. Version 1: 10.5281/zenodo.24713147."
+    doi: 10.5281/zenodo.25066500
+    year: 2026
+    notes: "Preprint version 3.0, not peer reviewed. Version 2: 10.5281/zenodo.24899378. Version 1: 10.5281/zenodo.24713147."
 keywords:
   - DICOM
   - de-identification
