@@ -13,7 +13,7 @@ and `ALL_EXCEPT_US`, because ultrasound is reported separately (its role in
 obstetrics). Studies and series from one patient are not independent, so the
 intervals are optimistic and the paper says so.
 
-On-site mode (`--site`, for the Al-Kareem files): any cell with fewer than 5
+On-site mode (`--site`, for the hospital files): any cell with fewer than 5
 files is suppressed. A row is suppressed when its `total` or its `quarantined`
 count is below 5; its counts show as "<5" and no rate or interval is written.
 File names, UIDs, dates and values never appear in any output. The input
