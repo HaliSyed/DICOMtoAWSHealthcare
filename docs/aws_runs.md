@@ -80,7 +80,7 @@ What it holds (4 Dec 2026):
 ## What data goes there
 
 Only **public** data from The Cancer Imaging Archive: the synthetic MIDI-B images, answer keys, mapping files and
-manifests. **No hospital data, and nothing from Al-Kareem, is ever uploaded to AWS.** Al-Kareem runs happen on site.
+manifests. **No hospital data is ever uploaded to AWS.** Hospital runs happen on site.
 
 Data is uploaded once per dataset, not on a schedule:
 
