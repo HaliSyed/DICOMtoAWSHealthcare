@@ -594,7 +594,8 @@ follow its principles. This is a statement of how data is stored and handled.
 It is not a certification, and the paper makes no compliance claim.
 
 The results reported in the paper use public data only (MIDI-B, IXI and
-synthetic files). For hospital data, only
+synthetic files); the on-site hospital arm is reported separately, as the
+[protocol](docs/protocol.md) plans in section 2.0. For hospital data, only
 aggregate results are exported (counts, rates with 95%
 intervals, timings and quarantine reasons; cells with fewer than 5 files are
 suppressed), and the hospital's compliance team reviews each export first. No
